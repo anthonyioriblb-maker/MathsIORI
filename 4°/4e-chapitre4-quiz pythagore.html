@@ -198,6 +198,42 @@
             min-width: 200px;
         }
 
+        .select-field {
+            display: inline-block;
+            border: 2px solid #764ba2;
+            background: #f0f4ff;
+            padding: 4px 8px;
+            font-size: 1.1em;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .select-field:focus {
+            outline: none;
+            background: #e3f2fd;
+            border-color: #667eea;
+        }
+
+        .select-field.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .select-field.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .select-field:disabled {
+            cursor: not-allowed;
+        }
+
         .explanation {
             background: #e3f2fd;
             border-left: 4px solid #2196f3;
@@ -467,6 +503,57 @@
             return false;
         }
 
+        function checkSquared(input, expected) {
+            // Accepte AB² et BA², BC² et CB², 6,5² et 6.5², etc.
+            const normalized = normalizeAnswer(input).replace(',', '.');
+            const exp = normalizeAnswer(expected).replace(',', '.');
+
+            if (normalized === exp) return true;
+
+            // Vérifier si c'est une expression au carré avec lettres inversées
+            const match1 = exp.match(/([a-z])([a-z])²/);
+            if (match1) {
+                const reversed = `${match1[2]}${match1[1]}²`;
+                if (normalized === reversed) return true;
+            }
+
+            return false;
+        }
+
+        function checkSum(input, expected) {
+            // Accepte AB² + AC² et AC² + AB² (et aussi BA² + CA², virgules/points, etc.)
+            const normalized = normalizeAnswer(input).replace(',', '.');
+            const exp = normalizeAnswer(expected).replace(',', '.');
+
+            if (normalized === exp) return true;
+
+            // Vérifier si c'est une somme avec termes inversés
+            const match1 = exp.match(/([a-z²\.0-9]+)\+([a-z²\.0-9]+)/);
+            if (match1) {
+                const reversed = `${match1[2]}+${match1[1]}`;
+                if (normalized === reversed) return true;
+            }
+
+            // Vérifier aussi avec lettres inversées dans chaque terme
+            // AB² + AC² -> BA² + CA², AB² + AC² -> BA² + AC², etc.
+            const variations = [
+                exp,
+                exp.replace(/ab²/g, 'ba²').replace(/ac²/g, 'ca²').replace(/bc²/g, 'cb²'),
+            ];
+
+            for (let variant of variations) {
+                if (normalized === variant) return true;
+                // Vérifier aussi l'ordre inversé de chaque variante
+                const match2 = variant.match(/([a-z²\.0-9]+)\+([a-z²\.0-9]+)/);
+                if (match2) {
+                    const reversed = `${match2[2]}+${match2[1]}`;
+                    if (normalized === reversed) return true;
+                }
+            }
+
+            return false;
+        }
+
         function checkNumber(input, expected) {
             // Accepte , ou . comme séparateur décimal
             const normalized = input.trim().replace(',', '.');
@@ -528,19 +615,33 @@
                         = <input type="text" class="input-field input-small" id="q${questionNum}_calc1b" data-answer="${formatNumber(data.BC)}²" placeholder="...">
                         = <input type="text" class="input-field input-medium" id="q${questionNum}_calc1c" data-answer="${formatNumber(BC2)}" placeholder="..."><br><br>
 
-                        D'autre part, <input type="text" class="input-field input-small" id="q${questionNum}_calc2a" data-answer="AB²" placeholder="...">
-                        + <input type="text" class="input-field input-small" id="q${questionNum}_calc2b" data-answer="AC²" placeholder="...">
+                        D'autre part, <input type="text" class="input-field input-small" id="q${questionNum}_calc2a" data-answer="AB²" data-type="sum-part1" placeholder="...">
+                        + <input type="text" class="input-field input-small" id="q${questionNum}_calc2b" data-answer="AC²" data-type="sum-part2" placeholder="...">
                         = <input type="text" class="input-field input-small" id="q${questionNum}_calc2c" data-answer="${formatNumber(data.AB)}²" placeholder="...">
                         + <input type="text" class="input-field input-small" id="q${questionNum}_calc2d" data-answer="${formatNumber(data.AC)}²" placeholder="...">
                         = <input type="text" class="input-field input-medium" id="q${questionNum}_calc2e" data-answer="${formatNumber(AB2)}" placeholder="...">
                         + <input type="text" class="input-field input-medium" id="q${questionNum}_calc2f" data-answer="${formatNumber(AC2)}" placeholder="...">
                         = <input type="text" class="input-field input-medium" id="q${questionNum}_calc2g" data-answer="${formatNumber(sum)}" placeholder="..."><br><br>
 
-                        Ainsi <input type="text" class="input-field input-medium" id="q${questionNum}_calc3a" data-answer="${data.isRectangle ? 'AB² + AC²' : 'AB² + AC²'}" placeholder="...">
-                        <input type="text" class="input-field input-small" id="q${questionNum}_calc3b" data-answer="${data.isRectangle ? '=' : '≠'}" placeholder="= ou ≠">
+                        Ainsi <input type="text" class="input-field input-medium" id="q${questionNum}_calc3a" data-answer="AB² + AC²" data-type="sum" placeholder="...">
+                        <select class="select-field" id="q${questionNum}_calc3b" data-answer="${data.isRectangle ? '=' : '≠'}">
+                            <option value="">...</option>
+                            <option value="=">=</option>
+                            <option value="≠">≠</option>
+                        </select>
                         <input type="text" class="input-field input-medium" id="q${questionNum}_calc3c" data-answer="BC²" placeholder="...">,
-                        d'après la <input type="text" class="input-field input-xlarge" id="q${questionNum}_theoreme" data-answer="${data.isRectangle ? 'réciproque du théorème de Pythagore' : 'contraposée du théorème de Pythagore'}" placeholder="...">,
-                        <input type="text" class="input-field input-xlarge" id="q${questionNum}_conclusion" data-answer="${data.isRectangle ? 'le triangle ABC est rectangle en A' : 'le triangle ABC n\'est pas rectangle'}" placeholder="...">.
+                        d'après la <select class="select-field" id="q${questionNum}_theoreme" data-answer="${data.isRectangle ? 'réciproque du théorème de Pythagore' : 'contraposée du théorème de Pythagore'}" style="min-width: 250px;">
+                            <option value="">...</option>
+                            <option value="réciproque du théorème de Pythagore">réciproque du théorème de Pythagore</option>
+                            <option value="contraposée du théorème de Pythagore">contraposée du théorème de Pythagore</option>
+                        </select>,
+                        <select class="select-field" id="q${questionNum}_conclusion" data-answer="${data.isRectangle ? 'le triangle ABC est rectangle en A' : 'le triangle ABC n\'est pas rectangle'}" style="min-width: 280px;">
+                            <option value="">...</option>
+                            <option value="le triangle ABC est rectangle en A">le triangle ABC est rectangle en A</option>
+                            <option value="le triangle ABC est rectangle en B">le triangle ABC est rectangle en B</option>
+                            <option value="le triangle ABC est rectangle en C">le triangle ABC est rectangle en C</option>
+                            <option value="le triangle ABC n'est pas rectangle">le triangle ABC n'est pas rectangle</option>
+                        </select>.
                     </div>
 
                     <div class="explanation" id="explanation${questionNum}">
@@ -579,23 +680,33 @@
 
             if (answeredQuestions.includes(questionNum)) return;
 
-            const inputs = document.querySelectorAll(`#question${questionNum} .input-field`);
+            const fields = document.querySelectorAll(`#question${questionNum} .input-field, #question${questionNum} .select-field`);
             let allCorrect = true;
-            let totalInputs = inputs.length;
+            let totalInputs = fields.length;
             let correctInputs = 0;
 
-            inputs.forEach(input => {
-                const userAnswer = input.value;
-                const expectedAnswer = input.dataset.answer;
+            fields.forEach(field => {
+                const userAnswer = field.value;
+                const expectedAnswer = field.dataset.answer;
+                const fieldType = field.dataset.type;
                 let isCorrect = false;
 
                 // Vérifier selon le type de réponse
                 if (expectedAnswer.includes('[')) {
                     // C'est un segment
                     isCorrect = checkSegment(userAnswer, expectedAnswer);
+                } else if (fieldType === 'sum') {
+                    // C'est une somme (accepte ordre inversé)
+                    isCorrect = checkSum(userAnswer, expectedAnswer);
+                } else if (fieldType === 'sum-part1' || fieldType === 'sum-part2') {
+                    // Parties de la somme (accepte AB² ou AC², et aussi BA² ou CA²)
+                    const alt1 = 'AB²';
+                    const alt2 = 'AC²';
+                    isCorrect = checkSquared(userAnswer, alt1) || checkSquared(userAnswer, alt2);
                 } else if (expectedAnswer.includes('²') && !expectedAnswer.includes('+')) {
                     // C'est une expression avec carré simple (BC², AB², etc.)
-                    isCorrect = normalizeAnswer(userAnswer) === normalizeAnswer(expectedAnswer);
+                    // Accepte aussi l'ordre inversé (CB², BA², etc.)
+                    isCorrect = checkSquared(userAnswer, expectedAnswer);
                 } else if (expectedAnswer === '=' || expectedAnswer === '≠') {
                     // C'est un symbole
                     isCorrect = userAnswer.trim() === expectedAnswer;
@@ -603,24 +714,24 @@
                     // C'est du texte
                     isCorrect = normalizeAnswer(userAnswer) === normalizeAnswer(expectedAnswer);
                 } else if (expectedAnswer.includes('+')) {
-                    // C'est une somme
-                    isCorrect = normalizeAnswer(userAnswer) === normalizeAnswer(expectedAnswer);
+                    // C'est une somme (avec ordre inversé possible)
+                    isCorrect = checkSum(userAnswer, expectedAnswer);
                 } else {
                     // C'est un nombre
                     isCorrect = checkNumber(userAnswer, expectedAnswer);
                 }
 
                 if (isCorrect) {
-                    input.classList.add('correct');
-                    input.classList.remove('incorrect');
+                    field.classList.add('correct');
+                    field.classList.remove('incorrect');
                     correctInputs++;
                 } else {
-                    input.classList.add('incorrect');
-                    input.classList.remove('correct');
+                    field.classList.add('incorrect');
+                    field.classList.remove('correct');
                     allCorrect = false;
                 }
 
-                input.disabled = true;
+                field.disabled = true;
             });
 
             answeredQuestions.push(questionNum);
