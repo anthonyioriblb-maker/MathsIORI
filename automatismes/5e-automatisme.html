@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Automatismes 5e</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .top { text-align: center; color: white; margin-bottom: 20px; }
+    .top h1 { font-size: 2.2em; text-shadow: 2px 2px 4px rgba(0,0,0,0.25); }
+    .top p { opacity: 0.9; margin-top: 6px; }
+    .panel {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        padding: 24px;
+    }
+    .controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+    .controls label { font-weight: bold; color: #5a3d9e; font-size: 1.1em; }
+    .num-input { display: flex; align-items: center; gap: 6px; }
+    .num-input button {
+        width: 40px; height: 40px; border-radius: 10px;
+        border: 2px solid #5a3d9e; background: white; color: #5a3d9e;
+        font-size: 1.3em; font-weight: bold; cursor: pointer;
+    }
+    .num-input button:hover { background: #f1ecfa; }
+    .num-input input {
+        width: 80px; height: 40px; text-align: center;
+        font-size: 1.3em; font-weight: bold;
+        border: 2px solid #5a3d9e; border-radius: 10px; color: #5a3d9e;
+    }
+    .slider { width: 100%; max-width: 320px; }
+    .print-btn, .reset-btn, .dl-btn {
+        border: none; padding: 12px 22px; font-size: 1em; font-weight: bold;
+        border-radius: 12px; cursor: pointer;
+    }
+    .print-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 6px 16px rgba(102,126,234,0.35);
+    }
+    .print-btn:hover { opacity: 0.92; }
+    .reset-btn {
+        background: white;
+        color: #c0392b;
+        border: 2px solid #c0392b;
+    }
+    .reset-btn:hover { background: #fdecea; }
+    .dl-btn {
+        background: white;
+        color: #1a56db;
+        border: 2px solid #1a56db;
+    }
+    .dl-btn:hover { background: #eaf1ff; }
+
+    .controls2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+    .folder-btn {
+        background: white;
+        color: #555;
+        border: 2px solid #999;
+        border-radius: 10px;
+        padding: 6px 14px;
+        font-size: 0.85em;
+        cursor: pointer;
+    }
+    .folder-btn:hover { background: #f2f2f2; }
+    .save-status {
+        font-size: 0.85em;
+        color: #5a3d9e;
+        font-weight: bold;
+        min-height: 1.2em;
+    }
+
+    .hint {
+        text-align: center;
+        color: #777;
+        font-size: 0.9em;
+        margin-bottom: 16px;
+        font-style: italic;
+    }
+
+    .sheet {
+        border: 2px dashed #ccc;
+        border-radius: 10px;
+        padding: 14px;
+    }
+    .sheet-title {
+        text-align: center;
+        color: #333;
+        font-size: 1.15em;
+        margin-bottom: 12px;
+    }
+
+    .screen-view {
+        border: 2px dashed transparent;
+        border-radius: 8px;
+        padding: 8px;
+        transition: border-color 0.2s, background 0.2s;
+    }
+    .screen-view:hover, .screen-view:focus-within {
+        border-color: #764ba2;
+        background: #fbfaff;
+    }
+    .screen-view table { width: 100%; border-collapse: collapse; }
+    .screen-view td { border: 1px solid #000; padding: 10px; text-align: center; }
+
+    .print-grid {
+        display: none;
+    }
+    .cell {
+        border: 1px dashed #bbb;
+        border-radius: 8px;
+        padding: 6px;
+        overflow: hidden;
+    }
+    .cell table { width: 100%; border-collapse: collapse; }
+    .cell td { border: 1px solid #000; padding: 6px; text-align: center; }
+
+    .back {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: white;
+        text-decoration: none;
+        opacity: 0.9;
+    }
+    .back:hover { text-decoration: underline; }
+
+    @media print {
+        @page { size: landscape; margin: 10mm; }
+        html, body { background: white; margin: 0; padding: 0; }
+        .wrap { max-width: none; width: 100%; margin: 0; }
+        .top, .controls, .controls2, .hint, .back { display: none !important; }
+        .panel { box-shadow: none; padding: 0; border-radius: 0; width: 100%; }
+        .sheet { border: none; padding: 0; width: 100%; }
+        .sheet-title { font-size: 10pt; margin-bottom: 4mm; text-align: left; }
+        .screen-view { display: none !important; }
+        .print-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 8mm;
+            width: 100%;
+            height: 178mm;
+        }
+        .cell { border: 1px dashed #999; padding: 4mm; overflow: hidden; }
+        .cell table { width: 100%; height: 100%; }
+        .cell td { font-size: 11pt; padding: 6pt; }
+    }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top">
+        <h1>Automatismes 5e</h1>
+        <p>Choisis le numero du jour. A l'impression : une seule feuille, 4 exemplaires.</p>
+    </div>
+
+    <div class="panel">
+        <div class="controls">
+            <label for="num">Automatisme N</label>
+            <div class="num-input">
+                <button type="button" onclick="step(-1)">-</button>
+                <input id="num" type="number" min="1" max="3" value="1" onchange="setNum(this.value)">
+                <button type="button" onclick="step(1)">+</button>
+            </div>
+            <input class="slider" id="slider" type="range" min="1" max="3" value="1" oninput="setNum(this.value)">
+            <button class="print-btn" onclick="window.print()">Imprimer</button>
+            <button class="reset-btn" onclick="resetCurrent()">Reinitialiser</button>
+            <button class="dl-btn" onclick="downloadCurrent()">Telecharger cette version</button>
+        </div>
+        <div class="controls2">
+            <button class="folder-btn" type="button" onclick="chooseFolder()">Choisir le dossier d'enregistrement</button>
+            <span class="save-status" id="save-status"></span>
+        </div>
+        <p class="hint">Clique directement sur un nombre ou un texte ci-dessous pour le modifier. Choisis une fois le dossier "automatismes" pour que le bouton Telecharger y enregistre directement (Chrome/Edge uniquement).</p>
+
+        <div class="sheet">
+            <div class="sheet-title" id="sheet-title">Automatismes 5e - N1</div>
+            <div class="screen-view" id="screen-view" contenteditable="true" spellcheck="false"></div>
+            <div class="print-grid" id="print-grid"></div>
+        </div>
+    </div>
+
+    <a class="back" href="classe-automatismes.html">Retour aux automatismes</a>
+</div>
+
+<script>
+    const FRAGMENTS = {"1": "<table>\n<tr><td>Poser l'addition : 34,7&nbsp;+&nbsp;8,25 =</td><td>&hellip;&hellip;</td></tr>\n<tr><td>Poser la multiplication : 23&nbsp;&times;&nbsp;6 =</td><td>&hellip;&hellip;</td></tr>\n<tr><td>Compl&eacute;ter la fraction &eacute;quivalente : 3/4 = &hellip;&hellip;/8</td><td>&hellip;&hellip;</td></tr>\n<tr><td colspan=\"2\" style=\"text-align:left\">Calculer le p&eacute;rim&egrave;tre d'un rectangle de longueur 7&nbsp;cm et largeur 4&nbsp;cm.<br>&hellip;&hellip;&hellip; cm</td></tr>\n<tr><td>Calculer : 25&nbsp;% de 60 =</td><td>&hellip;&hellip;</td></tr>\n</table>", "2": "<table>\n<tr><td>Poser la soustraction : 52,3&nbsp;&minus;&nbsp;18,45 =</td><td>&hellip;&hellip;</td></tr>\n<tr><td colspan=\"2\" style=\"text-align:left\">Poser la division euclidienne de 47 par 5 : quotient et reste.<br>q = &hellip;&hellip; ; r = &hellip;&hellip;</td></tr>\n<tr><td colspan=\"2\" style=\"text-align:left\">Ranger dans l'ordre croissant : 3,4&nbsp;;&nbsp;3,04&nbsp;;&nbsp;3,45&nbsp;;&nbsp;3,1<br>&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;</td></tr>\n<tr><td>Un triangle a trois c&ocirc;t&eacute;s de m&ecirc;me longueur. Comment l'appelle-t-on&nbsp;?</td><td>&hellip;&hellip;</td></tr>\n<tr><td colspan=\"2\" style=\"text-align:left\">Tableau de proportionnalit&eacute; :<br>3 &rarr; 12 &nbsp;&nbsp;&nbsp;&nbsp; 5 &rarr; &hellip;&hellip;</td></tr>\n</table>", "3": "<table>\n<tr><td>Calculer : 4,5&nbsp;&times;&nbsp;100 =</td><td>&hellip;&hellip;</td></tr>\n<tr><td>Simplifier la fraction : 6/9 =</td><td>&hellip;&hellip;</td></tr>\n<tr><td colspan=\"2\" style=\"text-align:left\">Un cube a combien de faces&nbsp;? de sommets&nbsp;? d'ar&ecirc;tes&nbsp;?<br>faces&nbsp;: &hellip;&hellip; ; sommets&nbsp;: &hellip;&hellip; ; ar&ecirc;tes&nbsp;: &hellip;&hellip;</td></tr>\n<tr><td>Compl&eacute;ter la suite logique : 15 ; 30 ; 45 ; &hellip;&hellip;</td><td>&hellip;&hellip;</td></tr>\n<tr><td>192 est-il divisible par 3&nbsp;?</td><td>&hellip;&hellip;</td></tr>\n</table>"};
+    const TOTAL = 3;
+    let currentNum = 1;
+    let loadToken = 0;
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function loadFragment(n) {
+        if (!window.fetch) return Promise.resolve(FRAGMENTS[n]);
+        return fetch('5e/data/N' + pad2(n) + '.html', {cache: 'no-store'}).then(function(resp) {
+            if (!resp.ok) return FRAGMENTS[n];
+            return resp.text().then(function(text) {
+                if (!text || text.trim().length === 0) return FRAGMENTS[n];
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(text, 'text/html');
+                var contentEl = doc.querySelector('.content');
+                if (!contentEl) return FRAGMENTS[n];
+                var inner = contentEl.innerHTML.split('../src_images/').join('5e/src_images/');
+                FRAGMENTS[n] = inner;
+                return inner;
+            });
+        }).catch(function() {
+            return FRAGMENTS[n];
+        });
+    }
+
+    function render(n) {
+        var token = ++loadToken;
+        document.getElementById('sheet-title').textContent = 'Automatismes 5e - N' + n;
+        document.getElementById('screen-view').innerHTML = '<p style="text-align:center;color:#999;padding:30px;">Chargement...</p>';
+        loadFragment(n).then(function(content) {
+            if (token !== loadToken) return;
+            currentNum = n;
+            document.getElementById('screen-view').innerHTML = content;
+        });
+    }
+
+    function setNum(v) {
+        let n = parseInt(v, 10);
+        if (isNaN(n)) n = 1;
+        n = Math.max(1, Math.min(TOTAL, n));
+        document.getElementById('num').value = n;
+        document.getElementById('slider').value = n;
+        if (n === currentNum) return;
+        render(n);
+    }
+
+    function step(delta) {
+        const cur = parseInt(document.getElementById('num').value, 10) || 1;
+        setNum(cur + delta);
+    }
+
+    function resetCurrent() {
+        document.getElementById('screen-view').innerHTML = FRAGMENTS[currentNum];
+    }
+
+    function syncPrintGrid() {
+        const content = document.getElementById('screen-view').innerHTML;
+        const grid = document.getElementById('print-grid');
+        grid.innerHTML = '';
+        for (let i = 0; i < 4; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.innerHTML = content;
+            grid.appendChild(cell);
+        }
+    }
+
+    window.addEventListener('beforeprint', syncPrintGrid);
+
+    const IDB_NAME = 'automatismes5e';
+    const IDB_STORE = 'handles';
+
+    function idbOpen() {
+        return new Promise(function(resolve, reject) {
+            var req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function() { req.result.createObjectStore(IDB_STORE); };
+            req.onsuccess = function() { resolve(req.result); };
+            req.onerror = function() { reject(req.error); };
+        });
+    }
+
+    function idbSet(key, value) {
+        return idbOpen().then(function(db) {
+            return new Promise(function(resolve, reject) {
+                var tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put(value, key);
+                tx.oncomplete = function() { resolve(); };
+                tx.onerror = function() { reject(tx.error); };
+            });
+        });
+    }
+
+    function idbGet(key) {
+        return idbOpen().then(function(db) {
+            return new Promise(function(resolve, reject) {
+                var tx = db.transaction(IDB_STORE, 'readonly');
+                var req = tx.objectStore(IDB_STORE).get(key);
+                req.onsuccess = function() { resolve(req.result); };
+                req.onerror = function() { reject(req.error); };
+            });
+        });
+    }
+
+    function showSaveStatus(msg) {
+        var el = document.getElementById('save-status');
+        if (!el) return;
+        el.textContent = msg;
+        setTimeout(function() {
+            if (el.textContent === msg) el.textContent = '';
+        }, 5000);
+    }
+
+    function chooseFolder() {
+        if (!('showDirectoryPicker' in window)) {
+            alert("Cette fonction n'est disponible que sur Chrome ou Edge, et seulement si la page est ouverte via une adresse web (pas en double-cliquant sur le fichier). Le bouton Telecharger classique reste disponible.");
+            return;
+        }
+        window.showDirectoryPicker().then(function(handle) {
+            return idbSet('automatismesDir', handle).then(function() {
+                showSaveStatus('Dossier choisi : ' + handle.name + '. Les prochains enregistrements iront directement dedans.');
+            });
+        }).catch(function(e) {
+            if (e && e.name !== 'AbortError') console.warn(e);
+        });
+    }
+
+    function saveFile(filename, htmlContent) {
+        var directSave = function() {
+            if (!('showDirectoryPicker' in window)) return Promise.resolve(false);
+            return idbGet('automatismesDir').catch(function(){ return null; }).then(function(handle) {
+                if (!handle) return false;
+                return handle.queryPermission({mode: 'readwrite'}).then(function(perm) {
+                    if (perm === 'granted') return true;
+                    return handle.requestPermission({mode: 'readwrite'}).then(function(p) { return p === 'granted'; });
+                }).then(function(granted) {
+                    if (!granted) return false;
+                    return handle.getFileHandle(filename, {create: true}).then(function(fileHandle) {
+                        return fileHandle.createWritable().then(function(writable) {
+                            return writable.write(htmlContent).then(function() {
+                                return writable.close();
+                            }).then(function() { return true; });
+                        });
+                    });
+                }).catch(function(e) {
+                    console.warn('direct save failed', e);
+                    return false;
+                });
+            });
+        };
+        return directSave().then(function(saved) {
+            if (saved) {
+                showSaveStatus('Enregistre directement : ' + filename);
+                return true;
+            }
+            var blob = new Blob([htmlContent], {type: 'text/html;charset=utf-8'});
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+            showSaveStatus('Telecharge dans tes telechargements : ' + filename);
+            return false;
+        });
+    }
+
+    function updateFolderStatus() {
+        if (!('showDirectoryPicker' in window)) return;
+        idbGet('automatismesDir').then(function(handle) {
+            if (handle) showSaveStatus('Dossier lie : ' + handle.name);
+        }).catch(function(){});
+    }
+
+    function downloadHtml(n, editedContent, originalContent) {
+        var css = ".wrap{max-width:900px;margin:0 auto}.top{text-align:center;color:#fff;margin-bottom:20px}.top h1{font-size:2em;text-shadow:2px 2px 4px rgba(0,0,0,.25)}.top p{opacity:.9;margin-top:6px;font-size:.9em}.panel{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:24px}.controls{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}.print-btn,.reset-btn,.dl-btn{border:none;padding:12px 22px;font-size:1em;font-weight:bold;border-radius:12px;cursor:pointer}.print-btn{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;box-shadow:0 6px 16px rgba(102,126,234,.35)}.print-btn:hover{opacity:.92}.reset-btn{background:#fff;color:#c0392b;border:2px solid #c0392b}.reset-btn:hover{background:#fdecea}.dl-btn{background:#fff;color:#1a56db;border:2px solid #1a56db}.dl-btn:hover{background:#eaf1ff}.controls2{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.folder-btn{background:#fff;color:#555;border:2px solid #999;border-radius:10px;padding:6px 14px;font-size:.85em;cursor:pointer}.folder-btn:hover{background:#f2f2f2}.save-status{font-size:.85em;color:#5a3d9e;font-weight:bold;min-height:1.2em}.hint{text-align:center;color:#777;font-size:.85em;margin-bottom:16px;font-style:italic}.sheet{border:2px dashed #ccc;border-radius:10px;padding:14px}.sheet-title{text-align:center;color:#333;font-size:1.15em;margin-bottom:12px}.screen-view{border:2px dashed transparent;border-radius:8px;padding:8px}.screen-view table{width:100%;border-collapse:collapse}.screen-view td{border:1px solid #000;padding:10px;text-align:center}.print-grid{display:none}.cell{border:1px dashed #bbb;border-radius:8px;padding:6px;overflow:hidden}.cell table{width:100%;border-collapse:collapse}.cell td{border:1px solid #000;padding:6px;text-align:center}.back{display:block;text-align:center;margin-top:20px;color:#fff;text-decoration:none;opacity:.9}.back:hover{text-decoration:underline}body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px}*{margin:0;padding:0;box-sizing:border-box}@media print{@page{size:landscape;margin:10mm}html,body{background:#fff;margin:0;padding:0}.wrap{max-width:none;width:100%;margin:0}.top,.controls,.controls2,.hint,.back{display:none!important}.panel{box-shadow:none;padding:0;border-radius:0;width:100%}.sheet{border:none;padding:0;width:100%}.sheet-title{font-size:10pt;margin-bottom:4mm;text-align:left}.screen-view{display:none!important}.print-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8mm;width:100%;height:178mm}.cell{border:1px dashed #999;padding:4mm;overflow:hidden}.cell table{width:100%;height:100%}.cell td{font-size:11pt;padding:6pt}}";
+
+        var dateStr = new Date().toLocaleDateString('fr-FR');
+
+        var bodyHtml = '<div class="wrap"><div class="top"><h1>Automatisme 5e - N' + n + '</h1>' +
+            '<p>Version enregistree le ' + dateStr + '.</p></div>' +
+            '<div class="panel"><div class="controls">' +
+            '<button class="print-btn" onclick="window.print()">Imprimer</button>' +
+            '<button class="reset-btn" onclick="resetToOriginal()">Revenir a l\'original</button>' +
+            '<button class="dl-btn" onclick="downloadAgain()">Telecharger cette version</button>' +
+            '</div><div class="controls2">' +
+            '<button class="folder-btn" type="button" onclick="chooseFolder()">Choisir le dossier d\'enregistrement</button>' +
+            '<span class="save-status" id="save-status"></span>' +
+            '</div><p class="hint">Clique directement sur un nombre ou un texte ci-dessous pour le modifier.</p>' +
+            '<div class="sheet"><div class="sheet-title">Automatismes 5e - N' + n + '</div>' +
+            '<div class="screen-view" id="screen-view" contenteditable="true" spellcheck="false"></div>' +
+            '<div class="print-grid" id="print-grid"></div></div></div>' +
+            '<a class="back" href="5e-automatisme.html">Retour a la liste complete</a></div>';
+
+        var helperFns = [idbOpen, idbSet, idbGet, showSaveStatus, chooseFolder, saveFile, updateFolderStatus];
+        var helperSrc = helperFns.map(function(fn) { return fn.toString(); }).join('\n') + '\n';
+
+        var script =
+            'const IDB_NAME = ' + JSON.stringify(IDB_NAME) + ';\n' +
+            'const IDB_STORE = ' + JSON.stringify(IDB_STORE) + ';\n' +
+            helperSrc +
+            'const N = ' + JSON.stringify(n) + ';\n' +
+            'const ORIGINAL = ' + JSON.stringify(originalContent) + ';\n' +
+            'const INITIAL = ' + JSON.stringify(editedContent) + ';\n' +
+            'document.getElementById("screen-view").innerHTML = INITIAL;\n' +
+            'function resetToOriginal(){ document.getElementById("screen-view").innerHTML = ORIGINAL; }\n' +
+            'function syncPrintGrid(){\n' +
+            '  const content = document.getElementById("screen-view").innerHTML;\n' +
+            '  const grid = document.getElementById("print-grid");\n' +
+            '  grid.innerHTML = "";\n' +
+            '  for (let i=0;i<4;i++){\n' +
+            '    const cell=document.createElement("div");\n' +
+            '    cell.className="cell";\n' +
+            '    cell.innerHTML=content;\n' +
+            '    grid.appendChild(cell);\n' +
+            '  }\n' +
+            '}\n' +
+            'window.addEventListener("beforeprint", syncPrintGrid);\n' +
+            'var downloadHtml = ' + downloadHtml.toString() + ';\n' +
+            'function downloadAgain(){\n' +
+            '  const edited = document.getElementById("screen-view").innerHTML;\n' +
+            '  downloadHtml(N, edited, ORIGINAL);\n' +
+            '}\n' +
+            'updateFolderStatus();\n';
+
+        var fullHtml = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n' +
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+            '<title>Automatisme 5e - N' + n + ' (modifie)</title>\n' +
+            '<style>' + css + '</style>\n</head>\n<body>\n' + bodyHtml +
+            '\n<' + 'script>\n' + script + '<' + '/script>\n</body>\n</html>\n';
+
+        saveFile('automatisme_5e_N' + n + '_modifie.html', fullHtml);
+    }
+
+    function downloadCurrent() {
+        downloadHtml(currentNum, document.getElementById('screen-view').innerHTML, FRAGMENTS[currentNum]);
+    }
+
+    render(1);
+    updateFolderStatus();
+</script>
+</body>
+</html>
