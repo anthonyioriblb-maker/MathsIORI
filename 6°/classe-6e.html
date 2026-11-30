@@ -161,12 +161,15 @@
             },
 
             chapitre6: {
-                disponible: false,
+                disponible: true,
                 titre: "Opérations",
                 description: "Addition, soustraction, multiplication, division — priorités opératoires.",
                 emoji: "➕",
                 cours:     { actif: true,  fichier: "chapitre06 - Operations/cours.html" },
-                exercices: { actif: false, items: [] },
+                exercices: { actif: true,  items: [
+                    { titre: "Exercices opérations",              fichier: "chapitre06 - Operations/exercices/Exercices_Operations.html" },
+                    { titre: "Exercices opérations (correction)", fichier: "chapitre06 - Operations/exercices/Exercices_Operations_Correction.html", cachee: true }
+                ]},
                 quiz:      { actif: false, items: [] }
             },
 
