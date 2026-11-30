@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les opérations - Exercices (correction)</title>
+    <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 16px; line-height: 1.5; color:#111; }
+    h1 { text-align: center; color: #2E75B5; margin: 4px 0 2px; font-size: 1.6em; }
+    .subtitle { text-align: center; font-weight: bold; margin-bottom: 10px; }
+    h2 { color: #2E75B5; border-bottom: 2px solid #2E75B5; padding-bottom: 3px; margin: 14px 0 8px; font-size: 1.2em; }
+    h3 { color:#2E75B5; margin: 18px 0 4px; font-size: 1.1em; text-transform: uppercase; letter-spacing: .5px; }
+    .poser { display: grid; gap: 8px; margin: 6px 0; }
+    .poser > div { border: 1px solid #9bb7d4; border-radius: 4px; padding: 3px 6px; min-height: 32mm;
+       background-image: linear-gradient(#dde6ef 1px, transparent 1px), linear-gradient(90deg, #dde6ef 1px, transparent 1px);
+       background-size: 5mm 5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .liste { display:grid; gap:4px 16px; margin:6px 0 6px 20px; } .liste.c3 { grid-template-columns: repeat(3, 1fr); } .liste.c4 { grid-template-columns: repeat(4, 1fr); }
+    .poser.c3 { grid-template-columns: repeat(3, 1fr); } .poser.c4 { grid-template-columns: repeat(4, 1fr); }
+    .poser > div b { background:#fff; padding: 0 3px; }
+    .lignes { border-bottom: 1px dotted #888; height: 7.5mm; }
+    .rep { color: #c0392b; font-weight: bold; } .poser .rep { white-space: nowrap; }
+    .etape { margin: 2px 0 2px 20px; }
+    p { margin: 6px 0; }
+    .home-button { display:inline-block; text-decoration:none; }
+    @media print {
+      @page { margin: 14mm 10mm; }
+      body { padding: 0; max-width: 100%; font-size: 11pt; line-height: 1.35; }
+      .home-button { display: none; }
+      h1 { font-size: 1.3em; } h2 { margin: 6px 0 3px; font-size: 1.05em; break-after: avoid; } h3 { margin: 10px 0 2px; break-after: avoid; } p { margin: 3px 0; }
+      .bloc { break-inside: avoid; }
+      .rep { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+    <a href="../../classe-6e.html" class="home-button" style="margin: 10px 0;">← Retour au choix des chapitres</a>
+    <h1>Exercices du chapitre 6</h1>
+    <div class="subtitle">Les opérations</div>
+
+    <h3>Calculs posés</h3>
+    <div class="bloc">
+    <h2>Exercice 1</h2>
+    <p>Pose et effectue les additions.</p>
+    <div class="poser c3" ><div style="min-height:0;background:none"><b>a.</b> 345,8 + 67,25 = <span class="rep">413,05</span></div><div style="min-height:0;background:none"><b>b.</b> 1 208 + 93,74 + 5,6 = <span class="rep">1 307,34</span></div><div style="min-height:0;background:none"><b>c.</b> 0,875 + 12,4 = <span class="rep">13,275</span></div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 2</h2>
+    <p>Pose et effectue les soustractions.</p>
+    <div class="poser c3" ><div style="min-height:0;background:none"><b>a.</b> 92,4 − 37,85 = <span class="rep">54,55</span></div><div style="min-height:0;background:none"><b>b.</b> 500 − 128,6 = <span class="rep">371,4</span></div><div style="min-height:0;background:none"><b>c.</b> 70,03 − 8,7 = <span class="rep">61,33</span></div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 3</h2>
+    <p>Pose et effectue les multiplications.</p>
+    <div class="poser c4" ><div style="min-height:0;background:none"><b>a.</b> 347 × 28 = <span class="rep">9 716</span></div><div style="min-height:0;background:none"><b>b.</b> 6,4 × 3,7 = <span class="rep">23,68</span></div><div style="min-height:0;background:none"><b>c.</b> 12,05 × 2,6 = <span class="rep">31,33</span></div><div style="min-height:0;background:none"><b>d.</b> 0,48 × 15 = <span class="rep">7,2</span></div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 4</h2>
+    <p>Pose et effectue les divisions euclidiennes, puis écris l’égalité dividende = diviseur × quotient + reste.</p>
+    <div class="poser c3" ><div style="min-height:0;background:none"><b>a.</b> 857 ÷ 6 :<br><span class="rep">quotient 142, reste 5<br>857 = 6 × 142 + 5</span></div><div style="min-height:0;background:none"><b>b.</b> 2 345 ÷ 17 :<br><span class="rep">quotient 137, reste 16<br>2 345 = 17 × 137 + 16</span></div><div style="min-height:0;background:none"><b>c.</b> 9 060 ÷ 35 :<br><span class="rep">quotient 258, reste 30<br>9 060 = 35 × 258 + 30</span></div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 5</h2>
+    <p>Pose et effectue les divisions décimales.</p>
+    <div class="poser c4" ><div style="min-height:0;background:none"><b>a.</b> 87 ÷ 4 = <span class="rep">21,75</span></div><div style="min-height:0;background:none"><b>b.</b> 15,6 ÷ 6 = <span class="rep">2,6</span></div><div style="min-height:0;background:none"><b>c.</b> 46,8 ÷ 8 = <span class="rep">5,85</span></div><div style="min-height:0;background:none"><b>d.</b> 23 ÷ 8 = <span class="rep">2,875</span></div></div>
+    </div>
+
+    <h3>Problèmes</h3>
+    <div class="bloc">
+    <h2>Exercice 6</h2>
+    <p>Léa achète un livre à 12,85 € et un stylo à 3,40 €. Combien dépense-t-elle ?</p>
+    <p class="etape">12,85 + 3,40 = 16,25</p>
+    <p class="etape">Léa dépense <span class='rep'>16,25 €</span>.</p>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 7</h2>
+    <p>Un rouleau contient 25 m de ficelle. On en coupe 7,65 m. Quelle longueur de ficelle reste-t-il sur le rouleau ?</p>
+    <p class="etape">25 − 7,65 = 17,35</p>
+    <p class="etape">Il reste <span class='rep'>17,35 m</span> de ficelle.</p>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 8</h2>
+    <p>250 élèves partent en sortie. Un car contient 48 places. Combien de cars faut-il réserver ?</p>
+    <p class="etape">Division euclidienne de 250 par 48 : 250 = 48 × 5 + 10.</p>
+    <p class="etape">5 cars ne suffisent pas : il reste 10 élèves sans place.</p>
+    <p class="etape">Il faut réserver <span class='rep'>6 cars</span>.</p>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 9</h2>
+    <p>Cinq amis se partagent équitablement une addition de 63,50 €. Combien chacun doit-il payer ?</p>
+    <p class="etape">63,50 ÷ 5 = 12,70</p>
+    <p class="etape">Chacun paie <span class='rep'>12,70 €</span>.</p>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 10</h2>
+    <p>Tom achète 4 cahiers à 2,35 € l’un et une trousse à 6,80 €. Il paie avec un billet de 20 €. Combien la caissière lui rend-elle ?</p>
+    <p class="etape">Prix des cahiers : 4 × 2,35 = 9,40 €.</p>
+    <p class="etape">Prix total : 9,40 + 6,80 = 16,20 €.</p>
+    <p class="etape">Monnaie rendue : 20 − 16,20 = 3,80.</p>
+    <p class="etape">La caissière lui rend <span class='rep'>3,80 €</span>.</p>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 11</h2>
+    <p>Un fermier a ramassé 1 350 œufs. Il les range dans des boîtes de 12.<br><strong>a.</strong> Combien de boîtes pleines peut-il remplir ? Combien d’œufs reste-t-il ?<br><strong>b.</strong> Il vend chaque boîte pleine 3,20 €. Combien gagne-t-il s’il vend toutes les boîtes pleines ?</p>
+    <p class="etape"><strong>a.</strong> Division euclidienne de 1 350 par 12 : 1 350 = 12 × 112 + 6.</p>
+    <p class="etape">Il remplit <span class='rep'>112 boîtes</span> et il reste <span class='rep'>6 œufs</span>.</p>
+    <p class="etape"><strong>b.</strong> 112 × 3,20 = 358,40</p>
+    <p class="etape">Il gagne <span class='rep'>358,40 €</span>.</p>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 12</h2>
+    <p>Pour une sortie, une classe de 24 élèves paie la location d’un car 540 € et une entrée à 7,50 € par élève.<br><strong>a.</strong> Quel est le coût total de la sortie ?<br><strong>b.</strong> Le coût est partagé équitablement entre les élèves. Combien chaque élève doit-il payer ?</p>
+    <p class="etape"><strong>a.</strong> Prix des entrées : 24 × 7,50 = 180 €.</p>
+    <p class="etape">Coût total : 540 + 180 = 720. La sortie coûte <span class='rep'>720 €</span>.</p>
+    <p class="etape"><strong>b.</strong> 720 ÷ 24 = 30</p>
+    <p class="etape">Chaque élève paie <span class='rep'>30 €</span>.</p>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 13</h2>
+    <p>Monsieur Martin veut entourer son jardin rectangulaire de 12,5 m de long et 8,4 m de large avec du grillage. Le grillage coûte 4,75 € le mètre.<br><strong>a.</strong> Quelle longueur de grillage doit-il acheter ?<br><strong>b.</strong> Combien va-t-il payer ?</p>
+    <p class="etape"><strong>a.</strong> Périmètre du jardin : 12,5 + 8,4 + 12,5 + 8,4 = 41,8.</p>
+    <p class="etape">Il doit acheter <span class='rep'>41,8 m</span> de grillage.</p>
+    <p class="etape"><strong>b.</strong> 41,8 × 4,75 = 198,55</p>
+    <p class="etape">Il va payer <span class='rep'>198,55 €</span>.</p>
+    </div>
+
+    <script src="../../../impression.js"></script>
+</body>
+</html>

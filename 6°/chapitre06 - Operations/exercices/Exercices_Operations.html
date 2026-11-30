@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les opérations - Exercices</title>
+    <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 16px; line-height: 1.5; color:#111; }
+    h1 { text-align: center; color: #2E75B5; margin: 4px 0 2px; font-size: 1.6em; }
+    .subtitle { text-align: center; font-weight: bold; margin-bottom: 10px; }
+    h2 { color: #2E75B5; border-bottom: 2px solid #2E75B5; padding-bottom: 3px; margin: 14px 0 8px; font-size: 1.2em; }
+    h3 { color:#2E75B5; margin: 18px 0 4px; font-size: 1.1em; text-transform: uppercase; letter-spacing: .5px; }
+    .poser { display: grid; gap: 8px; margin: 6px 0; }
+    .poser > div { border: 1px solid #9bb7d4; border-radius: 4px; padding: 3px 6px; min-height: 32mm;
+       background-image: linear-gradient(#dde6ef 1px, transparent 1px), linear-gradient(90deg, #dde6ef 1px, transparent 1px);
+       background-size: 5mm 5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .liste { display:grid; gap:4px 16px; margin:6px 0 6px 20px; } .liste.c3 { grid-template-columns: repeat(3, 1fr); } .liste.c4 { grid-template-columns: repeat(4, 1fr); }
+    .poser.c3 { grid-template-columns: repeat(3, 1fr); } .poser.c4 { grid-template-columns: repeat(4, 1fr); }
+    .poser > div b { background:#fff; padding: 0 3px; }
+    .lignes { border-bottom: 1px dotted #888; height: 7.5mm; }
+    .pb { display:inline; color:#2E75B5; font-size:1em; margin:0; }
+    .rep { color: #c0392b; font-weight: bold; } .poser .rep { white-space: nowrap; }
+    .etape { margin: 2px 0 2px 20px; }
+    p { margin: 6px 0; }
+    .home-button { display:inline-block; text-decoration:none; }
+    @media print {
+      @page { margin: 14mm 10mm; }
+      body { padding: 0; max-width: 100%; font-size: 11pt; line-height: 1.35; }
+      .home-button { display: none; }
+      h1 { font-size: 1.3em; } h2 { margin: 6px 0 3px; font-size: 1.05em; break-after: avoid; } h3 { margin: 10px 0 2px; break-after: avoid; } p { margin: 3px 0; }
+      .bloc { break-inside: avoid; }
+      .rep { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+    <a href="../../classe-6e.html" class="home-button" style="margin: 10px 0;">← Retour au choix des chapitres</a>
+    <h1>Exercices du chapitre 6</h1>
+    <div class="subtitle">Les opérations</div>
+
+    <h3>Calculs posés</h3>
+    <div class="bloc">
+    <h2>Exercice 1</h2>
+    <p>Pose et effectue les additions.</p>
+    <div class="liste c3"><div><b>a.</b> 345,8 + 67,25</div><div><b>b.</b> 1 208 + 93,74 + 5,6</div><div><b>c.</b> 0,875 + 12,4</div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 2</h2>
+    <p>Pose et effectue les soustractions.</p>
+    <div class="liste c3"><div><b>a.</b> 92,4 − 37,85</div><div><b>b.</b> 500 − 128,6</div><div><b>c.</b> 70,03 − 8,7</div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 3</h2>
+    <p>Pose et effectue les multiplications.</p>
+    <div class="liste c4"><div><b>a.</b> 347 × 28</div><div><b>b.</b> 6,4 × 3,7</div><div><b>c.</b> 12,05 × 2,6</div><div><b>d.</b> 0,48 × 15</div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 4</h2>
+    <p>Pose et effectue les divisions euclidiennes, puis écris l’égalité dividende = diviseur × quotient + reste.</p>
+    <div class="liste c3"><div><b>a.</b> 857 ÷ 6</div><div><b>b.</b> 2 345 ÷ 17</div><div><b>c.</b> 9 060 ÷ 35</div></div>
+    </div>
+    <div class="bloc">
+    <h2>Exercice 5</h2>
+    <p>Pose et effectue les divisions décimales.</p>
+    <div class="liste c4"><div><b>a.</b> 87 ÷ 4</div><div><b>b.</b> 15,6 ÷ 6</div><div><b>c.</b> 46,8 ÷ 8</div><div><b>d.</b> 23 ÷ 8</div></div>
+    </div>
+
+    <h3>Problèmes</h3>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 6.</h4> <span>Léa achète un livre à 12,85 € et un stylo à 3,40 €. Combien dépense-t-elle ?</span>
+    </div>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 7.</h4> <span>Un rouleau contient 25 m de ficelle. On en coupe 7,65 m. Quelle longueur de ficelle reste-t-il sur le rouleau ?</span>
+    </div>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 8.</h4> <span>250 élèves partent en sortie. Un car contient 48 places. Combien de cars faut-il réserver ?</span>
+    </div>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 9.</h4> <span>Cinq amis se partagent équitablement une addition de 63,50 €. Combien chacun doit-il payer ?</span>
+    </div>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 10.</h4> <span>Tom achète 4 cahiers à 2,35 € l’un et une trousse à 6,80 €. Il paie avec un billet de 20 €. Combien la caissière lui rend-elle ?</span>
+    </div>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 11.</h4> <span>Un fermier a ramassé 1 350 œufs. Il les range dans des boîtes de 12.<br><strong>a.</strong> Combien de boîtes pleines peut-il remplir ? Combien d’œufs reste-t-il ?<br><strong>b.</strong> Il vend chaque boîte pleine 3,20 €. Combien gagne-t-il s’il vend toutes les boîtes pleines ?</span>
+    </div>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 12.</h4> <span>Pour une sortie, une classe de 24 élèves paie la location d’un car 540 € et une entrée à 7,50 € par élève.<br><strong>a.</strong> Quel est le coût total de la sortie ?<br><strong>b.</strong> Le coût est partagé équitablement entre les élèves. Combien chaque élève doit-il payer ?</span>
+    </div>
+    <div class="bloc" style="margin-top:8px">
+    <h4 class="pb">Exercice 13.</h4> <span>Monsieur Martin veut entourer son jardin rectangulaire de 12,5 m de long et 8,4 m de large avec du grillage. Le grillage coûte 4,75 € le mètre.<br><strong>a.</strong> Quelle longueur de grillage doit-il acheter ?<br><strong>b.</strong> Combien va-t-il payer ?</span>
+    </div>
+
+    <script src="../../../impression.js"></script>
+</body>
+</html>
