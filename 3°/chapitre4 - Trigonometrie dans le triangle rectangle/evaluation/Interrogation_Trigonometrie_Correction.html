@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Interrogation - Trigonométrie - Correction</title>
+<style>
+  :root{ --rouge:#c0392b; --bleu:#2980b9; --gris:#7f8c8d; --encre:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; }
+  .page{ max-width:800px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:36px 44px 44px; }
+  .entete{ border:2px solid #333; border-radius:8px; padding:12px 16px; line-height:2; margin-bottom:18px; font-size:0.95em; }
+  .entete .ligne{ display:inline-block; min-width:60px; border-bottom:1px solid #333; margin-left:4px; }
+  h2.exo{ break-after:avoid; font-size:1.1em; color:var(--bleu); text-decoration:underline; margin:20px 0 10px; }
+  p{ margin:4px 0; line-height:1.6; }
+  .ligne-rep{ border-bottom:1px dotted #555; height:34px; }
+  .rep{ color:var(--rouge); font-weight:bold; }
+  .badge-correction{ display:block; text-align:center; margin:0 auto 20px; background:var(--rouge); color:#fff; font-weight:bold; letter-spacing:0.06em; width:fit-content; padding:4px 18px; border-radius:20px; font-size:0.85em; }
+  .ex{ display:flex; gap:20px; align-items:flex-start; }
+  .ex .txt{ flex:1; }
+  .ex svg{ flex:none; }
+  .deux{ display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; }
+  .cadre{ border:1.5px solid #999; border-radius:6px; padding:8px 10px; }
+  .cadre .lab{ font-weight:bold; color:var(--bleu); }
+  .calc div{ line-height:2.2; }
+  .concl{ font-style:italic; }
+  .q{ margin:3px 0 3px 18px; line-height:1.9; }
+  .grille3{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px 16px; margin-left:18px; line-height:2.1; }
+  .frac{ display:inline-block; margin:0 .15em; vertical-align:middle; text-align:center; }
+  .frac > .num{ display:block; padding:0 .1em 2px; border-bottom:1px solid black; }
+  .frac > .den{ display:block; padding:2px .1em 0; }
+  .angle { position: relative; display: inline-block; line-height: 1; }
+  .angle::before, .angle::after { content: ''; position: absolute; top: -0.16em; width: 52%; height: 0.065em; font-size: 1em; font-weight: normal; background: currentColor; border-radius: 0.04em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .angle::before { left: 0; right: auto; transform-origin: 0 50%; transform: rotate(-11deg); }
+  .angle::after { right: 0; left: auto; transform-origin: 100% 50%; transform: rotate(11deg); }
+  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
+  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
+  @media print{
+    @page{ margin:10mm; }
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; padding:4mm; }
+    .toolbar{ display:none !important; }
+    .ex, .cadre{ break-inside:avoid; }
+    .rep{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="page">
+<span class="badge-correction">CORRECTION</span>
+<h2 class="exo">Exercice n° 1</h2>
+<div class="ex"><div class="txt"><p>DEF est un triangle rectangle en E.</p><p class="q"><b>1.</b> Figure :</p><div style="margin-left:18px"><svg viewBox="-10 0 280 170" width="220" style="max-width:100%"><polygon points="40.0,140.0 220.0,140.0 40.0,30.0" fill="#eaf2fb" stroke="#000" stroke-width="1.8"/><polyline points="50.0,140.0 50.0,130.0 40.0,130.0" fill="none" stroke="#000" stroke-width="1.2"/><path d="M196.0,140.0 A24,24 0 0 1 199.5,127.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><text x="26.3" y="153.3" text-anchor="middle" font-size="15" font-weight="bold">E</text><text x="235.3" y="149.7" text-anchor="middle" font-size="15" font-weight="bold">D</text><text x="29.9" y="22.6" text-anchor="middle" font-size="15" font-weight="bold">F</text></svg></div><p class="q"><b>2.</b> L'hypoténuse est <span class="rep">[DF]</span>.</p><p class="q"><b>3.</b> cos(<span class="angle">EDF</span>) = <span class="rep"><span class="frac"><span class="num">DE</span><span class="den">DF</span></span></span> &nbsp;&nbsp; sin(<span class="angle">EDF</span>) = <span class="rep"><span class="frac"><span class="num">EF</span><span class="den">DF</span></span></span> &nbsp;&nbsp; tan(<span class="angle">EDF</span>) = <span class="rep"><span class="frac"><span class="num">EF</span><span class="den">DE</span></span></span></p></div></div>
+<p class="q"><b>4.</b> À l'aide de la calculatrice (en mode degrés), donner l'arrondi au centième de :</p><div class="grille3"><div><b>a.</b> cos(35°) ≈ <span class=rep>0,82</span></div><div><b>b.</b> sin(68°) ≈ <span class=rep>0,93</span></div><div><b>c.</b> tan(52°) ≈ <span class=rep>1,28</span></div></div><p class="q"><b>5.</b> Donner l'arrondi au degré de l'angle aigu :</p><div class="grille3" style="grid-template-columns:1fr 1fr"><div><b>a.</b> 𝑥 tel que cos(𝑥) = 0,3 : <span class=rep>𝑥 ≈ 73°</span></div><div><b>b.</b> 𝑦 tel que tan(𝑦) = 1,7 : <span class=rep>𝑦 ≈ 60°</span></div></div>
+<h2 class="exo">Exercice n° 2</h2>
+<p>Calculer la longueur demandée. Arrondir au dixième.</p>
+<div><div><p>MNP est rectangle en N, <span class="angle">NMP</span> = 42° et MP = 8 cm. Calculer NP.</p><div class="calc"><div>Le triangle MNP est rectangle en N, on a :</div><div>sin(<span class="angle">NMP</span>) = <span class="frac"><span class="num">NP</span><span class="den">MP</span></span></div><div>sin(42°) = <span class="frac"><span class="num">NP</span><span class="den">8</span></span></div><div>NP = 8 × sin(42°)</div><div>NP ≈ 5,4</div><div><span class="concl">Le segment [NP] mesure environ <span class="rep">5,4 cm</span>.</span></div></div></div></div>
+<div style="break-inside:avoid"><h2 class="exo">Exercice n° 3</h2>
+<p>Calculer la mesure de l'angle demandé. Arrondir au degré.</p>
+<div><div><p>RST est rectangle en R, RS = 4,8 cm et RT = 3,6 cm. Calculer <span class="angle">RST</span>.</p><div class="calc"><div>Le triangle RST est rectangle en R, on a :</div><div>tan(<span class="angle">RST</span>) = <span class="frac"><span class="num">RT</span><span class="den">RS</span></span></div><div>tan(<span class="angle">RST</span>) = <span class="frac"><span class="num">3,6</span><span class="den">4,8</span></span></div><div>À la calculatrice on trouve <span class="angle">RST</span> ≈ 37°.</div><div><span class="concl">L'angle <span class="angle">RST</span> mesure environ <span class="rep">37°</span>.</span></div></div></div></div></div>
+</div>
+<script src="../../../impression.js"></script>
+</body>
+</html>
