@@ -23,6 +23,9 @@
   .cadre{ border:1.5px solid #999; border-radius:6px; padding:8px 10px; }
   .cadre .lab{ font-weight:bold; color:var(--bleu); }
   .calc div{ line-height:2.2; }
+  .bar{ float:right; color:var(--encre); text-decoration:none; font-size:0.9em; font-weight:bold; }
+  .pts{ color:var(--gris); font-size:0.8em; font-style:normal; font-weight:normal; margin-left:10px; white-space:nowrap; }
+  .lp{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
   .concl{ font-style:italic; }
   .q{ margin:3px 0 3px 18px; line-height:1.9; }
   .grille3{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px 16px; margin-left:18px; line-height:2.1; }
@@ -36,7 +39,7 @@
   .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
   .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
   @media print{
-    @page{ margin:10mm; }
+    @page{ size:A4; margin:10mm; }
     body{ background:#fff; padding:0; }
     .page{ box-shadow:none; border-radius:0; padding:4mm; }
     .toolbar{ display:none !important; }
@@ -49,13 +52,13 @@
 <div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
 <div class="page">
 <div class="entete">Nom &ndash; Prénom : <span class="ligne" style="min-width:260px;"></span> &nbsp;&nbsp; Classe : <span class="ligne" style="min-width:70px;"></span></div>
-<h2 class="exo">Exercice n° 1</h2>
+<h2 class="exo">Exercice n° 1<span class="bar">/ 5</span></h2>
 <div class="ex"><div class="txt"><p>DEF est un triangle rectangle en E.</p><p class="q"><b>1.</b> Faire une figure.</p><div style="height:110px"></div><p class="q"><b>2.</b> Quelle est l'hypoténuse de ce triangle ? ……………</p><p class="q"><b>3.</b> Écrire cos(<span class="angle">EDF</span>), sin(<span class="angle">EDF</span>) et tan(<span class="angle">EDF</span>) sous forme de quotients de longueurs.</p><div class="ligne-rep"></div><div class="ligne-rep"></div></div></div>
 <p class="q"><b>4.</b> À l'aide de la calculatrice (en mode degrés), donner l'arrondi au centième de :</p><div class="grille3"><div><b>a.</b> cos(35°) ≈ ………</div><div><b>b.</b> sin(68°) ≈ ………</div><div><b>c.</b> tan(52°) ≈ ………</div></div><p class="q"><b>5.</b> Donner l'arrondi au degré de l'angle aigu :</p><div class="grille3" style="grid-template-columns:1fr 1fr"><div><b>a.</b> 𝑥 tel que cos(𝑥) = 0,3 : 𝑥 ≈ ………</div><div><b>b.</b> 𝑦 tel que tan(𝑦) = 1,7 : 𝑦 ≈ ………</div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div><h2 class="exo">Exercice n° 2</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div><h2 class="exo">Exercice n° 2<span class="bar">/ 3</span></h2>
 <p>Calculer la longueur demandée. Arrondir au dixième.</p>
 <div><div><p>MNP est rectangle en N, <span class="angle">NMP</span> = 42° et MP = 8 cm. Calculer NP.</p><div style="height:230px"></div></div></div>
-</div><div><div style="break-inside:avoid"><h2 class="exo">Exercice n° 3</h2>
+</div><div><div style="break-inside:avoid"><h2 class="exo">Exercice n° 3<span class="bar">/ 2</span></h2>
 <p>Calculer la mesure de l'angle demandé. Arrondir au degré.</p>
 <div><div><p>RST est rectangle en R, RS = 4,8 cm et RT = 3,6 cm. Calculer <span class="angle">RST</span>.</p><div style="height:230px"></div></div></div></div></div></div>
 </div>
