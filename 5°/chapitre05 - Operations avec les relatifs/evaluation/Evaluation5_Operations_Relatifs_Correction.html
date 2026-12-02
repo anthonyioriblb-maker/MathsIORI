@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Évaluation - Opérations avec les relatifs - Correction</title>
+<style>
+  :root{
+    --rouge:#c0392b;
+    --bleu:#2980b9;
+    --bleu-clair:#d4ebf7;
+    --gris:#7f8c8d;
+    --encre:#222;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#eef1f4;
+    color:var(--encre);
+    padding:24px 12px;
+  }
+  .page{
+    max-width:800px;
+    margin:0 auto;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.12);
+    padding:36px 44px 44px;
+  }
+  h1{
+    font-size:1.5em;
+    color:var(--rouge);
+    text-align:center;
+    border-bottom:3px solid var(--rouge);
+    padding-bottom:10px;
+    margin-bottom:4px;
+  }
+  .souschapitre{
+    text-align:center;
+    color:var(--gris);
+    font-size:0.95em;
+    margin-bottom:22px;
+  }
+  .entete{
+    border:2px solid #333;
+    border-radius:8px;
+    padding:12px 16px;
+    line-height:2;
+    margin-bottom:22px;
+    font-size:0.95em;
+  }
+  .entete .ligne{
+    display:inline-block;
+    min-width:60px;
+    border-bottom:1px solid #333;
+    margin-left:4px;
+  }
+  .consigne{
+    background:#fff3b8;
+    border-left:6px solid #f39c12;
+    border-radius:6px;
+    padding:12px 16px;
+    font-size:0.95em;
+    margin-bottom:24px;
+  }
+  h2.exo{
+    font-size:1.1em;
+    color:var(--bleu);
+    text-decoration:underline;
+    margin:22px 0 12px;
+  }
+  .bareme{
+    float:right;
+    font-weight:normal;
+    text-decoration:none;
+    color:var(--gris);
+    font-size:0.85em;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:8px;
+    font-size:1.05em;
+  }
+  td{
+    border:1.5px solid #999;
+    padding:10px 14px;
+  }
+  .calc-cell{
+    height:70px;
+    vertical-align:top;
+    width:50%;
+  }
+  .q{
+    border:1.5px solid #999;
+    padding:10px 14px;
+    font-size:0.92em;
+    vertical-align:top;
+    height:56px;
+  }
+  .q b{ color:var(--bleu); }
+  th{
+    background:#e8e8e8;
+    padding:8px 10px;
+    font-size:0.85em;
+  }
+  footer{
+    text-align:center;
+    color:#aaa;
+    font-size:0.75em;
+    margin-top:16px;
+  }
+
+  /* ── Notation mathématique (identique à MathsIORI/styles.css) ── */
+  .frac, .fraction {
+    display: inline-block;
+    margin-left: .15em;
+    margin-right: .15em;
+    vertical-align: middle;
+    text-align: center;
+  }
+  .frac > .num {
+    display: block;
+    padding: 0 .1em;
+    border-bottom: 1px solid black;
+    padding-bottom: 2px;
+  }
+  .frac > .den {
+    display: block;
+    padding: 0 .1em;
+    padding-top: 2px;
+  }
+  .exposant {
+    vertical-align: super;
+    font-size: 0.8em;
+  }
+  .sqrt {
+    position: relative;
+    display: inline-block;
+    border-top: 2px solid black;
+    margin-left: .7em;
+    padding-left: .2em;
+    padding-right: .1em;
+  }
+  .sqrt:before {
+    content: " ";
+    position: absolute;
+    display: inline-block;
+    left: -.65em;
+    height: 56%;
+    width: .6em;
+    border-right: 2px solid black;
+    border-bottom: 2.5px solid black;
+    transform-origin: top right;
+    transform: rotate(55deg) skew(50deg);
+  }
+
+  @media print{
+    @page{ margin:10mm; }
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; padding:4mm; }
+  }
+  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
+  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
+  .toolbar button:hover{ background:#1f6391; }
+  @media print{ .toolbar{ display:none !important; } }
+
+  .badge-correction{ display:block; text-align:center; margin:0 auto 24px; background:var(--rouge); color:#fff; font-weight:bold;
+    letter-spacing:0.06em; width:fit-content; padding:4px 18px; border-radius:20px; font-size:0.85em; }
+  .rep{ color:var(--rouge); font-weight:bold; }
+  .note{ float:right; font-weight:bold; }
+  h2.exo{ margin:14px 0 8px !important; }
+  .entete{ margin-bottom:12px !important; }
+  p{ margin:6px 0; line-height:1.6; }
+  .g4{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px 18px; font-size:1.1em; margin:8px 0; }
+  .g2{ display:grid; grid-template-columns:1fr 1fr; gap:14px 30px; font-size:1.1em; margin:8px 0; }
+  .blank{ display:inline-block; min-width:60px; border-bottom:1px dotted #333; }
+  .repr{ display:flex; gap:28px; align-items:center; }
+  .repr svg{ margin:0; }
+  svg{ display:block; margin:6px auto; }
+  @media print{ svg{ break-inside:avoid; } }
+  .calc{ font-size:1.1em; }
+  .calc p{ margin:4px 0; }
+  .ligne-calc{ display:block; height:34px; border-bottom:1px dotted #333; margin:2px 0; }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="page">
+<div class="entete">Nom &ndash; Prénom : <span class="ligne" style="min-width:260px;"></span> &nbsp;&nbsp; Classe : <span class="ligne" style="min-width:70px;"></span><span class="note">/ 10</span></div>
+<div class="badge-correction" style="margin-top:0;">CORRECTION</div>
+<h2 class="exo">Exercice n° 1 <span class="bareme">/ 3</span></h2><p>Calculer :</p><div class="g2">
+<div>A = ( +3 ) + ( +8 ) = <span class="rep">+11</span></div>
+<div>D = ( +2,6 ) + ( −5 ) = <span class="rep">−2,4</span></div>
+<div>B = ( −4 ) + ( −7,5 ) = <span class="rep">−11,5</span></div>
+<div>E = ( +7,5 ) + ( −2,3 ) = <span class="rep">+5,2</span></div>
+<div>C = ( −9 ) + ( +4 ) = <span class="rep">−5</span></div>
+<div>F = ( −12 ) + ( +12 ) = <span class="rep">0</span></div>
+</div>
+<h2 class="exo">Exercice n° 2 <span class="bareme">/ 1</span></h2><p>Compléter :</p><div class="g2">
+<div>l'opposé de +6 est <span class="rep">−6</span></div>
+<div>l'opposé de −2,8 est <span class="rep">+2,8</span></div>
+<div>l'opposé de +15 est <span class="rep">−15</span></div>
+<div>l'opposé de −0,9 est <span class="rep">+0,9</span></div>
+</div>
+<h2 class="exo">Exercice n° 3 <span class="bareme">/ 3</span></h2><p>Calculer :</p><div class="g2 calc">
+<div><p>G = ( +4 ) − ( +9 )</p><p>G = <span class="rep">( +4 ) + ( −9 )</span></p><p>G = <span class="rep">−5</span></p></div>
+<div><p>H = ( −3 ) − ( −8 )</p><p>H = <span class="rep">( −3 ) + ( +8 )</span></p><p>H = <span class="rep">+5</span></p></div>
+<div><p>I = ( −5 ) − ( +2,5 )</p><p>I = <span class="rep">( −5 ) + ( −2,5 )</span></p><p>I = <span class="rep">−7,5</span></p></div>
+<div><p>J = ( +6,2 ) − ( −1,8 )</p><p>J = <span class="rep">( +6,2 ) + ( +1,8 )</span></p><p>J = <span class="rep">+8</span></p></div>
+</div>
+<h2 class="exo">Exercice n° 4 <span class="bareme">/ 3</span></h2><p>Calculer en détaillant les étapes :</p><div class="calc"><p>K = ( −7 ) + ( +3 ) − ( −9 ) + ( −3 ) − ( +6 )</p>
+<p>K = <span class="rep">( −7 ) + ( +3 ) + ( +9 ) + ( −3 ) + ( −6 )</span></p>
+<p>K = <span class="rep">( −7 ) + ( +9 ) + ( −6 )</span></p>
+<p>K = <span class="rep">( +9 ) + ( −7 ) + ( −6 )</span></p>
+<p>K = <span class="rep">( +9 ) + ( −13 )</span></p>
+<p>K = <span class="rep">−4</span></p>
+</div>
+</div>
+<script src="../../../impression.js"></script>
+</body>
+</html>
