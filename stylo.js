@@ -12,6 +12,8 @@
      transparent, passe sous les traits de stylo). 3 épaisseurs par outil.
    - Gomme à 3 tailles (choisies avec les boutons d'épaisseur quand la gomme
      est active), « tout effacer » (diapo courante).
+   - ↩️ Annuler (Ctrl+Z / Cmd+Z) : défait la dernière action sur la diapo
+     courante (trait, coup de gomme ou « tout effacer »), autant de fois que voulu.
    - Souris, stylet et doigt (TBI / écran tactile).
    - Les annotations sont gardées par diapo tant que la page est ouverte.
    - Chaque trait est accroché à l'élément sur lequel il commence (étape,
@@ -58,6 +60,20 @@
     };
     function tailleGomme() { return TAILLES.gomme[choix.gomme.taille]; }
     var dessins = {};          // index de diapo -> liste de traits
+    var historique = {};       // index de diapo -> états précédents (pour ↩️ Annuler)
+    function memoriser() {
+        var h = historique[diapoCourante] = historique[diapoCourante] || [];
+        h.push((dessins[diapoCourante] || []).slice());
+        if (h.length > 200) h.shift();
+    }
+    function annuler() {
+        verifierDiapo();
+        var h = historique[diapoCourante];
+        if (!h || !h.length) return;
+        trait = null;
+        dessins[diapoCourante] = h.pop();
+        redessiner();
+    }
     var trait = null;          // trait en cours
     var diapoCourante = -1;
 
@@ -124,7 +140,8 @@
         html += '<button class="epaisseur" data-i="' + i + '" title="Épaisseur"><span class="trait" style="height:' + [2, 5, 9][i] + 'px"></span></button>';
     });
     html += '<hr><button id="styloGomme" title="Gomme (G) — taille avec les boutons d\'épaisseur">🧽</button>' +
-            '<button id="styloEffacer" title="Tout effacer sur cette diapo">🗑️</button></div>' +
+            '<button id="styloEffacer" title="Tout effacer sur cette diapo">🗑️</button>' +
+            '<button id="styloAnnuler" title="Annuler (Ctrl+Z)">↩️</button></div>' +
             '<button id="styloBrouillon" title="Brouillon (B)">📝</button>';
     bar.innerHTML = html;
     var progress = document.querySelector('.controls .progress');
@@ -193,7 +210,10 @@
         });
     });
     btnGomme.addEventListener('click', function () { outil = (outil === 'gomme') ? ecriture : 'gomme'; setActif(true); });
+    document.getElementById('styloAnnuler').addEventListener('click', annuler);
     document.getElementById('styloEffacer').addEventListener('click', function () {
+        if (!(dessins[diapoCourante] || []).length) return;
+        memoriser();
         dessins[diapoCourante] = [];
         redessiner();
     });
@@ -335,7 +355,7 @@
     }
 
     // ---------- gomme : coupe les traits là où elle passe ----------
-    var gommeCurseur = null, gommeDernier = null;
+    var gommeCurseur = null, gommeDernier = null, gommeATouche = false;
     function gommer(c) {
         var liste = dessins[diapoCourante];
         if (!liste) return;
@@ -352,6 +372,7 @@
                 } else morceau.push(p);
             });
             if (!touche) { res.push(t); return; }
+            gommeATouche = true;
             if (morceau.length) res.push(copie(t, morceau));
         });
         dessins[diapoCourante] = res;
@@ -376,6 +397,7 @@
         canvas.setPointerCapture(e.pointerId);
         var p = point(e);
         if (outil === 'gomme' || e.button === 5) {      // 5 = bouton gomme d'un stylet
+            memoriser(); gommeATouche = false;
             gommeEnCours = true; gommeDernier = null; gommeCurseur = p;
             gommerVers(p);
         } else {
@@ -398,9 +420,14 @@
     });
     canvas.addEventListener('pointerleave', function () { if (gommeCurseur && !gommeEnCours) { gommeCurseur = null; redessiner(); } });
     function finTrait() {
-        if (gommeEnCours) { gommeEnCours = false; gommeDernier = null; redessiner(); return; }
+        if (gommeEnCours) {
+            gommeEnCours = false; gommeDernier = null;
+            if (!gommeATouche && historique[diapoCourante]) historique[diapoCourante].pop();   // rien gommé : pas d'étape à annuler
+            redessiner(); return;
+        }
         if (!trait) return;
         trait.pts = densifier(trait.pts);
+        memoriser();
         (dessins[diapoCourante] = dessins[diapoCourante] || []).push(trait);
         trait = null;
         redessiner();
@@ -543,6 +570,11 @@
 
     // ---------- clavier ----------
     document.addEventListener('keydown', function (e) {
+        var tg = e.target && e.target.tagName;
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'z' || e.key === 'Z')
+            && tg !== 'INPUT' && tg !== 'TEXTAREA' && !(e.target && e.target.isContentEditable)) {
+            e.preventDefault(); annuler(); return;
+        }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         var t = e.target && e.target.tagName;
         if (t === 'INPUT' || t === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
