@@ -31,15 +31,7 @@
             .calc { margin: 3px 0 6px 10px; line-height: 1.55; }
         }
         .grille, .grille4 { grid-template-columns: repeat(2, 1fr); gap: 0 30px; }
-        @media print {
-            body { column-count: 2; column-gap: 8mm; column-rule: 1px solid #ddd; }
-            h1 { column-span: all; }
-            .grille, .grille2, .grille4 { display: block !important; }
-            .exercice { break-inside: auto !important; page-break-inside: auto !important; }
-            .exercice-titre { break-after: avoid; page-break-after: avoid; }
-            .calc { break-inside: avoid; page-break-inside: avoid; }
-            .figure svg { max-height: 140px; width: auto; }
-        }
+        @media print { .exercice { break-inside: auto !important; page-break-inside: auto !important; } .exercice-titre { break-after: avoid; } .calc { break-inside: avoid; } }
     </style>
 </head>
 <body>
