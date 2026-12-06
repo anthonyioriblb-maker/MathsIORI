@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices - Équation produit nul</title>
+    <link rel="stylesheet" href="../../../styles.css?v=20251120143124">
+    <style>
+        .question { margin: 6px 0 6px 20px; font-size: 1.05em; display: flex; align-items: center; }
+        .exercice-titre { font-weight: bold; text-decoration: underline; margin-bottom: 4px; }
+        .grille { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .grille2 { display: grid; grid-template-columns: repeat(2, 1fr); }
+        .grille4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .question-label { font-weight: bold; margin-right: 8px; }
+        .calc { margin: 6px 0 12px 20px; line-height: 1.8; }
+        .concl { font-weight: bold; }
+        .figure { text-align: center; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .expr { display: inline-block; border: 2px solid #999; border-radius: 18px; padding: 4px 16px; margin: 4px 10px; }
+        @media print {
+            .exercice { background: none !important; border-left-color: #999 !important; break-inside: avoid; page-break-inside: avoid; }
+            .calc { break-inside: avoid; page-break-inside: avoid; }
+            body { margin: 0 !important; padding: 0 !important; font-size: 10.5pt; }
+            h1 { font-size: 16pt; margin: 0 0 8px !important; }
+            .exercice { margin: 0 0 6px !important; padding: 4px 10px !important; }
+            .exercice p { margin: 3px 0; }
+            .question { margin: 3px 0 3px 16px; }
+            .calc { margin: 3px 0 6px 10px; line-height: 1.55; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../../classe-3e.html" class="home-button" style="margin: 20px;">← Retour au choix des chapitres</a>
+    <h1>Exercices - Équation produit nul</h1>
+
+    <div class="exercice">
+        <div class="exercice-titre">Exercice 1</div>
+        <p>Résoudre les équations produit nul suivantes :</p><div class="grille2"><div class="question"><span class="question-label">a.</span>(4𝑥 + 12)(5𝑥 − 25) = 0</div><div class="question"><span class="question-label">b.</span>2(3𝑥 − 9) = 0</div><div class="question"><span class="question-label">c.</span>(11 + 𝑥)(3 − 21𝑥) = 0</div><div class="question"><span class="question-label">d.</span>𝑥(15 − 5𝑥) = 0</div><div class="question"><span class="question-label">e.</span>(𝑥 − 1)² = 0</div><div class="question"><span class="question-label">f.</span>(6𝑥 + 30)(4𝑥 − 32)(7𝑥 + 21) = 0</div></div>
+    </div>
+
+    <div class="exercice">
+        <div class="exercice-titre">Exercice 2</div>
+        <p>Factoriser, puis résoudre les équations suivantes :</p><div class="question"><span class="question-label">a.</span>(7𝑥 + 21)(6𝑥 + 15) + (7𝑥 + 21)(4𝑥 − 2) = 0</div><div class="question"><span class="question-label">b.</span>3𝑥(5𝑥 − 4) − 9(5𝑥 − 4) = 0</div><div class="question"><span class="question-label">c.</span>(2𝑥 + 9)(5𝑥 − 9) + (2𝑥 + 9)² = 0</div><div class="question"><span class="question-label">d.</span>(2𝑥 + 1)² − 25 = 0</div><p><em>Indice pour la dernière équation : 𝑎² − 𝑏² = (𝑎 + 𝑏)(𝑎 − 𝑏).</em></p>
+    </div>
+
+    <div class="exercice">
+        <div class="exercice-titre">Exercice 3</div>
+        <p>Laura a créé trois variables, puis elle a réalisé le script suivant.</p><div class="figure"><img src="../images/script_laura.png" alt="Script Scratch de Laura" style="width:300px;"></div><div class="question"><span class="question-label">1.</span>Vérifier que si la valeur de 𝑥 est 5, alors le résultat est 63.</div><div class="question"><span class="question-label">2.</span>Quel résultat obtient-on si la valeur de 𝑥 est −3 ?</div><div class="question"><span class="question-label">3.</span>Parmi les expressions suivantes, recopier celle qui correspond au programme de calcul donné par le script.</div><div class="figure"><span class="expr">A = (𝑥 + 4) × (2𝑥 − 3)</span><span class="expr">B = 𝑥 + 4 × 2𝑥 − 3</span><span class="expr">C = 𝑥 + 4 × (2𝑥 − 3)</span></div><div class="question"><span class="question-label">4.</span>Pour quelle(s) valeur(s) de 𝑥 obtient-on un résultat égal à 0 ?</div>
+    </div>
+
+<script src="../../../impression.js"></script>
+</body>
+</html>
