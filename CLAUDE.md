@@ -1,9 +1,9 @@
 # Instructions consolidées — MathsIORI & COURSPRESENTATION
 
 > **Fichier maître.** Ce fichier existe à l'identique à trois endroits pour être sûr d'être lu quel que soit le dossier de travail :
-> - `C:\Users\antho\Documents\GitHub\CLAUDE.md` (racine)
-> - `C:\Users\antho\Documents\GitHub\MathsIORI\CLAUDE.md`
-> - `C:\Users\antho\Documents\GitHub\COURSPRESENTATION\CLAUDE.md`
+> - `~/Documents/GitHub/CLAUDE.md` (racine)
+> - `~/Documents/GitHub/MathsIORI/CLAUDE.md`
+> - `~/Documents/GitHub/COURSPRESENTATION/CLAUDE.md`
 >
 > **En cas de modification** (nouvelle règle, erreur corrigée) : mettre à jour les **trois copies**, pas une seule.
 
@@ -168,6 +168,7 @@ table.style.height = prev;
 → `prevStep()` ne peut pas "rejouer à l'envers" une animation faite de classes CSS/`setTimeout` chaînés (ordre non déterministe). Utiliser une fonction `renderStep(n)` qui recalcule **instantanément** (sans classes d'animation ni délais) l'état visuel final de l'étape `n`, en repartant de zéro (tout cacher, puis ne montrer que ce qui doit l'être à `n`). `toggleAuto()` relance simplement `nextStep()`/`advanceStep()` à intervalle régulier.
 → Piège : un élément dont la visibilité ne dépend **que** d'une classe d'animation CSS (ex. `#sweepLine72.sweep-active { animation: ... forwards; }`, sans règle `#sweepLine72 { opacity: 0; }` par défaut) réapparaît à son état de repos si on retire juste la classe dans `renderStep()` — il faut le masquer explicitement (`el.style.opacity = '0'`).
 → Exemples de référence complets : `MathsIORI/6°/chapitre07 - Les angles/animations/` (6 fichiers) et `MathsIORI/6°/chapitre08 - Fractions partie 1/animations/animation-placer-fraction-demi-droite.html`.
+→ Mise en conformité nov. 2026 : 32 anciennes animations (MathsIORI + COURSPRESENTATION : 6e ch2 diagramme circulaire, ch6 opérations, ch13 symétrie axiale ; 5e ch2 ; 4e ch1 coordonnées, ch9 translation) ont reçu les boutons manquants via un bloc générique `/* === Boutons « Étape précédente » / « Automatique » (ajout générique, nov. 2026) === */` placé avant le pont bouton volant / le redimensionnement. Il enveloppe `nextStep()`/`resetAnimation()` sans les modifier ; Précédent = recommencer puis rejouer instantanément n−1 étapes (setTimeout neutralisés). Pour une **nouvelle** animation, préférer le vrai `renderStep(n)` décrit ci-dessus.
 → **Cette règle s'applique dès qu'un contenu est interactif pas-à-pas, pas seulement aux fichiers déjà nommés `animation-*.html`.** Dès qu'on ajoute un widget cliquable qui révèle du contenu étape par étape (ex. décomposition en facteurs premiers, division posée, etc.), il doit être créé comme un **vrai fichier séparé** dans un dossier `animations/` du chapitre, avec les 4 boutons ci-dessus, puis appelé par `<iframe>` dans `cours.html` **et** dans la présentation COURSPRESENTATION correspondante — jamais codé en CSS/JS dupliqué directement dans `cours.html` ou dans la présentation.
 → Erreur commise (sept. 2026, chapitre3 4e) : un widget de décomposition en facteurs premiers a d'abord été codé en inline (CSS + JS collés dans `cours.html`, puis recopiés à la main dans la présentation) avec un seul bouton "Suivant", puis avec 4 boutons mais toujours inline — au lieu d'être une vraie animation dans `animations/`. Corrigé en extrayant le tout dans `animations/animation-decomposition-facteurs-premiers.html` (même patron que `6°/chapitre01 - Les nombres entiers/animations/animation-decomposition.html`), appelé par iframe des deux côtés.
 → En cas de doute sur l'état d'un chapitre existant, se référer en priorité aux chapitres les plus récemment repris avec les conventions actuelles (ex. les premiers chapitres de chaque niveau retravaillés en 2026), pas aux anciens chapitres non encore mis à jour — ces derniers peuvent contenir des patrons obsolètes (ex. widget à un seul bouton) qu'il ne faut pas reproduire.
@@ -318,6 +319,14 @@ Exemple : `Archives/MathsIORI/6°/chapitre10 - Les angles/cours_2026-05-06_14h32
 ---
 
 ## COURSPRESENTATION — spécifique aux présentations
+
+**Présentations d'exercices** (nov. 2026) : une feuille d'exercices MathsIORI (+ sa correction) se présente en classe exercice par exercice, avec stylo et bouton « Correction » (touche C). Fichier autonome, marche hors ligne, généré par :
+`python3 outils/generer_exercices.py <sujet.html> <correction.html> <niveau>/<ChapitreN_…>/exercices/<Nom>.html`
+→ Sujet et correction : exercices dans des `<div class="exercice">` avec `<div class="exercice-titre">`, dans le même ordre. Images intégrées en base64.
+→ Pour TOUTES les feuilles en ligne d'un coup (chapitres disponibles, exercices actifs dans les classe-Xe.html de MathsIORI) : `python3 outils/generer_tous_exercices.py` — génère tout et met à jour les liens « 📝 » de `index.html` (clé `exercices` des cartes). À relancer à chaque création ou modification d'une feuille ou de sa correction, comme les PDF.
+→ Formats reconnus : `div.exercice` + `.exercice-titre`, ou un titre `<h2>Exercice N</h2>` dans un bloc (`div.bloc`…) ou suivi de ses éléments. Exercices appariés sujet/correction par leur numéro. Ce qui précède le 1er exercice (figure commune) est repris en tête de chaque exercice.
+
+**Titre de la première diapo** (nov. 2026) : toujours `<h1>Chapitre N : Titre du chapitre</h1>`, avec le numéro du chapitre dans MathsIORI. À vérifier et corriger au fur et à mesure, à chaque fois qu'une présentation est créée ou modifiée. Restent à corriger (5e) : ch. 6 « Les triangles » et ch. 13 « Calcul littéral 1 » (sans numéro), ch. 8 (affiche « Chapitre 9 »).
 
 **Références absolues (modèles à toujours relire avant de produire/corriger une présentation)** :
 - Chapitre 11 Proportionnalité 4ᵉ (`COURSPRESENTATION/4/Chapitre11_Proportionnalite/`)
@@ -566,6 +575,7 @@ Classes de boîtes définies dans `COURSPRESENTATION/styles.css` (`font-size: 2.
 - Oublier d'archiver avant modification.
 
 - Angles : `.angle` = chapeau fin en deux traits (::before et ::after, rotate ±11°), défini dans styles.css (MathsIORI et COURSPRESENTATION) et recopié en ligne dans les pages autonomes. Ne plus utiliser le « ^ » agrandi.
+- Regénération automatique : un hook `post-commit` dans `MathsIORI/.git/hooks/` relance `outils/generer_tous_exercices.py` à chaque commit de MathsIORI touchant des exercices, une page classe-*.html ou styles.css (log : /tmp/generer_exercices.log).
 
 ## ✅ Checklist avant de livrer une page imprimable (exercices, correction, activité, évaluation, fiche à distribuer) — nov. 2026
 À relire à CHAQUE nouvelle page, avant de générer le PDF :
@@ -578,4 +588,11 @@ Classes de boîtes définies dans `COURSPRESENTATION/styles.css` (`font-size: 2.
 7. Après modification : PDF dans `Cours PDF/…`, puis `python3 outils/generer_tous_exercices.py` dans COURSPRESENTATION si la fiche est en ligne.
 8. **Différenciation (règle permanente, nov. 2026)** : pour chaque nouvelle fiche d'exercices, penser aux élèves en difficulté et PROPOSER systématiquement une version « coup de pouce » `<Nom>_Aide.html` (mêmes numéros d'exercices, même titre, figures colorées : droites/éléments clés en couleur, éléments à comparer de la même couleur, rédaction à trous sur le modèle du cours, démonstrations découpées en « Étape 1 / Étape 2 »), imprimée en cartes à découper (1 jeu par classe) ; elle donne automatiquement le bouton « 💡 Coup de pouce » dans COURSPRESENTATION. Proposer aussi le `proprietes.html` du chapitre (bouton « 📘 Propriétés »).
 - Vocabulaire (6e et suivants) : dans les programmes de construction, écrire « Place un point A appartenant au segment [CD] / à la droite (d) » et jamais « sur le segment / sur la droite ».
+- Bouton « 📘 Propriétés » (touche R) dans les présentations d'exercices : ajouté automatiquement par le générateur si le dossier du chapitre contient `proprietes.html` (fragment HTML : <h2> + <p>). Exemple : `5/Chapitre4_Angles_Parallelisme/proprietes.html`. Fichier côté COURSPRESENTATION uniquement (pas visible des élèves).
+- Règle (nov. 2026) : quand une feuille d'exercices s'appuie sur des propriétés/définitions du cours, PROPOSER à Anthony de créer le proprietes.html du chapitre (sans attendre qu'il le demande).
+- Bouton « 💡 Coup de pouce » (touche A) : ajouté automatiquement si un fichier <sujet>_Aide.html existe à côté du sujet dans MathsIORI (mêmes numéros d'exercices) ; il remplace l'énoncé par l'énoncé guidé (trames, figures colorées).
+- Différenciation (règle permanente) : à chaque nouvelle feuille d'exercices, proposer la version « coup de pouce » (_Aide.html) et le proprietes.html du chapitre (voir checklist du CLAUDE.md de MathsIORI).
+- Brouillon (stylo.js, bouton 📝 / touche B) : feuille plein écran par-dessus la diapo, fonds blanc/petits carreaux/Seyès/repère, plusieurs pages, mêmes outils d'écriture ; un brouillon commun à toute la présentation, gardé tant que la page est ouverte.
+- Captures d'exercices (générateur, présentations d'exercices) : Cmd+V colle une capture d'écran, bouton « 📸 Capture » = capture d'onglet/fenêtre + recadrage ; chaque capture devient une diapo « Capture N » (menu, stylo, zone d'écriture, 🗑 Supprimer), enregistrée dans IndexedDB du navigateur (base presentations-captures, clé captures:<chemin>).
+- Règle (nov. 2026, oubli constaté sur la trigo 3e) : dès qu'on touche une présentation de cours, même pour une petite modification, comparer TOUTE la présentation avec son cours.html (règles 1, 2 et 3 : contenu identique, découpage, un step par ligne) et signaler/corriger les écarts, pas seulement la partie demandée.
 - Stylo dans les automatismes (nov. 2026) : MathsIORI/stylo.js est une COPIE de COURSPRESENTATION/stylo.js, chargée par automatismes/<niveau>-automatisme.html (zone .sheet marquée data-stylo). Toute modification de stylo.js doit être recopiée dans les deux dépôts.
