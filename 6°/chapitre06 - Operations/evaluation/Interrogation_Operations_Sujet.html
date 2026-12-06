@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Interrogation - Opérations - Sujet</title>
+<style>
+  :root{ --rouge:#c0392b; --bleu:#2980b9; --encre:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; }
+  .page{ max-width:800px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:36px 44px 44px; }
+  .entete{ border:2px solid #333; border-radius:8px; padding:12px 16px; line-height:2; margin-bottom:10px; font-size:0.95em; }
+  .entete .ligne{ display:inline-block; min-width:60px; border-bottom:1px solid #333; margin-left:4px; }
+  .bareme{ float:right; font-weight:normal; text-decoration:none; color:#7f8c8d; font-size:0.85em; }
+  .pts{ color:#7f8c8d; font-size:.85em; }
+  .entete{ display:flex; justify-content:space-between; }
+  h2.exo{ font-size:1.1em; color:var(--bleu); text-decoration:underline; margin:20px 0 8px; }
+  p{ margin:6px 0; line-height:1.6; }
+  .rep{ color:var(--rouge); font-weight:bold; }
+  .grille{ display:grid; grid-template-columns:1fr 1fr; gap:4px 30px; }
+  .grille p{ margin:4px 0; }
+  .nobreak{ break-inside:avoid; page-break-inside:avoid; }
+  .poser{ display:grid; gap:10px; margin:6px 0; }
+  .poser.c3{ grid-template-columns:repeat(3,minmax(0,1fr)); } .poser.c2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .poser > div{ border:1px solid #9bb7d4; border-radius:4px; padding:3px 6px;
+     background-image:linear-gradient(#dde6ef 1px, transparent 1px), linear-gradient(90deg, #dde6ef 1px, transparent 1px);
+     background-size:5mm 5mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .poser > div > b, .poser > div > .titre-op{ background:#fff; padding:0 3px; }
+  .poser .egal{ background:#fff; margin-top:4px; }
+  table.op{ border-collapse:collapse; margin:6px auto; font-size:1.15em; }
+  table.op td{ width:1.35em; height:1.5em; text-align:center; vertical-align:bottom; padding:0; position:relative; }
+  table.op td.ul{ border-bottom:1.5px solid #222; }
+  .vgc{ position:absolute; right:-.12em; bottom:.05em; }
+  table.op.sous td{ width:1.9em; }
+  .ret{ font-size:.65em; color:var(--rouge); }
+  .p1{ position:absolute; font-size:.55em; color:var(--rouge); left:.1em; top:.15em; }
+  .p1g{ position:absolute; font-size:.6em; color:var(--rouge); left:.35em; top:.1em; }
+  .p1g2{ color:var(--rouge); }
+  table.pot td.dv{ border-left:1.5px solid #222; border-bottom:1.5px solid #222; padding:0 10px; text-align:left; width:auto; }
+  table.pot td.qt, table.pot td.vb{ border-left:1.5px solid #222; padding:0 10px; text-align:left; width:auto; }
+  table.voc td.lab{ width:auto; font-size:.8em; white-space:nowrap; padding:0 6px; vertical-align:middle; }
+  table.voc td.lg{ text-align:right; } table.voc td.ld{ text-align:left; }
+  table.voc td.qt{ width:2.2em; }
+  .badge-correction{ display:block; margin:0 auto 14px; background:var(--rouge); color:#fff; font-weight:bold; letter-spacing:0.06em; width:fit-content; padding:4px 18px; border-radius:20px; font-size:0.85em; }
+  @media print{
+    @page{ margin:14mm 10mm; }
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; padding:0; max-width:none; font-size:13.5px; }
+    h2.exo{ margin:10px 0 4px; }
+    p{ margin:3px 0; line-height:1.45; }
+    .entete{ padding:6px 14px; margin-bottom:4px; }
+    .badge-correction, .rep, .ret, .p1, .p1g, .p1g2{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
+  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
+  .toolbar button:hover{ background:#1f6391; }
+  @media print{ .toolbar{ display:none !important; } }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="page">
+  <div class="entete">
+    <span>Nom &ndash; Prénom : <span class="ligne" style="min-width:260px;"></span></span><span>Note : <span class="ligne"></span> / 10</span>
+  </div>
+
+  <div class="nobreak">
+  <h2 class="exo">Exercice n° 1 : vocabulaire.<span class="bareme">4 pts</span></h2>
+  <p>1. Compléter avec le mot qui convient. <span class="pts">(3 pts)</span></p>
+  <p>a. 25 + 13 = 38 : 38 est la …………………… de 25 et 13 ; 25 et 13 sont les …………………….</p>
+  <p>b. 47 − 9 = 38 : 38 est la …………………… de 47 et 9.</p>
+  <p>c. 6 × 7 = 42 : 42 est le …………………… de 6 et 7 ; 6 et 7 sont les …………………….</p>
+  <p>d. Division euclidienne de 47 par 5.</p>
+  <table class="op pot voc"><td class="lab lg">…………………… ⟶</td><td></td><td>4</td><td>7</td><td class="dv">5</td><td class="lab ld">⟵ ……………………</td></tr><td class="lab lg"></td><td class="ul">−</td><td class="ul">4</td><td class="ul">5</td><td class="qt">9</td><td class="lab ld">⟵ ……………………</td></tr><td class="lab lg">…………………… ⟶</td><td></td><td></td><td>2</td><td class="vb"></td><td class="lab ld"></td></tr></table>
+  <p>2. Calculer. <span class="pts">(1 pt)</span></p>
+  <div class="grille">
+    <p>a. La somme de 12 et 8 : ……………………</p>
+    <p>b. La différence de 20 et 5 : ……………………</p>
+    <p>c. Le produit de 4 et 9 : ……………………</p>
+    <p>d. Le quotient de 30 par 6 : ……………………</p>
+  </div>
+  </div>
+
+  <div class="nobreak">
+  <h2 class="exo">Exercice n° 2 : calculs posés.<span class="bareme">6 pts</span></h2>
+  <p>Poser et effectuer les opérations.</p>
+  <div class="poser c3">
+    <div><b>a.</b> <span class="titre-op">254,7 + 38,65 <span class="pts">(1 pt)</span></span><div style="height:50mm"></div></div>
+    <div><b>b.</b> <span class="titre-op">63,2 − 17,48 <span class="pts">(1 pt)</span></span><div style="height:50mm"></div></div>
+    <div><b>c.</b> <span class="titre-op">5,47 × 2,8 <span class="pts">(1 pt)</span></span><div style="height:50mm"></div></div>
+  </div>
+  <div class="poser c2">
+    <div><b>d.</b> <span class="titre-op">Division euclidienne de 947 par 7. <span class="pts">(1,5 pt)</span></span><div style="height:78mm"></div><p class="egal">947 = ……… × ……… + ………</p></div>
+    <div><b>e.</b> <span class="titre-op">Division décimale : 18,6 ÷ 4 <span class="pts">(1,5 pt)</span></span><div style="height:78mm"></div><p class="egal">18,6 ÷ 4 = ………</p></div>
+  </div>
+  </div>
+
+</div>
+<script src="../../../impression.js"></script>
+</body>
+</html>
