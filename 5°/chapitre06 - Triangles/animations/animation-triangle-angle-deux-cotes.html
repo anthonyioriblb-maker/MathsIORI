@@ -9,7 +9,7 @@
     body { margin: 0; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: transparent; }
     .wrap { max-width: 1000px; margin: 0 auto; }
     #stepText { background: #e3f2fd; border-left: 5px solid #2196f3; padding: 10px 16px; margin-bottom: 8px; color: #1565c0;
-                font-size: 16px; font-weight: 500; min-height: 48px; display: flex; align-items: center; border-radius: 4px; }
+                font-size: 16px; font-weight: 500; min-height: 66px; display: flex; align-items: center; border-radius: 4px; }
     .figure { background: #fff; border: 2px solid #ddd; border-radius: 6px; padding: 4px; text-align: center; }
     svg { width: 100%; height: auto; display: block; margin: 0 auto; }
     .boutons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
@@ -266,6 +266,7 @@ function refresh() {
     btnPrec.disabled = busy || step === 0;
     btnNext.disabled = busy || step >= STEPS.length;
     btnNext.textContent = step >= STEPS.length ? '— Fin —' : 'Étape suivante ▶';
+    if (window.__postH) window.__postH();
 }
 async function renderStep(n) {
     clearAll(); FAST = true;
@@ -398,8 +399,11 @@ renderStep(0);
 (function () {
     if (window.parent === window) return;
     function postH() {
-        window.parent.postMessage({ type: 'iframe-resize', height: document.body.scrollHeight }, '*');
+        var h = Math.ceil(document.body.getBoundingClientRect().height);
+        window.parent.postMessage({ type: 'iframe-resize', height: h + 12 }, '*');
     }
+    window.__postH = postH;
+    window.addEventListener('resize', postH);
     if (window.ResizeObserver) new ResizeObserver(postH).observe(document.body);
     window.addEventListener('load', postH);
     if (document.readyState !== 'loading') postH(); else document.addEventListener('DOMContentLoaded', postH);
