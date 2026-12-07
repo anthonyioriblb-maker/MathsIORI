@@ -54,7 +54,7 @@
     <div class="definition">
         L'unité de mesure d'un angle est le <strong>degré</strong> (symbole : °).
         Pour mesurer un angle, on utilise un <strong>rapporteur</strong>.<br>
-        Un angle peut mesurer entre <strong>0°</strong> et <strong>180°</strong>.
+        Un angle peut mesurer entre <strong>0°</strong> et <strong>360°</strong>.
     </div>
 
     <!-- ─── Animation : mesurer un angle ─── -->
@@ -158,6 +158,18 @@
                 </svg>
                 <p style="color:#7030a0; font-weight:bold; margin:0;">Angle plat</p>
                 <p style="color:#333; margin:4px 0 0;">mesure = 180°</p>
+            </div>
+            <div class="angle-card" style="border-color:#d35400;">
+                <svg width="180" height="130" viewBox="-10 -10 200 150" style="max-width:100%;">
+                                <circle cx="90" cy="70" r="32" stroke="#d35400" stroke-width="2" fill="rgba(211,84,0,0.15)"/>
+                                <line x1="90" y1="70" x2="175" y2="70" stroke="black" stroke-width="2.5"/>
+                                <text x="90" y="28" text-anchor="middle" font-size="13" fill="#d35400" font-weight="bold">360°</text>
+                                <line x1="84" y1="64" x2="96" y2="76" stroke="black" stroke-width="1.5"/>
+                                <line x1="96" y1="64" x2="84" y2="76" stroke="black" stroke-width="1.5"/>
+                                <text x="90" y="125" text-anchor="middle" font-size="10" fill="#d35400" font-style="italic">côtés confondus</text>
+                            </svg>
+                <p style="color:#d35400; font-weight:bold; margin:0;">Angle plein</p>
+                <p style="color:#333; margin:4px 0 0;">mesure = 360°</p>
             </div>
         </div>
     </div>
@@ -293,11 +305,9 @@
             <path d="M 150 102 L 170 111 A 22 22 0 0 1 130 111 Z" fill="rgba(220,0,0,0.2)" stroke="none"/>
             <path d="M 170 111 A 22 22 0 0 1 130 111" fill="none" stroke="red" stroke-width="2"/>
             <text x="145" y="148" font-size="18" fill="red">α</text>
-            <!-- O dessiné en dernier pour ne pas être masqué par les remplissages -->
-            <line x1="144" y1="96" x2="156" y2="108" stroke="black" stroke-width="1.8"/>
-            <line x1="156" y1="96" x2="144" y2="108" stroke="black" stroke-width="1.8"/>
+            <!-- O : point d'intersection des deux droites, non marqué -->
             <text x="157" y="106" font-size="14" font-weight="bold">O</text>
-            <text x="30" y="182" font-size="12" fill="black">Les deux angles rouges sont opposés par le sommet.</text>
+            <text x="150" y="182" text-anchor="middle" font-size="10" fill="black">Les deux angles rouges sont opposés par le sommet.</text>
         </svg>
     </div>
 
@@ -395,7 +405,7 @@
     <div class="property">
         <strong>Propri&#233;t&#233; :</strong>
         La somme des mesures des angles d&#39;un triangle est &#233;gale &#224; <strong>180&#176;</strong>.<br><br>
-        Dans tout triangle ABC : <strong>&#194; + B&#770; + &#264; = 180&#176;</strong>
+        Dans tout triangle ABC : <strong><span class="angle">BAC</span> + <span class="angle">ABC</span> + <span class="angle">ACB</span> = 180&#176;</strong>
     </div>
 
     <!-- ─── Animation : somme des angles d'un triangle ─── -->
@@ -403,6 +413,33 @@
         <strong>D&#233;monstration : les trois angles d&#39;un triangle forment ensemble un angle plat (180&#176;)</strong><br><br>
         <iframe src="animations/animation-somme-angles-triangle.html" width="100%" height="660"
                 style="border:none; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.1); display:block; margin-top:16px;" scrolling="no"></iframe>
+    </div>
+
+    <div class="example" style="break-inside:avoid; page-break-inside:avoid;">
+        <strong>Exemple :</strong> ABC est un triangle tel que <span class="angle">BAC</span> = 50° et <span class="angle">ABC</span> = 70°. Calculer la mesure de l'angle <span class="angle">ACB</span>.
+        <svg width="420" height="320" viewBox="0 0 290 222" style="display:block; margin:10px auto; max-width:100%;">
+                <polygon points="40,190 240,190 179.5,23.8" fill="none" stroke="black" stroke-width="2"/>
+                <path d="M 40 190 L 70 190 A 30 30 0 0 0 59.3 167 Z" fill="rgba(0,0,200,0.12)" stroke="none"/>
+                <path d="M 70 190 A 30 30 0 0 0 59.3 167" fill="none" stroke="blue" stroke-width="2"/>
+                <text x="76" y="182" font-size="13" fill="blue" font-weight="bold">50°</text>
+                <path d="M 240 190 L 210 190 A 30 30 0 0 1 229.7 161.8 Z" fill="rgba(0,160,0,0.12)" stroke="none"/>
+                <path d="M 210 190 A 30 30 0 0 1 229.7 161.8" fill="none" stroke="green" stroke-width="2"/>
+                <text x="180" y="182" font-size="13" fill="green" font-weight="bold">70°</text>
+                <path d="M 179.5 23.8 L 163.4 43 A 25 25 0 0 0 188.1 47.3 Z" fill="rgba(220,0,0,0.15)" stroke="none"/>
+                <path d="M 163.4 43 A 25 25 0 0 0 188.1 47.3" fill="none" stroke="red" stroke-width="2"/>
+                <text x="172" y="72" font-size="15" fill="red" font-weight="bold">?</text>
+                <line x1="36" y1="186" x2="44" y2="194" stroke="black" stroke-width="1.8"/><line x1="44" y1="186" x2="36" y2="194" stroke="black" stroke-width="1.8"/><line x1="236" y1="186" x2="244" y2="194" stroke="black" stroke-width="1.8"/><line x1="244" y1="186" x2="236" y2="194" stroke="black" stroke-width="1.8"/><line x1="175.5" y1="19.8" x2="183.5" y2="27.8" stroke="black" stroke-width="1.8"/><line x1="183.5" y1="19.8" x2="175.5" y2="27.8" stroke="black" stroke-width="1.8"/>
+                <text x="22" y="205" font-size="15" font-weight="bold">A</text>
+                <text x="246" y="205" font-size="15" font-weight="bold">B</text>
+                <text x="186" y="18" font-size="15" font-weight="bold">C</text>
+            </svg>
+        <strong>Je sais que :</strong> ABC est un triangle avec <span class="angle">BAC</span> = 50° et <span class="angle">ABC</span> = 70°.<br><br>
+        <strong>Or,</strong> la somme des mesures des angles d'un triangle est égale à 180°.<br><br>
+        <div><strong>Donc :</strong> <span class="angle">ACB</span> = 180° − <span class="angle">BAC</span> − <span class="angle">ABC</span></div>
+        <div><span style="visibility:hidden;"><strong>Donc :</strong> <span class="angle">ACB</span> </span>= <span style="text-decoration: underline; text-decoration-color: red; text-decoration-thickness: 2px; text-underline-offset: 3px;">180° − 50°</span> − 70°</div>
+        <div><span style="visibility:hidden;"><strong>Donc :</strong> <span class="angle">ACB</span> </span>= <span style="text-decoration: underline; text-decoration-color: red; text-decoration-thickness: 2px; text-underline-offset: 3px;">130° − 70°</span></div>
+        <div><span style="visibility:hidden;"><strong>Donc :</strong> <span class="angle">ACB</span> </span>= 60°</div><br>
+        L'angle <span class="angle">ACB</span> mesure donc <strong>60°</strong>.
     </div>
 <script src="../../iframe-autoresize.js"></script>
     <script src="../../impression.js"></script>
