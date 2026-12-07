@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activité tableur : statistiques — coup de pouce</title>
+    <link rel="stylesheet" href="../../../styles.css">
+    <style>
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.carte { border: 1.5px dashed #888; padding: 10px 12px; min-height: 150px; break-inside: avoid; page-break-inside: avoid; line-height: 1.6; }
+.num-carte { font-weight: bold; font-size: 1.15em; color: #c0392b; margin-bottom: 4px; }
+code { font-family: Consolas, "Courier New", monospace; font-weight: bold; background: #f3f3f3; padding: 1px 5px; border-radius: 3px; }
+@media print { @page { margin: 10mm; } body { background: #fff; padding: 0; font-size: 11.5pt; } }
+</style>
+</head>
+<body>
+    <a href="../cours.html" class="home-button" style="margin: 20px;">← Retour au cours</a>
+    <div class="grille"><div class="carte"><div class="num-carte">A1</div><div>Écris <code>=MOYENNE(</code> puis sélectionne à la souris les cases de B2 à B26, ferme la parenthèse et appuie sur Entrée.<br>La formule doit ressembler à <code>=MOYENNE(B2:B……)</code></div></div><div class="carte"><div class="num-carte">A2</div><div>Même méthode que la moyenne, avec <code>=MIN(</code> puis <code>=MAX(</code>.</div></div><div class="carte"><div class="num-carte">A3</div><div>Étendue = plus grande valeur − plus petite valeur.<br>Dans le tableur : <code>=E…… - E……</code></div></div><div class="carte"><div class="num-carte">A4</div><div>25 valeurs : la médiane laisse 12 valeurs avant elle et 12 valeurs après elle.<br>C'est donc la ……e valeur de la liste triée.</div></div><div class="carte"><div class="num-carte">A6</div><div>Après la modification, relis chaque case jaune de E2 à E6 et compare avec ce que tu as noté sur ta fiche.</div></div><div class="carte"><div class="num-carte">B1</div><div>Effectif total = somme de tous les effectifs.<br><code>=SOMME(B2:L……)</code></div></div><div class="carte"><div class="num-carte">B2</div><div>Fréquence = <span class="frac"><span class="num">effectif</span><span class="den">effectif total</span></span><br>Clique sur la case C3 et regarde la formule dans la barre en haut : quelle case est utilisée à la place de M2 ?</div></div><div class="carte"><div class="num-carte">B3</div><div>1) Ajoute dans chaque case de la ligne 4 : note × effectif.<br>2) Moyenne = <span class="frac"><span class="num">total de la ligne 4</span><span class="den">effectif total</span></span></div></div><div class="carte"><div class="num-carte">B4</div><div>27 notes : la médiane est la 14e note.<br>Additionne les effectifs depuis la note 0 jusqu'à dépasser 14.</div></div></div>
+<script src="../../../impression.js"></script>
+</body>
+</html>

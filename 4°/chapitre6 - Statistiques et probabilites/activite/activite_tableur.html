@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activité tableur : statistiques (4e)</title>
+    <link rel="stylesheet" href="../../../styles.css">
+    <style>
+.activite h2::before, .activite h3::before { content: none; }
+.activite h1 { font-size: 1.6em; margin-bottom: 6px; }
+.activite h2 { font-size: 1.25em; margin-top: 22px; }
+.activite p, .activite li { line-height: 1.6; }
+.activite ol { padding-left: 28px; }
+.activite ol.lettres { list-style-type: lower-alpha; }
+.r { display: inline-block; min-width: 150px; border-bottom: 1.5px dotted #888; text-align: center; }
+.r.long { min-width: 260px; }
+.corr .r { color: #c0392b; font-weight: bold; border-bottom-color: #c0392b; }
+.ligne { display: block; border-bottom: 1.5px dotted #888; height: 1.8em; }
+.corr .ligne { height: auto; color: #c0392b; font-weight: bold; border-bottom: none; }
+code, .f { font-family: Consolas, "Courier New", monospace; font-weight: bold; background: #f3f3f3; padding: 1px 5px; border-radius: 3px; }
+.corr .r code { background: none; color: #c0392b; }
+table.donnees { border-collapse: collapse; margin: 10px auto; }
+table.donnees td, table.donnees th { border: 1.5px solid #333; padding: 4px 9px; text-align: center; }
+table.donnees th { background: #d9e1f2; }
+.encadre { border-left: 5px solid #f39c12; background: #fff3b8; padding: 8px 14px; margin: 10px 0; }
+.exo { break-inside: avoid; page-break-inside: avoid; }
+@media print {
+  @page { margin: 14mm 10mm; }
+  body { background: #fff; padding: 0; font-size: 11pt; }
+  .activite h2 { margin-top: 10px; }
+  .saut { break-before: page; page-break-before: always; }
+}
+</style>
+</head>
+<body>
+    <a href="../cours.html" class="home-button" style="margin: 20px;">← Retour au cours</a>
+    <div class="activite">
+
+    <h1>Activité tableur : statistiques</h1>
+    <p>Ouvre le fichier <strong>Activite_tableur_4e.xlsx</strong>. Les cases <span style="background:#ffff00;padding:0 4px;">jaunes</span> sont à compléter dans le tableur.</p>
+
+    <div class="exo">
+    <h2>Partie A — Temps de trajet (feuille « Trajets »)</h2>
+    <p>On a demandé aux 25 élèves d'une classe de 4e combien de minutes ils mettent pour venir au collège. Les réponses sont dans la colonne B.</p>
+    <ol>
+        <li>En E2, calcule la moyenne de la série.<br>
+            Formule : <span class="r long"></span> &nbsp; Résultat : <span class="r "></span></li>
+        <li>En E3 et E4, calcule la plus petite et la plus grande valeur.<br>
+            Formules : <span class="r "></span> et <span class="r "></span><br>
+            Résultats : minimum <span class="r "></span> &nbsp; maximum <span class="r "></span></li>
+        <li>En E5, calcule l'étendue en utilisant les cases E3 et E4.<br>
+            Formule : <span class="r "></span> &nbsp; Résultat : <span class="r "></span></li>
+        <li>La médiane.
+            <ol class="lettres">
+                <li>Clique sur une case de la colonne B, puis <strong>Données → Trier du plus petit au plus grand</strong>.</li>
+                <li>Combien y a-t-il de valeurs ? <span class="r "></span> &nbsp; Quel est le rang de la médiane ? <span class="r "></span><br>
+                    Médiane : <span class="r "></span></li>
+                <li>En E6, vérifie avec la formule <code>=MEDIANE(B2:B26)</code>.</li>
+            </ol></li>
+        <li>Complète : au moins la moitié des élèves mettent <span class="r "></span> minutes ou moins pour venir au collège.</li>
+        <li>Un élève s'est trompé : il met 12 minutes et non 21. Remplace 21 par 12 dans la colonne B.<br>
+            Nouvelle moyenne : <span class="r "></span> &nbsp; Nouvelle médiane : <span class="r "></span><br>
+            Quels résultats ont changé ? Lesquels n'ont pas changé ?
+            <span class="ligne"></span>
+            <span class="ligne"></span></li>
+    </ol>
+    </div>
+
+    <div class="exo saut">
+    <h2>Partie B — Notes à un QCM (feuille « QCM »)</h2>
+    <p>Voici les notes sur 10 obtenues par une classe de 4e à un QCM.</p>
+    <table class="donnees"><tr><th>Note</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><th>Effectif</th><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>4</td><td>3</td><td>2</td><td>2</td></tr></table>
+    <ol>
+        <li>En M2, calcule l'effectif total.<br>
+            Formule : <span class="r long"></span> &nbsp; Résultat : <span class="r "></span></li>
+        <li>Les fréquences.
+            <ol class="lettres">
+                <li>En B3, écris <code>=B2/M2</code>, puis recopie la formule jusqu'à L3 (tire la petite poignée en bas à droite de la case).<br>
+                    Qu'observes-tu ? <span class="ligne"></span></li>
+            </ol>
+            <div class="encadre">Quand on recopie une formule, le tableur décale les cases utilisées. Pour qu'une case ne bouge pas, on ajoute des <strong>$</strong> : <code>$M$2</code> reste toujours <code>$M$2</code>.</div>
+            <ol class="lettres" start="2">
+                <li>Efface la ligne 3. En B3, écris <code>=B2/$M$2</code>, puis recopie jusqu'à L3.<br>
+                    Fréquence de la note 6, arrondie au centième : <span class="r "></span></li>
+                <li>En M3, calcule la somme des fréquences : <span class="r "></span> &nbsp; Pourquoi ce résultat ?
+                    <span class="ligne"></span></li>
+            </ol></li>
+        <li>La moyenne.
+            <ol class="lettres">
+                <li>Pourquoi la formule <code>=MOYENNE(B1:L1)</code> ne donne-t-elle pas la moyenne de la classe ?
+                    <span class="ligne"></span>
+                    <span class="ligne"></span></li>
+                <li>En B4, calcule <code>=B1*B2</code>, puis recopie jusqu'à L4. En M4, calcule le total : <span class="r "></span></li>
+                <li>En B6, calcule la moyenne de la classe.<br>
+                    Formule : <span class="r "></span> &nbsp; Résultat arrondi au centième : <span class="r "></span></li>
+            </ol></li>
+        <li>Quelle est la médiane de cette série ? Explique.
+            <span class="ligne"></span>
+            <span class="ligne"></span></li>
+    </ol>
+    </div>
+
+    <div class="exo">
+    <h2>Partie C — Si tu as fini</h2>
+    <p>Sélectionne les cases B2 à L2, puis <strong>Insertion → Graphique → Histogramme groupé</strong> pour obtenir le diagramme en bâtons des effectifs.<br>
+    Pour afficher les notes sous les bâtons : clic droit sur le graphique → <strong>Sélectionner des données</strong> → <strong>Étiquettes de l'axe horizontal : Modifier</strong> → sélectionne B1 à L1.</p>
+    </div>
+
+    </div>
+<script src="../../../impression.js"></script>
+</body>
+</html>
