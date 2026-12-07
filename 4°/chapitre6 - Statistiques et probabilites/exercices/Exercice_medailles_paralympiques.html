@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médailles des Jeux Paralympiques de Paris 2024</title>
+    <link rel="stylesheet" href="../../../styles.css">
+    <style>
+        .exercice { max-width: 820px; margin: 30px auto; }
+        .exercice-titre { font-weight: bold; font-size: 1.2em; color: #c0392b; margin-bottom: 10px; }
+        .exercice p, .exercice li { line-height: 1.7; }
+        table.medailles { border-collapse: collapse; margin: 14px auto; }
+        table.medailles th, table.medailles td { border: 1.5px solid #333; padding: 5px 16px; text-align: center; }
+        table.medailles th { background: #d9e1f2; }
+        table.medailles td:first-child { text-align: left; }
+        ol.questions { padding-left: 28px; }
+        ol.lettres { list-style-type: lower-alpha; padding-left: 26px; }
+        .affirmation { text-align: center; font-style: italic; margin: 6px 0; }
+        @media print {
+            @page { margin: 14mm 10mm; }
+            body { background: #fff; padding: 0; font-size: 12pt; }
+            .exercice { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../cours.html" class="home-button" style="margin: 20px;">← Retour au cours</a>
+
+    <div class="exercice">
+        <div class="exercice-titre">Exercice</div>
+        <p>Le tableau ci-dessous présente le nombre de médailles obtenues par 9 pays lors des Jeux Paralympiques de Paris 2024.</p>
+
+        <table class="medailles">
+            <tr><th>Pays</th><th>Or</th><th>Argent</th><th>Bronze</th><th>Total</th></tr>
+            <tr><td>Chine</td><td>94</td><td>76</td><td>50</td><td>220</td></tr>
+            <tr><td>Grande-Bretagne</td><td>49</td><td>44</td><td>31</td><td>124</td></tr>
+            <tr><td>États-Unis</td><td>36</td><td>42</td><td>27</td><td>105</td></tr>
+            <tr><td>Pays-Bas</td><td>27</td><td>17</td><td>12</td><td>56</td></tr>
+            <tr><td>Brésil</td><td>25</td><td>26</td><td>38</td><td>89</td></tr>
+            <tr><td>Italie</td><td>24</td><td>15</td><td>32</td><td>71</td></tr>
+            <tr><td>Ukraine</td><td>22</td><td>28</td><td>32</td><td>82</td></tr>
+            <tr><td>France</td><td>19</td><td>28</td><td>28</td><td>75</td></tr>
+            <tr><td>Australie</td><td>?</td><td>17</td><td>28</td><td>63</td></tr>
+        </table>
+
+        <ol class="questions">
+            <li>Combien de médailles d’or ont été obtenues par les Pays-Bas ?</li>
+            <li>Calculer le nombre de médailles d’or obtenues par l’Australie.</li>
+            <li>Montrer que l’affirmation suivante est vraie.
+                <p class="affirmation">« Plus de 20 % des médailles obtenues par la Grande-Bretagne sont en bronze. »</p></li>
+            <li>
+                <ol class="lettres">
+                    <li>Déterminer la médiane de la série des nombres de médailles obtenues par ces 9 pays (colonne « Total » du tableau). Détailler la réponse en précisant la démarche.</li>
+                    <li>Interpréter ce résultat dans le contexte de l’exercice.</li>
+                </ol>
+            </li>
+            <li>Aux Jeux Paralympiques de Tokyo en 2021, le Brésil avait obtenu 20 médailles d’argent. Pour ceux de Paris en 2024, il a obtenu 26 médailles d’argent.<br>
+                Quel est le pourcentage d’augmentation du nombre de médailles d’argent obtenues par le Brésil entre 2021 et 2024 ?</li>
+        </ol>
+    </div>
+
+<script src="../../../impression.js"></script>
+</body>
+</html>
