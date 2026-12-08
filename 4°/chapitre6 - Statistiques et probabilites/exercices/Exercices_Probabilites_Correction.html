@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Correction - Exercices - Probabilités</title>
+<link href="../../../styles.css" rel="stylesheet"/>
+<style>
+        .question { margin: 3px 0 3px 20px; font-size: 1.05em; line-height: 1.5; }
+        .question:has(+ .calc) { break-after: avoid; page-break-after: avoid; }
+        .exercice-titre { font-weight: bold; text-decoration: underline; margin-bottom: 4px; break-after: avoid; }
+        .question-label { font-weight: bold; margin-right: 8px; }
+        .calc { margin: 2px 0 4px 30px; line-height: 1.45; break-inside: avoid; }
+        .calc div { margin: 0; }
+        .avec-fig { display: flex; gap: 16px; align-items: flex-start; }
+        .avec-fig > div { flex: 1; }
+        .liste { margin: 2px 0 2px 44px; }
+        .grille2 { display: block; }
+        .ligne { display: flex; gap: 20px; }
+        .bloc { flex: 1; }
+        .bloc .grille2 > .calc { display: inline-block; vertical-align: top; margin-right: 30px; }
+        .exercice-titre, .exercice > p { break-after: avoid; page-break-after: avoid; }
+        @page { margin: 14mm 10mm; }
+        @media print {
+            .exercice { background: none !important; border-left-color: #999 !important; }
+        }
+        @media print { .exercice { break-inside: auto !important; page-break-inside: auto !important; } }
+    </style>
+</head>
+<body>
+<a class="home-button" href="../../classe-4e.html" style="margin: 20px;">← Retour au choix des chapitres</a>
+<h1>Correction - Exercices - Probabilités</h1>
+<div class="exercice">
+<div class="exercice-titre">Exercice 1</div>
+<p>Voici quatre expériences :</p>
+<div class="liste">① On lance une pièce de monnaie et on regarde la face visible.</div>
+<div class="liste">② On fait chauffer de l'eau à 100 °C et on regarde si elle bout.</div>
+<div class="liste">③ On tire au hasard une carte dans un jeu de 32 cartes et on regarde si c'est un cœur, un carreau, un trèfle ou un pique.</div>
+<div class="liste">④ On tape 7 × 8 sur une calculatrice et on lit le résultat.</div>
+<div class="question"><span class="question-label">a.</span></div>
+<div class="calc">
+<div>① Oui : on connaît les résultats possibles, le résultat n'est pas prévisible et on peut recommencer dans les mêmes conditions.</div>
+<div>② Non : le résultat est prévisible (l'eau bout à 100 °C).</div>
+<div>③ Oui : on connaît les résultats possibles, le résultat n'est pas prévisible et on peut recommencer dans les mêmes conditions.</div>
+<div>④ Non : le résultat est prévisible (7 × 8 = 56).</div>
+</div>
+<div class="question"><span class="question-label">b.</span></div>
+<div class="calc">
+<div>① Les issues sont : Pile ; Face.</div>
+<div>③ Les issues sont : cœur ; carreau ; trèfle ; pique.</div>
+</div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 2</div>
+<p>On lance un dé équilibré à six faces numérotées de 1 à 6 et on regarde la face visible.</p>
+<p>Le dé est équilibré : les 6 issues ont la même probabilité.</p>
+<div class="ligne"><div class="bloc"><div class="question"><span class="question-label">a.</span>Quelle est la probabilité de l'événement A : « obtenir 5 » ?</div>
+<div class="calc">
+<div>Une seule face sur 6 donne 5.</div>
+<div>p(A) = <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">6</span></span></div>
+</div>
+</div>
+<div class="bloc"><div class="question"><span class="question-label">b.</span>Quelle est la probabilité de l'événement B : « obtenir un nombre pair » ?</div>
+<div class="calc">
+<div>Les nombres pairs sont 2 ; 4 ; 6 : 3 issues sur 6.</div>
+<div>p(B) = <span class="frac"><span class="num">3</span><span class="fracbar">/</span><span class="den">6</span></span></div>
+<div>= <span class="frac"><span class="num"><span style="color:red;font-weight:bold;">3</span></span><span class="fracbar">/</span><span class="den">2 × <span style="color:red;font-weight:bold;">3</span></span></span></div>
+<div>= <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">2</span></span></div>
+</div>
+</div>
+</div>
+<div class="ligne"><div class="bloc"><div class="question"><span class="question-label">c.</span>Quelle est la probabilité de l'événement C : « obtenir un multiple de 3 » ?</div>
+<div class="calc">
+<div>Les multiples de 3 sont 3 ; 6 : 2 issues sur 6.</div>
+<div>p(C) = <span class="frac"><span class="num">2</span><span class="fracbar">/</span><span class="den">6</span></span></div>
+<div>= <span class="frac"><span class="num"><span style="color:red;font-weight:bold;">2</span></span><span class="fracbar">/</span><span class="den"><span style="color:red;font-weight:bold;">2</span> × 3</span></span></div>
+<div>= <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">3</span></span></div>
+</div>
+</div>
+<div class="bloc"><div class="question"><span class="question-label">d.</span>Quelle est la probabilité de l'événement D : « obtenir 7 » ? Comment appelle-t-on cet événement ?</div>
+<div class="calc">
+<div>Aucune face ne porte le nombre 7.</div>
+<div>p(D) = 0</div>
+<div>D est un événement impossible.</div>
+</div>
+</div>
+</div>
+<div class="ligne"><div class="bloc"><div class="question"><span class="question-label">e.</span>Quelle est la probabilité de l'événement E : « obtenir un nombre inférieur à 7 » ? Comment appelle-t-on cet événement ?</div>
+<div class="calc">
+<div>Les 6 faces donnent un nombre inférieur à 7.</div>
+<div>p(E) = <span class="frac"><span class="num">6</span><span class="fracbar">/</span><span class="den">6</span></span></div>
+<div>= 1</div>
+<div>E est un événement certain.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 3</div>
+<p>Un sac contient 5 boules rouges, 3 boules vertes et 2 boules bleues, indiscernables au toucher. On tire une boule au hasard.</p>
+<p>Il y a 5 + 3 + 2 = 10 boules dans le sac, toutes avec la même probabilité d'être tirées.</p>
+<div class="ligne"><div class="bloc"><div class="question"><span class="question-label">a.</span>Quelle est la probabilité de tirer une boule rouge ? Donner le résultat sous forme de fraction, de nombre décimal et de pourcentage.</div>
+<div class="calc">
+<div>p(rouge) = <span class="frac"><span class="num">5</span><span class="fracbar">/</span><span class="den">10</span></span></div>
+<div>= <span class="frac"><span class="num"><span style="color:red;font-weight:bold;">5</span></span><span class="fracbar">/</span><span class="den">2 × <span style="color:red;font-weight:bold;">5</span></span></span></div>
+<div>= <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">2</span></span></div>
+<div>= 0,5</div>
+<div>= 50 %</div>
+<div>La probabilité de tirer une boule rouge est 0,5, soit 50 %.</div>
+</div>
+</div>
+<div class="bloc"><div class="question"><span class="question-label">b.</span>Même question pour une boule verte, puis pour une boule bleue.</div>
+<div class="grille2"><div class="calc">
+<div>p(verte) = <span class="frac"><span class="num">3</span><span class="fracbar">/</span><span class="den">10</span></span></div>
+<div>= 0,3</div>
+<div>= 30 %</div>
+</div>
+<div class="calc">
+<div>p(bleue) = <span class="frac"><span class="num">2</span><span class="fracbar">/</span><span class="den">10</span></span></div>
+<div>= <span class="frac"><span class="num"><span style="color:red;font-weight:bold;">2</span></span><span class="fracbar">/</span><span class="den"><span style="color:red;font-weight:bold;">2</span> × 5</span></span></div>
+<div>= <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">5</span></span></div>
+<div>= 0,2</div>
+<div>= 20 %</div>
+</div>
+</div></div>
+</div>
+<div class="ligne"><div class="bloc"><div class="question"><span class="question-label">c.</span>Quelle est la probabilité de tirer une boule jaune ?</div>
+<div class="calc">
+<div>Il n'y a aucune boule jaune dans le sac.</div>
+<div>p(jaune) = 0</div>
+<div>Tirer une boule jaune est un événement impossible.</div>
+</div>
+</div>
+<div class="bloc"><div class="question"><span class="question-label">d.</span>On ajoute 5 boules jaunes dans le sac. Quelle est maintenant la probabilité de tirer une boule rouge ?</div>
+<div class="calc">
+<div>Il y a maintenant 10 + 5 = 15 boules, dont 5 rouges.</div>
+<div>p(rouge) = <span class="frac"><span class="num">5</span><span class="fracbar">/</span><span class="den">15</span></span></div>
+<div>= <span class="frac"><span class="num"><span style="color:red;font-weight:bold;">5</span></span><span class="fracbar">/</span><span class="den">3 × <span style="color:red;font-weight:bold;">5</span></span></span></div>
+<div>= <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">3</span></span></div>
+<div>La probabilité de tirer une boule rouge est maintenant <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">3</span></span>.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 4</div>
+<div class="avec-fig"><div><p>On fait tourner la roue ci-contre, partagée en 8 secteurs de même taille (R : rouge, B : bleu, J : jaune), et on regarde le secteur indiqué par la flèche.</p>
+<p>Les 8 secteurs ont la même taille : ils ont tous la même probabilité de sortir.</p>
+<div class="question"><span class="question-label">a.</span>Quelle est la probabilité d'obtenir rouge ?</div>
+<div class="calc">
+<div>Il y a 3 secteurs rouges sur 8.</div>
+<div>p(rouge) = <span class="frac"><span class="num">3</span><span class="fracbar">/</span><span class="den">8</span></span></div>
+</div>
+<div class="question"><span class="question-label">b.</span>Quelle est la probabilité d'obtenir bleu ?</div>
+<div class="calc">
+<div>Il y a 4 secteurs bleus sur 8.</div>
+<div>p(bleu) = <span class="frac"><span class="num">4</span><span class="fracbar">/</span><span class="den">8</span></span></div>
+<div>= <span class="frac"><span class="num"><span style="color:red;font-weight:bold;">2 × 2</span></span><span class="fracbar">/</span><span class="den">2 × <span style="color:red;font-weight:bold;">2 × 2</span></span></span></div>
+<div>= <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">2</span></span></div>
+</div>
+<div class="question"><span class="question-label">c.</span>Quelle est la probabilité d'obtenir jaune ?</div>
+<div class="calc">
+<div>Il y a 1 secteur jaune sur 8.</div>
+<div>p(jaune) = <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">8</span></span></div>
+</div>
+<div class="question"><span class="question-label">d.</span>Quelle est la probabilité de ne pas obtenir bleu ?</div>
+<div class="calc">
+<div>Les secteurs qui ne sont pas bleus sont les 3 rouges et le jaune : 4 secteurs sur 8.</div>
+<div>p(pas bleu) = <span class="frac"><span class="num">4</span><span class="fracbar">/</span><span class="den">8</span></span></div>
+<div>= <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">2</span></span></div>
+</div>
+<div class="question"><span class="question-label">e.</span>Quelle couleur est la plus probable ?</div>
+<div class="calc">
+<div><span class="frac"><span class="num">4</span><span class="fracbar">/</span><span class="den">8</span></span> &gt; <span class="frac"><span class="num">3</span><span class="fracbar">/</span><span class="den">8</span></span> &gt; <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">8</span></span></div>
+<div>Le bleu est la couleur la plus probable.</div>
+</div>
+</div><svg width="180" height="175" viewBox="0 0 180 175"><path d="M90,95 L90.0,25.0 A70,70 0 0,1 139.5,45.5 Z" fill="#e74c3c" stroke="#333" stroke-width="1.5"/><text x="107.2" y="58.4" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">R</text><path d="M90,95 L139.5,45.5 A70,70 0 0,1 160.0,95.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="131.6" y="82.8" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><path d="M90,95 L160.0,95.0 A70,70 0 0,1 139.5,144.5 Z" fill="#e74c3c" stroke="#333" stroke-width="1.5"/><text x="131.6" y="117.2" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">R</text><path d="M90,95 L139.5,144.5 A70,70 0 0,1 90.0,165.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="107.2" y="141.6" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><path d="M90,95 L90.0,165.0 A70,70 0 0,1 40.5,144.5 Z" fill="#f1c40f" stroke="#333" stroke-width="1.5"/><text x="72.8" y="141.6" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">J</text><path d="M90,95 L40.5,144.5 A70,70 0 0,1 20.0,95.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="48.4" y="117.2" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><path d="M90,95 L20.0,95.0 A70,70 0 0,1 40.5,45.5 Z" fill="#e74c3c" stroke="#333" stroke-width="1.5"/><text x="48.4" y="82.8" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">R</text><path d="M90,95 L40.5,45.5 A70,70 0 0,1 90.0,25.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="72.8" y="58.4" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><polygon points="81,8 99,8 90,26" fill="#333"/></svg></div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 5</div>
+<p>Léo lance 20 fois une pièce de monnaie équilibrée. Il obtient 13 fois « Pile ».</p>
+<div class="ligne"><div class="bloc"><div class="question"><span class="question-label">a.</span>Quelle est la fréquence d'apparition de « Pile » ? Donner le résultat sous forme de fraction puis de nombre décimal.</div>
+<div class="calc">
+<div>f = <span class="frac"><span class="num">13</span><span class="fracbar">/</span><span class="den">20</span></span></div>
+<div>= 0,65</div>
+<div>La fréquence d'apparition de « Pile » est 0,65.</div>
+</div>
+</div>
+<div class="bloc"><div class="question"><span class="question-label">b.</span>Quelle est la probabilité d'obtenir « Pile » ?</div>
+<div class="calc">
+<div>La pièce est équilibrée : 2 issues (Pile ; Face) qui ont la même probabilité.</div>
+<div>p(Pile) = <span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">2</span></span></div>
+<div>= 0,5</div>
+</div>
+</div>
+</div>
+<div class="ligne"><div class="bloc"><div class="question"><span class="question-label">c.</span>Léo affirme : « Ma pièce est truquée ». A-t-il raison ?</div>
+<div class="calc">
+<div>Non, pas forcément : 20 lancers, c'est peu.</div>
+<div>Sur un petit nombre de lancers, la fréquence peut être assez éloignée de la probabilité.</div>
+</div>
+</div>
+<div class="bloc"><div class="question"><span class="question-label">d.</span>Il lance maintenant la pièce 10 000 fois et obtient 5 023 fois « Pile ». Calculer la fréquence d'apparition de « Pile ». Que peut-on en conclure ?</div>
+<div class="calc">
+<div>f = <span class="frac"><span class="num">5 023</span><span class="fracbar">/</span><span class="den">10 000</span></span></div>
+<div>= 0,5023</div>
+<div>Sur un très grand nombre de lancers, la fréquence (0,5023) est très proche de la probabilité (0,5).</div>
+<div>La pièce n'est donc sûrement pas truquée.</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="../../../impression.js"></script>
+</body>
+</html>
