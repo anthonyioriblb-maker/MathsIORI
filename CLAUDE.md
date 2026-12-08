@@ -37,7 +37,7 @@ Après n'importe quelle modification d'un `cours.html` ou d'une présentation, m
    - une puce = une étape (jamais une liste entière dans un seul step) ;
    - une égalité par ligne et par étape (pas de « A = B = C » sur une ligne, pas de calcul coupé en plein milieu par le retour à la ligne) ;
    - jamais de cadre gris (`calcul-detail`) ni d'autre cadre à l'intérieur d'un cadre vert / bleu ;
-   - une slide par partie (h2), sans slide « suite » ni « fin » ;
+   - une slide par titre (h2 ou h3, règle n°2 : le premier sous-titre qui suit directement son h2 partage sa slide), sans slide « suite » ni « fin » — ne jamais regrouper les 1), 2), 3) d'une partie sur une seule slide ;
    - chaque image correspond bien au texte qui l'annonce (images décalées d'un cran constatées) ;
    - tableau à compléter : vide dans l'énoncé, puis rempli case par case au clic dans la correction.
 Ce contrôle fait partie de la tâche : ne pas attendre que l'enseignant le demande.
