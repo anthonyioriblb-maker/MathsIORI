@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exercices - Probabilités</title>
+<link href="../../../styles.css" rel="stylesheet"/>
+<style>
+        .question { margin: 3px 0 3px 20px; font-size: 1.05em; line-height: 1.5; }
+        .question:has(+ .calc) { break-after: avoid; page-break-after: avoid; }
+        .exercice-titre { font-weight: bold; text-decoration: underline; margin-bottom: 4px; break-after: avoid; }
+        .question-label { font-weight: bold; margin-right: 8px; }
+        .calc { margin: 2px 0 4px 30px; line-height: 1.45; break-inside: avoid; }
+        .calc div { margin: 0; }
+        .avec-fig { display: flex; gap: 16px; align-items: flex-start; }
+        .avec-fig > div { flex: 1; }
+        .liste { margin: 2px 0 2px 44px; }
+        .grille2 { display: block; }
+        .ligne { display: flex; gap: 20px; break-inside: avoid; page-break-inside: avoid; }
+        .bloc { flex: 1; }
+        .bloc .grille2 > .calc { display: inline-block; vertical-align: top; margin-right: 30px; }
+        .exercice-titre, .exercice > p { break-after: avoid; page-break-after: avoid; }
+        @page { margin: 14mm 10mm; }
+        @media print {
+            .exercice { background: none !important; border-left-color: #999 !important; break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<a class="home-button" href="../../classe-4e.html" style="margin: 20px;">← Retour au choix des chapitres</a>
+<h1>Exercices - Probabilités</h1>
+<div class="exercice">
+<div class="exercice-titre">Exercice 1</div>
+<p>Voici quatre expériences :</p>
+<div class="liste">① On lance une pièce de monnaie et on regarde la face visible.</div>
+<div class="liste">② On fait chauffer de l'eau à 100 °C et on regarde si elle bout.</div>
+<div class="liste">③ On tire au hasard une carte dans un jeu de 32 cartes et on regarde si c'est un cœur, un carreau, un trèfle ou un pique.</div>
+<div class="liste">④ On tape 7 × 8 sur une calculatrice et on lit le résultat.</div>
+<div class="question"><span class="question-label">a.</span>Pour chaque expérience, dire si elle est aléatoire. Justifier.</div>
+<div class="question"><span class="question-label">b.</span>Pour chaque expérience aléatoire, donner toutes les issues.</div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 2</div>
+<p>On lance un dé équilibré à six faces numérotées de 1 à 6 et on regarde la face visible.</p>
+<div class="question"><span class="question-label">a.</span>Quelle est la probabilité de l'événement A : « obtenir 5 » ?</div>
+<div class="question"><span class="question-label">b.</span>Quelle est la probabilité de l'événement B : « obtenir un nombre pair » ?</div>
+<div class="question"><span class="question-label">c.</span>Quelle est la probabilité de l'événement C : « obtenir un multiple de 3 » ?</div>
+<div class="question"><span class="question-label">d.</span>Quelle est la probabilité de l'événement D : « obtenir 7 » ? Comment appelle-t-on cet événement ?</div>
+<div class="question"><span class="question-label">e.</span>Quelle est la probabilité de l'événement E : « obtenir un nombre inférieur à 7 » ? Comment appelle-t-on cet événement ?</div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 3</div>
+<p>Un sac contient 5 boules rouges, 3 boules vertes et 2 boules bleues, indiscernables au toucher. On tire une boule au hasard.</p>
+<div class="question"><span class="question-label">a.</span>Quelle est la probabilité de tirer une boule rouge ? Donner le résultat sous forme de fraction, de nombre décimal et de pourcentage.</div>
+<div class="question"><span class="question-label">b.</span>Même question pour une boule verte, puis pour une boule bleue.</div>
+<div class="question"><span class="question-label">c.</span>Quelle est la probabilité de tirer une boule jaune ?</div>
+<div class="question"><span class="question-label">d.</span>On ajoute 5 boules jaunes dans le sac. Quelle est maintenant la probabilité de tirer une boule rouge ?</div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 4</div>
+<div class="avec-fig"><div><p>On fait tourner la roue ci-contre, partagée en 8 secteurs de même taille (R : rouge, B : bleu, J : jaune), et on regarde le secteur indiqué par la flèche.</p>
+<div class="question"><span class="question-label">a.</span>Quelle est la probabilité d'obtenir rouge ?</div>
+<div class="question"><span class="question-label">b.</span>Quelle est la probabilité d'obtenir bleu ?</div>
+<div class="question"><span class="question-label">c.</span>Quelle est la probabilité d'obtenir jaune ?</div>
+<div class="question"><span class="question-label">d.</span>Quelle est la probabilité de ne pas obtenir bleu ?</div>
+<div class="question"><span class="question-label">e.</span>Quelle couleur est la plus probable ?</div>
+</div><svg width="180" height="175" viewBox="0 0 180 175"><path d="M90,95 L90.0,25.0 A70,70 0 0,1 139.5,45.5 Z" fill="#e74c3c" stroke="#333" stroke-width="1.5"/><text x="107.2" y="58.4" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">R</text><path d="M90,95 L139.5,45.5 A70,70 0 0,1 160.0,95.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="131.6" y="82.8" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><path d="M90,95 L160.0,95.0 A70,70 0 0,1 139.5,144.5 Z" fill="#e74c3c" stroke="#333" stroke-width="1.5"/><text x="131.6" y="117.2" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">R</text><path d="M90,95 L139.5,144.5 A70,70 0 0,1 90.0,165.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="107.2" y="141.6" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><path d="M90,95 L90.0,165.0 A70,70 0 0,1 40.5,144.5 Z" fill="#f1c40f" stroke="#333" stroke-width="1.5"/><text x="72.8" y="141.6" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">J</text><path d="M90,95 L40.5,144.5 A70,70 0 0,1 20.0,95.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="48.4" y="117.2" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><path d="M90,95 L20.0,95.0 A70,70 0 0,1 40.5,45.5 Z" fill="#e74c3c" stroke="#333" stroke-width="1.5"/><text x="48.4" y="82.8" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">R</text><path d="M90,95 L40.5,45.5 A70,70 0 0,1 90.0,25.0 Z" fill="#3498db" stroke="#333" stroke-width="1.5"/><text x="72.8" y="58.4" text-anchor="middle" font-size="15" font-weight="bold" font-family="Arial">B</text><polygon points="81,8 99,8 90,26" fill="#333"/></svg></div>
+</div>
+<div class="exercice">
+<div class="exercice-titre">Exercice 5</div>
+<p>Léo lance 20 fois une pièce de monnaie équilibrée. Il obtient 13 fois « Pile ».</p>
+<div class="question"><span class="question-label">a.</span>Quelle est la fréquence d'apparition de « Pile » ? Donner le résultat sous forme de fraction puis de nombre décimal.</div>
+<div class="question"><span class="question-label">b.</span>Quelle est la probabilité d'obtenir « Pile » ?</div>
+<div class="question"><span class="question-label">c.</span>Léo affirme : « Ma pièce est truquée ». A-t-il raison ?</div>
+<div class="question"><span class="question-label">d.</span>Il lance maintenant la pièce 10 000 fois et obtient 5 023 fois « Pile ». Calculer la fréquence d'apparition de « Pile ». Que peut-on en conclure ?</div>
+</div>
+
+<script src="../../../impression.js"></script>
+</body>
+</html>
