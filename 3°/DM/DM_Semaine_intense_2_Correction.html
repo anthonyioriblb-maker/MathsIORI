@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DM - Préparation semaine intense 2 - Correction</title>
+<style>
+  :root{ --bleu:#2980b9; --encre:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; line-height:1.5; font-size:16px; }
+  .page{ max-width:800px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:28px 40px 32px; }
+  .titre{ text-align:center; font-weight:bold; font-size:1.2em; margin-bottom:4px; }
+  h2.partie{ font-size:1.05em; margin:14px 0 6px; border-bottom:2px solid var(--bleu); color:var(--bleu); }
+  h3.exo{ font-size:1.05em; color:var(--bleu); margin:20px 0 4px; text-decoration:underline; }
+  .q{ font-weight:bold; margin:10px 0 2px; }
+  .calc div{ margin:1px 0 1px 18px; }
+  .concl{ margin:3px 0 0 18px; }
+  table.auto{ border-collapse:collapse; width:100%; }
+  table.auto td{ border:1px solid #999; padding:5px 8px; vertical-align:middle; }
+  table.auto td:first-child{ width:34px; text-align:center; font-weight:bold; }
+  .txt-fig{ display:grid; grid-template-columns:1fr 240px; gap:18px; align-items:start; }
+  .frac{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 2px; line-height:1.25; }
+  .frac > span:first-child{ border-bottom:1.5px solid #000; padding:0 3px; }
+  .barre{ color:red; text-decoration:line-through; }
+  .angle{ position:relative; display:inline-block; line-height:1; }
+  .angle::before, .angle::after{ content:''; position:absolute; top:-0.16em; width:52%; height:0.065em; background:currentColor; border-radius:0.04em; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .angle::before{ left:0; transform-origin:0 50%; transform:rotate(-11deg); }
+  .angle::after{ right:0; transform-origin:100% 50%; transform:rotate(11deg); }
+  .sqrt{ position:relative; display:inline-block; border-top:2px solid black; margin-left:.7em; padding-left:.2em; padding-right:.1em; }
+  .sqrt:before{ content:" "; position:absolute; display:inline-block; left:-.65em; height:56%; width:.6em; border-right:2px solid black; border-bottom:2.5px solid black; transform-origin:top right; transform:rotate(55deg) skew(50deg); }
+  .prog{ display:grid; grid-template-columns:1fr 1fr; gap:6px 30px; margin-left:18px; }
+  .chaine{ display:flex; flex-direction:column; align-items:flex-start; margin:4px 0 6px; }
+  .bx{ border:2px solid #333; border-radius:6px; padding:2px 10px; min-width:60px; text-align:center; background:#fff; }
+  .rep-bx{ border-color:#27ae60; color:#27ae60; font-weight:bold; }
+  .fl{ -webkit-print-color-adjust:exact; print-color-adjust:exact; position:relative; display:block; width:2px; height:24px; background:#333; margin:0 0 8px 30px; }
+  .fl::after{ content:""; position:absolute; bottom:-8px; left:-5px; border-top:9px solid #333; border-left:6px solid transparent; border-right:6px solid transparent; }
+  .fl .op{ position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:.9em; color:#c0392b; white-space:nowrap; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:4px 30px; }
+  .item{ break-inside:avoid; }
+  svg text{ font-family:Arial, sans-serif; }
+  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
+  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
+  .toolbar button:hover{ background:#1f6391; }
+  @media print{
+    @page{ margin:10mm; }
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; padding:4mm; }
+    .toolbar{ display:none !important; }
+    h2.partie, h3.exo, .q{ break-after:avoid; }
+    .calc, table.auto tr, .txt-fig, .prog{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="page">
+
+  <div class="titre">Devoir maison &ndash; Correction</div>
+
+  <h3 class="exo">Exercice 1</h3>
+  <div class="grid2">
+  <div class="item">
+  <p class="q">1)</p>
+  <div class="calc">
+    <div>A = 4,5 − 9,5 + 3 × 4</div>
+    <div>A = 4,5 − 9,5 + 12</div>
+    <div>A = −5 + 12</div>
+    <div>A = 7</div>
+  </div>
+  </div>
+  <div class="item">
+  <p class="q">2)</p>
+  <div class="calc">
+    <div>B = 100<sup>3</sup> × 10<sup>−2</sup></div>
+    <div>B = (10<sup>2</sup>)<sup>3</sup> × 10<sup>−2</sup></div>
+    <div>B = 10<sup>6</sup> × 10<sup>−2</sup></div>
+    <div>B = 10<sup>6 + (−2)</sup></div>
+    <div>B = 10<sup>4</sup></div>
+  </div>
+  </div>
+  <div class="item">
+  <p class="q">3)</p>
+  <div class="calc">
+    <div>On cherche le nombre positif dont le carré est 81.</div>
+    <div><span class="sqrt">81</span> = 9 car 9 × 9 = 81.</div>
+  </div>
+  <p class="concl">Le côté du carré mesure 9 cm.</p>
+  </div>
+  <div class="item">
+  <p class="q">4)</p>
+  <div class="calc">
+    <div>Un nombre est divisible par 9 si la somme de ses chiffres est divisible par 9.</div>
+    <div>Par exemple 1 260 : 1 + 2 + 6 + 0 = 9, et 9 est divisible par 9.</div>
+  </div>
+  <p class="concl">1 260 est un nombre à 4 chiffres, divisible par 9, dont le chiffre des unités est 0.</p>
+  </div>
+  <div class="item">
+  <p class="q">5)</p>
+  <div class="calc">
+    <div>25𝑥² − 4</div>
+    <div>= (5𝑥)² − 2²</div>
+    <div>= (5𝑥 + 2)(5𝑥 − 2)</div>
+  </div>
+  </div>
+  <div class="item">
+  <p class="q">6)</p>
+  <div class="calc">
+    <div>5𝑥 + 2 = 3𝑥 − 6</div>
+    <div>5𝑥 − 3𝑥 = −6 − 2</div>
+    <div>2𝑥 = −8</div>
+    <div>𝑥 = <span class="frac"><span>−8</span><span>2</span></span></div>
+    <div>𝑥 = −4</div>
+  </div>
+  <p class="concl">La solution de l’équation est −4.</p>
+  </div>
+  <div class="item">
+  <p class="q">7)</p>
+  <div class="calc">
+    <div>La longueur du rectangle est égale au périmètre du disque de base.</div>
+    <div>P = 2 × π × 3</div>
+    <div>P = 6π</div>
+    <div>P ≈ 18,8</div>
+  </div>
+  <p class="concl">La longueur du rectangle mesure 6π cm, soit environ 18,8 cm.</p>
+  </div>
+  <div class="item">
+  <p class="q">8)</p>
+  <div class="calc">
+    <div>Dans le triangle DEF rectangle en D, [EF] est l’hypoténuse et [DE] est le côté adjacent à l’angle <span class="angle">DEF</span>.</div>
+    <div>cos(<span class="angle">DEF</span>) = <span class="frac"><span>DE</span><span>EF</span></span></div>
+    <div>cos(<span class="angle">DEF</span>) = <span class="frac"><span>4</span><span>5</span></span></div>
+  </div>
+  </div>
+  </div>
+
+  <h3 class="exo">Exercice 2</h3>
+  <div class="prog">
+    <div>
+      <p class="q">1) Avec 2 comme nombre de départ</p>
+      <div class="chaine"><span class="bx">2</span><span class="fl"><span class="op">× 4</span></span><span class="bx">8</span><span class="fl"><span class="op">au carré</span></span><span class="bx">64</span><span class="fl"><span class="op">− 25</span></span><span class="bx rep-bx">39</span></div>
+      <p>On obtient bien 39.</p>
+    </div>
+    <div>
+      <p class="q">2) Avec 𝑥 comme nombre de départ</p>
+      <div class="chaine"><span class="bx">𝑥</span><span class="fl"><span class="op">× 4</span></span><span class="bx">4𝑥</span><span class="fl"><span class="op">au carré</span></span><span class="bx">(4𝑥)²</span><span class="fl"><span class="op">− 25</span></span><span class="bx rep-bx">(4𝑥)² − 25</span></div>
+      <div class="calc">
+        <div>(4𝑥)² − 25</div>
+        <div>= 16𝑥² − 25</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="q">3) Factorisation</p>
+  <div class="calc">
+    <div>16𝑥² − 25</div>
+    <div>= (4𝑥)² − 5²</div>
+    <div>= (4𝑥 + 5)(4𝑥 − 5)</div>
+  </div>
+
+  <p class="q">4) Obtenir 0</p>
+  <p>On résout l’équation (4𝑥 + 5)(4𝑥 − 5) = 0.<br>
+  Si un produit est nul, alors l’un au moins de ses facteurs est nul.</p>
+  <div class="calc">
+    <div>4𝑥 + 5 = 0 &nbsp;&nbsp;ou&nbsp;&nbsp; 4𝑥 − 5 = 0</div>
+    <div>4𝑥 = −5 &nbsp;&nbsp;&nbsp;&nbsp;ou&nbsp;&nbsp; 4𝑥 = 5</div>
+    <div>𝑥 = <span class="frac"><span>−5</span><span>4</span></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ou&nbsp;&nbsp; 𝑥 = <span class="frac"><span>5</span><span>4</span></span></div>
+    <div>𝑥 = −1,25 &nbsp;&nbsp;ou&nbsp;&nbsp; 𝑥 = 1,25</div>
+  </div>
+  <p class="concl">Il faut choisir −1,25 ou 1,25 au départ pour obtenir 0.</p>
+
+  <p class="q">5) Obtenir −30</p>
+  <p>On résout l’équation 16𝑥² − 25 = −30.</p>
+  <div class="calc">
+    <div>16𝑥² = −30 + 25</div>
+    <div>16𝑥² = −5</div>
+    <div>𝑥² = <span class="frac"><span>−5</span><span>16</span></span></div>
+  </div>
+  <p class="concl">Un carré n’est jamais négatif : cette équation n’a pas de solution.<br>
+  On ne peut pas obtenir −30 comme résultat.</p>
+
+</div>
+</body>
+</html>
