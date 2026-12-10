@@ -101,7 +101,7 @@
 </head>
 <body>
 
-<div class="step-box"><span id="stepTrac">Cliquez sur « Étape suivante » pour voir la construction.</span></div>
+<div class="step-box"><span id="stepTrac"></span></div>
 <div class="svg-wrap">
     <svg id="svgTrac" width="580" height="340" viewBox="0 0 580 340" style="max-width:100%; height:auto; background:#fafafa; display:block; margin:0 auto;">
 
@@ -238,7 +238,7 @@
 <script>
 
 const texts = [
-    "Cliquez sur « Étape suivante » pour voir comment tracer l'angle <span class='angle'>BAC</span> = 72°.",
+    "",
     "Étape 1 : On trace la demi-droite [AB) et on place le point <strong>A</strong> (sommet).",
     "Étape 2 : On place le centre du rapporteur en <strong>A</strong>, on aligne le <strong>0°</strong> sur [AB) et on repère <strong>72°</strong> par un trait.",
     "Étape 3 : On enlève le rapporteur, on place la règle sur le point marqué et on trace la demi-droite [AC), en plaçant le point <strong>C</strong> dessus.",
@@ -484,5 +484,6 @@ function buildProto(cx, cy, r, highlightDeg, ticksId, labelsId, labels2Id) {
     if (document.readyState !== 'loading') postH(); else document.addEventListener('DOMContentLoaded', postH);
 })();
 </script>
+<script src="../../../boucle.js"></script>
 </body>
 </html>

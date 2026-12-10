@@ -46,7 +46,7 @@
 </head>
 <body>
 
-<div class="step-box"><span id="stepTri">Cliquez sur « Étape suivante » pour voir la démonstration.</span></div>
+<div class="step-box"><span id="stepTri"></span></div>
 <div class="svg-wrap">
     <svg id="svgTri" width="540" height="390" viewBox="0 0 540 390" style="max-width:100%; height:auto; background:#fafafa; display:block; margin:0 auto;">
 
@@ -126,7 +126,7 @@
 
 <script>
 const texts = [
-    "Cliquez sur &#171;&#160;&#201;tape suivante&#160;&#187; pour voir la d&#233;monstration.",
+    "",
     "Un triangle ABC poss&#232;de trois angles&#160;: &#945; (bleu en A), &#946; (vert en B) et &#947; (rouge en C).",
     "L&#39;angle &#945; glisse depuis le sommet A et vient se placer sur la droite.",
     "L&#39;angle &#946; glisse depuis le sommet B et se colle contre &#945;.",
@@ -254,5 +254,6 @@ function stopAuto() {
     if (document.readyState !== 'loading') postH(); else document.addEventListener('DOMContentLoaded', postH);
 })();
 </script>
+<script src="../../../boucle.js"></script>
 </body>
 </html>

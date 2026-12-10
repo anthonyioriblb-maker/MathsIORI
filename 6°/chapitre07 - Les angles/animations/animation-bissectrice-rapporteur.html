@@ -81,7 +81,7 @@
 </head>
 <body>
 
-<div class="step-box"><span id="stepBisRap">Cliquez sur « Étape suivante » pour voir la construction.</span></div>
+<div class="step-box"><span id="stepBisRap"></span></div>
 <div class="svg-wrap">
     <svg id="svgBisRap" width="500" height="320" viewBox="-15 -15 530 350" style="max-width:100%; height:auto; background:#fafafa; display:block; margin:0 auto;">
 
@@ -200,7 +200,7 @@
 
 <script>
 const texts = [
-    "Cliquez sur « Étape suivante » pour voir comment tracer la bissectrice de l'angle <span class='angle'>AOB</span> = 80° au rapporteur.",
+    "",
     "Étape 1 : On trace l'angle <span class='angle'>AOB</span> = 80° avec ses deux côtés [OA) et [OB).",
     "Étape 2 : On place le rapporteur en O sur [OA) et on mesure 80°. On divise par 2 : 80° ÷ 2 = <strong>40°</strong>. On repère 40° sur le rapporteur.",
     "Étape 3 : On enlève le rapporteur et on trace la demi-droite [OD) à 40° de [OA). C'est la <strong>bissectrice</strong> de l'angle <span class='angle'>AOB</span> !",
@@ -415,5 +415,6 @@ buildProto(130, 270, 90, 0, 'ticksBR', 'labelsBR', 'labels2BR');
     if (document.readyState !== 'loading') postH(); else document.addEventListener('DOMContentLoaded', postH);
 })();
 </script>
+<script src="../../../boucle.js"></script>
 </body>
 </html>

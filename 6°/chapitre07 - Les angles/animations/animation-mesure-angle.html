@@ -72,7 +72,7 @@
 </head>
 <body>
 
-<div class="step-box"><span id="stepMes">Cliquez sur « Étape suivante » pour voir comment mesurer l'angle <span class="angle">AOB</span>.</span></div>
+<div class="step-box"><span id="stepMes"></span></div>
 <div class="svg-wrap">
     <svg id="svgMes" width="580" height="340" viewBox="0 0 580 340" style="max-width:100%; height:auto; background:#fafafa; display:block; margin:0 auto;">
 
@@ -182,7 +182,7 @@
 
 <script>
 const texts = [
-    "Cliquez sur « Étape suivante » pour voir comment mesurer l'angle <span class='angle'>AOB</span>.",
+    "",
     "Étape 1 : On place le <strong>centre du rapporteur</strong> exactement sur le sommet <strong>O</strong> de l'angle.",
     "Étape 2 : On aligne la <strong>ligne de base</strong> sur le côté [OA). Le rapporteur a <strong>deux échelles</strong> (0° des deux côtés) : on lit sur celle qui commence à <strong>0°</strong> du côté de [OA).",
     "Étape 3 : On lit la mesure : le côté [OB) passe par la graduation <strong>30°</strong>. Donc <span class='angle'>AOB</span> = <strong>30°</strong>.",
@@ -373,5 +373,6 @@ buildProto(200, 280, 120, 0, 'ticks', 'labels', 'labels2');
     if (document.readyState !== 'loading') postH(); else document.addEventListener('DOMContentLoaded', postH);
 })();
 </script>
+<script src="../../../boucle.js"></script>
 </body>
 </html>
