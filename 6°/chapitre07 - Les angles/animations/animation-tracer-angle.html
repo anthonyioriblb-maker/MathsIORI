@@ -282,8 +282,11 @@ function advanceStep() {
         void sw.offsetWidth;
         sw.classList.add('sweep-active');
         // mark72 reste caché — le crayon l'affiche
+        // Étape en cours d'animation : le bouton « En boucle » attend la fin (voir boucle.js)
+        document.body.dataset.occupe = '1';
         // Crayon apparaît après la fin du balayage (~4.1s)
         setTimeout(() => {
+            if (step !== 2) return;   // on est déjà passé à l'étape suivante
             const pt = document.getElementById('pencilTrac');
             pt.style.opacity = '1';
             pt.classList.remove('ptrac-draw', 'ptrac-hide');
@@ -291,6 +294,7 @@ function advanceStep() {
             pt.classList.add('ptrac-draw');
             // Quand le crayon touche (~0.7s), mark72 apparaît + le point reste marqué sur la feuille
             setTimeout(() => {
+                if (step !== 2) return;
                 mk.classList.remove('mark-show');
                 void mk.offsetWidth;
                 mk.classList.add('mark-show');
@@ -306,9 +310,18 @@ function advanceStep() {
                 void pt.offsetWidth;
                 pt.classList.add('ptrac-hide');
             }, 900);
+            // Laisse le temps de voir le zoom sur 72° avant que la boucle passe à l'étape suivante
+            setTimeout(() => { if (step === 2) document.body.dataset.occupe = '0'; }, 2200);
         }, 4100);
     }
     if (step === 3) {
+        // Si on a cliqué avant la fin de l'étape 2 : le repère à 72° doit déjà être sur la feuille
+        document.body.dataset.occupe = '0';
+        const pt3 = document.getElementById('pencilTrac');
+        pt3.classList.remove('ptrac-draw', 'ptrac-hide');
+        pt3.style.opacity = '0';
+        const dot3 = document.getElementById('pencilDot72');
+        dot3.style.opacity = '1';
         // 1) Le rapporteur disparaît en premier
         rapT.classList.remove('trac-arrive');
         void rapT.offsetWidth;
@@ -346,6 +359,7 @@ function advanceStep() {
 function renderStep(n) {
     stopAuto();
     step = n;
+    document.body.dataset.occupe = '0';
     document.getElementById('stepTrac').innerHTML = texts[n];
 
     setOpacity('tA1', n >= 1 ? 1 : 0);
