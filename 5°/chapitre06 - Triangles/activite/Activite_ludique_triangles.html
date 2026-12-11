@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activité ludique - Triangles</title>
+<style>
+  :root{ --rouge:#c0392b; --bleu:#2980b9; --vert:#1e8449; --encre:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; font-size:15px; }
+  .page{ max-width:800px; margin:0 auto 24px; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:30px 40px; }
+  .entete{ border:2px solid #333; border-radius:8px; padding:8px 16px; margin-bottom:8px; }
+  .entete .ligne{ display:inline-block; min-width:260px; border-bottom:1px solid #333; margin-left:4px; }
+  h2.exo{ font-size:1.1em; color:var(--bleu); text-decoration:underline; margin:16px 0 6px; }
+  p{ margin:4px 0; line-height:1.45; }
+  table.t{ border-collapse:collapse; margin:8px auto; }
+  table.t td, table.t th{ border:1.5px solid #999; padding:6px 12px; text-align:center; }
+  table.t th{ background:#e8e8e8; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .mot{ display:flex; justify-content:center; gap:10px; margin:8px 0; }
+  .mot span{ display:inline-block; width:34px; height:38px; border-bottom:2px solid #333; text-align:center; font-size:1.4em; font-weight:bold; }
+  .enigme{ border:2px solid var(--bleu); border-radius:10px; padding:8px 14px; margin:8px 0; break-inside:avoid; }
+  .enigme h3{ font-size:1em; color:var(--bleu); margin-bottom:4px; }
+  .enigme ol{ padding-left:24px; } .enigme li{ margin:2px 0; line-height:1.45; }
+  .chiffre{ display:inline-block; width:34px; height:34px; border:2px solid #333; border-radius:6px; vertical-align:middle; margin-left:6px; text-align:center; line-height:30px; font-weight:bold; font-size:1.2em; }
+  .code{ display:flex; justify-content:center; gap:14px; margin:10px 0 4px; }
+  .code .chiffre{ width:46px; height:52px; line-height:48px; font-size:1.6em; margin:0; }
+  .ligne-ecrire{ border-bottom:1px dotted #777; height:26px; }
+  .rep{ color:var(--rouge); font-weight:bold; }
+  .redac{ color:var(--vert); line-height:1.8; margin-left:8px; }
+  .redac .l{ display:block; }
+  .figs{ display:flex; justify-content:space-around; align-items:flex-end; flex-wrap:wrap; gap:10px; margin:6px 0; }
+  .figs figure{ text-align:center; }
+  figcaption{ font-size:.85em; color:#555; font-style:italic; margin-top:2px; }
+  .badge-correction{ display:block; margin:0 auto 10px; background:var(--rouge); color:#fff; font-weight:bold; width:fit-content; padding:4px 18px; border-radius:20px; font-size:0.85em; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .angle{ position:relative; display:inline-block; line-height:1; }
+  .angle::before, .angle::after{ content:''; position:absolute; top:-0.16em; width:52%; height:0.065em; background:currentColor; border-radius:0.04em; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .angle::before{ left:0; transform-origin:0 50%; transform:rotate(-11deg); }
+  .angle::after{ right:0; transform-origin:100% 50%; transform:rotate(11deg); }
+  svg text{ font-family:Arial, sans-serif; }
+  @media print{
+    @page{ size:A4; margin:12mm 10mm; }
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; padding:0; margin:0; max-width:none; break-after:page; }
+    .page:last-child{ break-after:auto; }
+    h2.exo{ break-after:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page"><div class="entete">Nom &ndash; Prénom : <span class="ligne"></span></div>
+<h2 class="exo">Partie 1 : possible ou impossible ?</h2>
+<p>Pour chaque lettre, indique si l’on peut construire un triangle avec les trois longueurs. Écris ensuite, dans l’ordre, les lettres des triangles possibles : elles forment le nom d’un instrument.</p>
+<table class="t"><tr><th>Lettre</th><th>Longueurs</th><th>Possible ? (oui / non)</th></tr><tr><td><b>R</b></td><td>4 cm ; 5 cm ; 6 cm</td><td></td></tr><tr><td><b>T</b></td><td>2 cm ; 3 cm ; 7 cm</td><td></td></tr><tr><td><b>E</b></td><td>5 cm ; 5 cm ; 5 cm</td><td></td></tr><tr><td><b>G</b></td><td>3 cm ; 4 cm ; 6 cm</td><td></td></tr><tr><td><b>K</b></td><td>3 cm ; 4 cm ; 7 cm</td><td></td></tr><tr><td><b>X</b></td><td>1 cm ; 2 cm ; 4 cm</td><td></td></tr><tr><td><b>L</b></td><td>6 cm ; 8 cm ; 10 cm</td><td></td></tr><tr><td><b>U</b></td><td>2 cm ; 2 cm ; 5 cm</td><td></td></tr><tr><td><b>E</b></td><td>3 cm ; 7 cm ; 9 cm</td><td></td></tr></table>
+<div class="mot"><span></span><span></span><span></span><span></span><span></span></div>
+<h2 class="exo">Partie 2 : le code du coffre</h2>
+<p>Le coffre est fermé par un code à 4 chiffres. Chaque énigme donne un chiffre. Les constructions se font sur une feuille blanche, avec soin : une construction imprécise donne un mauvais chiffre !</p>
+<div class="enigme"><h3>Énigme 1 <span class="chiffre"></span></h3><ol><li>Construis le triangle ABC tel que AB = 8 cm, BC = 6 cm et AC = 10 cm.</li><li>Mesure l’angle <span class="angle">ABC</span>.</li><li>Le 1<sup>er</sup> chiffre du code est le chiffre des dizaines de cette mesure.</li></ol></div>
+<div class="enigme"><h3>Énigme 2 <span class="chiffre"></span></h3><ol><li>Construis le triangle DEF tel que DE = 7 cm, <span class="angle">EDF</span> = 60° et DF = 7 cm.</li><li>Mesure la longueur EF, en centimètres.</li><li>Le 2<sup>e</sup> chiffre du code est cette longueur.</li></ol></div>
+<div class="enigme"><h3>Énigme 3 <span class="chiffre"></span></h3><ol><li>Construis le triangle GHI tel que GH = 8 cm, <span class="angle">IGH</span> = 45° et <span class="angle">GHI</span> = 45°.</li><li>Trace la hauteur issue du point I. Elle coupe le segment [GH] au point K.</li><li>Mesure la longueur IK, en centimètres.</li><li>Le 3<sup>e</sup> chiffre du code est cette longueur.</li></ol></div>
+<div class="enigme"><h3>Énigme 4 <span class="chiffre"></span></h3><ol><li>Reprends le triangle ABC de l’énigme 1.</li><li>Construis les médiatrices des segments [AB] et [BC]. Elles se coupent au point O.</li><li>Trace le cercle de centre O qui passe par A.</li><li>Mesure le rayon de ce cercle, en centimètres.</li><li>Le 4<sup>e</sup> chiffre du code est ce rayon.</li></ol></div>
+<p style="margin-top:8px"><b>Le code du coffre :</b></p>
+<div class="code"><span class="chiffre"></span><span class="chiffre"></span><span class="chiffre"></span><span class="chiffre"></span></div>
+<p style="text-align:center;font-size:.9em;color:#555">Vérification : la somme des 4 chiffres du code est égale à 25.</p>
+<h2 class="exo">Partie 3 : le triangle mystère (pour ceux qui ont fini)</h2>
+<p>Dans un triangle MNP, l’angle <span class="angle">NMP</span> mesure 40° et les deux autres angles ont la même mesure.</p>
+<ol style="padding-left:24px"><li>Calcule la mesure des angles <span class="angle">MNP</span> et <span class="angle">MPN</span>.</li><li>Construis ce triangle sachant que NP = 5 cm.</li><li>Quelle est la nature du triangle MNP ?</li></ol>
+<div class="ligne-ecrire"></div><div class="ligne-ecrire"></div><div class="ligne-ecrire"></div></div>
+<script src="../../../impression.js"></script>
+</body>
+</html>
