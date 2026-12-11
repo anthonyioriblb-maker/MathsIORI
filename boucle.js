@@ -8,7 +8,8 @@
     window.__boucleIORI = true;
 
     var PAUSE_ETAPE = 1600;   // temps de lecture entre deux étapes (ms)
-    var PAUSE_FIN = 3000;     // pause sur la dernière étape avant de recommencer (ms)
+    var PAUSE_FIN = 1500;     // pause sur la dernière étape avant de recommencer (ms)
+    var CALME = 1500;         // bouton « Suivant » grisé et plus rien ne bouge pendant ce temps = fin de l'animation
 
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     function boutons() { return Array.prototype.slice.call(document.querySelectorAll('button')).filter(function (b) { return b !== btn; }); }
@@ -23,9 +24,17 @@
     function suivant() { return trouver(['nextBtn', 'btnNext', 'btnSuivant', 'btnSuiv'], /nextStep|suivant\s*\(|next\s*\(|goNext|advanceStep/i, /suivant/i); }
     function recommencer() { return trouver(['resetBtn', 'btnReset', 'btnRecommencer'], /reset|recommencer|restart/i, /recommencer/i); }
 
+    var derniereModif = Date.now();
+    new MutationObserver(function () { derniereModif = Date.now(); })
+        .observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+
+    // Attend que le bouton redevienne actif ; renvoie false s'il reste grisé alors que plus rien ne bouge (fin de l'animation)
     async function attendreActif(b, maxMs) {
         var t = 0;
-        while (b.disabled && t < maxMs) { await sleep(100); t += 100; }
+        while (b.disabled && t < maxMs) {
+            if (Date.now() - derniereModif > CALME) return false;
+            await sleep(100); t += 100;
+        }
         return !b.disabled;
     }
 
@@ -42,8 +51,7 @@
     async function boucle(monJeton) {
         var reset = recommencer();
         while (actif && monJeton === jeton) {
-            if (reset) { reset.click(); await sleep(800); }
-            var inchange = 0;
+            if (reset) { reset.click(); await sleep(400); }
             for (var i = 0; i < 300 && actif && monJeton === jeton; i++) {
                 var next = suivant();
                 if (!next || next.offsetParent === null) break;
@@ -53,7 +61,7 @@
                 next.click();
                 await sleep(150);
                 if (!(await attendreActif(next, 15000))) break;          // dernière étape atteinte
-                if (document.body.innerHTML === avant) { if (++inchange >= 2) break; } else inchange = 0;
+                if (document.body.innerHTML === avant) break;   // le clic n'a rien changé : dernière étape atteinte
                 await sleep(PAUSE_ETAPE);
             }
             if (!reset) { arreter(); return; }                        // pas de retour possible : une seule lecture
