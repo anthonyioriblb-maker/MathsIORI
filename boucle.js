@@ -38,6 +38,13 @@
         return !b.disabled;
     }
 
+    // Une animation peut mettre document.body.dataset.occupe = '1' pendant une étape longue
+    // (balayage, crayon…) et '0' à la fin : la boucle attend avant de passer à l'étape suivante.
+    async function attendreLibre(maxMs) {
+        var t = 0;
+        while (document.body.dataset.occupe === '1' && t < maxMs) { await sleep(100); t += 100; }
+    }
+
     var actif = false, jeton = 0, btn;
 
     function majBouton() {
@@ -56,6 +63,7 @@
                 var next = suivant();
                 if (!next || next.offsetParent === null) break;
                 if (!(await attendreActif(next, 15000))) break;          // bouton resté grisé : fin
+                await attendreLibre(15000);                               // l'animation peut signaler une étape en cours
                 if (!actif || monJeton !== jeton) return;
                 var avant = document.body.innerHTML;
                 next.click();
@@ -65,6 +73,7 @@
                 await sleep(PAUSE_ETAPE);
             }
             if (!reset) { arreter(); return; }                        // pas de retour possible : une seule lecture
+            await attendreLibre(15000);
             await sleep(PAUSE_FIN);
         }
     }
