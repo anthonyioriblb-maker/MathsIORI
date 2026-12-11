@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activité - L’animal mystère</title>
+<style>
+  :root{ --bleu:#2980b9; --rouge:#c0392b; --vert:#1e8449; --encre:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; font-size:15px; }
+  .page{ max-width:800px; margin:0 auto 24px; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:30px 40px; }
+  .entete{ border:2px solid #333; border-radius:8px; padding:8px 16px; margin-bottom:10px; }
+  .entete .ligne{ display:inline-block; min-width:260px; border-bottom:1px solid #333; margin-left:4px; }
+  h2.exo{ font-size:1.1em; color:var(--bleu); text-decoration:underline; margin:14px 0 6px; }
+  p{ margin:4px 0; line-height:1.45; }
+  ol.prog{ padding-left:26px; }
+  ol.prog li{ margin:5px 0; line-height:1.45; }
+  .ligne-ecrire{ border-bottom:1px dotted #777; height:26px; }
+  .rep{ color:var(--rouge); font-weight:bold; }
+  .fig{ text-align:center; }
+  figcaption{ font-size:.85em; color:#555; font-style:italic; }
+  .badge-correction{ display:block; margin:0 auto 10px; background:var(--rouge); color:#fff; font-weight:bold; width:fit-content; padding:4px 18px; border-radius:20px; font-size:0.85em; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .angle{ position:relative; display:inline-block; line-height:1; }
+  .angle::before, .angle::after{ content:''; position:absolute; top:-0.16em; width:52%; height:0.065em; background:currentColor; border-radius:0.04em; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .angle::before{ left:0; transform-origin:0 50%; transform:rotate(-11deg); }
+  .angle::after{ right:0; transform-origin:100% 50%; transform:rotate(11deg); }
+  svg{ display:block; margin:0 auto; } svg text{ font-family:Arial, sans-serif; }
+  @media print{
+    @page{ size:A4; margin:12mm 10mm; }
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; padding:0; margin:0; max-width:none; break-after:page; }
+    .page:last-child{ break-after:auto; }
+    svg{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page"><div class="entete">Nom &ndash; Prénom : <span class="ligne"></span></div>
+<h2 class="exo">L’animal mystère</h2>
+<p>Suis le programme de construction pas à pas, avec soin (règle, compas, rapporteur, équerre). Garde tous tes traits de construction.</p>
+<ol class="prog"><li>Sur une feuille blanche en format portrait, trace un segment [AB] horizontal de 8 cm, à environ 10 cm du haut de la feuille.</li><li>En dessous de [AB], construis le triangle ABC tel que AC = 8 cm et BC = 8 cm.</li><li>Place le point D appartenant au segment [AB] tel que AD = 3 cm, puis le point E appartenant au segment [AB] tel que BE = 3 cm.</li><li>Au-dessus de [AB], construis le triangle ADF tel que <span class="angle">DAF</span> = 75° et AF = 5,8 cm.</li><li>Au-dessus de [AB], construis le triangle EBG tel que <span class="angle">GEB</span> = 75° et <span class="angle">EBG</span> = 75°.</li><li>Place le point H appartenant au segment [AC] tel que AH = 3 cm, puis le point K appartenant au segment [BC] tel que BK = 3 cm. Trace le segment [HK].</li><li>Place le point U appartenant au segment [HK] tel que HU = 1,5 cm, puis le point V appartenant au segment [HK] tel que KV = 1,5 cm. Trace les cercles de centre U et de centre V, de rayon 0,5 cm.</li><li>Place le point R appartenant au segment [CA] tel que CR = 1 cm, puis le point S appartenant au segment [CB] tel que CS = 1 cm. Trace le segment [RS].</li><li>Colorie en noir le triangle CRS et l’intérieur des deux petits cercles. Laisse en blanc le triangle HKC. Colorie le reste du triangle ABC et les triangles ADF et EBG en orange.</li></ol>
+<h2 class="exo">Questions</h2>
+<ol class="prog"><li>Quel animal as-tu obtenu ?<div class="ligne-ecrire"></div></li><li>Mesure l’angle <span class="angle">ACB</span>. Quelle est la nature du triangle ABC ?<div class="ligne-ecrire"></div></li><li>Calcule la mesure de l’angle <span class="angle">EGB</span>, puis vérifie sur ta figure avec le rapporteur.<div class="ligne-ecrire"></div></li><li>Les deux oreilles sont-elles identiques ? Pourquoi ?<div class="ligne-ecrire"></div></li></ol>
+<h2 class="exo">Pour ceux qui ont fini</h2>
+<p>Invente ton propre animal à partir de triangles, puis écris son programme de construction. Échange-le avec ton voisin : il doit retrouver ton animal.</p></div>
+<script src="../../../impression.js"></script>
+</body>
+</html>
