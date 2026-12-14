@@ -45,15 +45,15 @@
         table.tab-freq th,table.tab-freq td{border:1px solid #ccc;}
 
         /* ── Echelle probabilités ── */
-        .echelle-container{position:relative;margin:20px 10px;height:50px;}
+        .echelle-container{position:relative;margin:30px 45px 20px;height:50px;}
         .echelle-barre{
             position:absolute;top:20px;left:0;right:0;height:10px;
             background:linear-gradient(to right,#ef5350,#ffa726,#66bb6a);
             border-radius:5px;
         }
         .echelle-tick{position:absolute;top:8px;width:2px;height:34px;background:#333;}
-        .echelle-label{position:absolute;top:38px;transform:translateX(-50%);font-size:13px;font-weight:600;color:#333;white-space:nowrap;}
-        .echelle-event{position:absolute;top:-18px;transform:translateX(-50%);font-size:12px;color:#1565c0;white-space:nowrap;font-weight:600;}
+        .echelle-label{position:absolute;top:38px;transform:translateX(-50%);font-size:15px;font-weight:600;color:#333;white-space:nowrap;}
+        .echelle-event{position:absolute;top:-24px;transform:translateX(-50%);font-size:15px;color:#1565c0;white-space:nowrap;font-weight:600;}
 
         /* ── Sachet billes ── */
         .billes-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
@@ -327,7 +327,7 @@
         html += '</tr><tr><th>Fréquence</th>';
         simCompteurs.forEach(c => html += `<td>${(c/simTotal).toFixed(3)}</td>`);
         html += '</tr></table>';
-        html += '<p style="font-size:13px;color:#555;">Plus on lance, plus les fréquences se rapprochent de 0,167.</p>';
+        html += '<p style="color:#555;">Plus on lance, plus les fréquences se rapprochent de 0,167.</p>';
         document.getElementById('sim-result').innerHTML = html;
     }
 
