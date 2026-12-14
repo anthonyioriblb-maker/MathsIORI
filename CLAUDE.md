@@ -114,6 +114,9 @@ table.style.height = prev;
 → Toujours une croix `×` (deux `<line>` en diagonale), jamais un cercle.
 → Référence : `MathsIORI/6°/chapitre03 - Bases de geometrie/animations/animation-angles-droites-secantes.html`
 
+**2 bis. Codage d'un angle sur une figure** (déc. 2026, demande expresse)
+→ Un angle se code par un **arc de cercle seul** (contour coloré, `fill="none"`), jamais par un secteur colorié ni un arc rempli : le remplissage ne sert à rien. Appliqué au chapitre 7 de 6e (cours, présentation, animations).
+
 **2. Notation d'un angle**
 → Utiliser la classe `.angle` déjà définie dans `styles.css` (chapeau `^` étiré via `::before`), jamais le symbole `∠` ni un dessin fait main.
 → Couleurs reprises à l'identique du cours (`red`, `blue`, `black`, `green`...), jamais de teinte inventée.
