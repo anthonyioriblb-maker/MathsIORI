@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours : Statistiques</title>
+    <link rel="stylesheet" href="../../styles.css?v=20251120143124">
+    <style>
+        .figure { text-align: center; background: white; padding: 10px; border-radius: 5px; margin: 8px 0; }
+        .figure svg { max-width: 100%; height: auto; }
+        .ligne-calc { margin-left: 20px; }
+        .deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 30px; margin-top: 6px; align-items: start; }
+        ol, ul { margin: 6px 0; }
+        table.tab-stat { margin: 10px auto; border-collapse: collapse; background: white; }
+        table.tab-stat th, table.tab-stat td { border: 2px solid #333; padding: 8px 12px; text-align: center; }
+        table.tab-stat th { background-color: #f0f0f0; }
+        table.tab-stat td.tot { background-color: #d4f4dd; font-weight: bold; color: #2c5f2d; }
+        .serie { text-align: center; font-size: 1.1em; letter-spacing: 1px; margin: 8px 0; }
+        .tableur { margin: 10px auto; width: fit-content; max-width: 100%; overflow-x: auto; background: white; border: 1px solid #999; }
+        .barre-formule { font-family: monospace; font-size: 1.05em; padding: 4px 8px; border-bottom: 1px solid #999; background: #fafafa; }
+        .barre-formule .fx { font-style: italic; color: #555; margin-right: 10px; }
+        table.grille { border-collapse: collapse; margin: 0; }
+        table.grille th, table.grille td { border: 1px solid #bbb; padding: 4px 10px; text-align: center; font-family: Arial, sans-serif; }
+        table.grille th { background: #e8e8e8; font-weight: normal; color: #333; }
+        table.grille td:first-of-type { text-align: left; }
+        table.grille td.sel { outline: 2px solid #27ae60; outline-offset: -2px; }
+        .formule { font-family: monospace; font-weight: bold; }
+        @media print { table, .figure, .tableur, .deux-colonnes, h2, h3 { break-inside: avoid; } h2, h3 { break-after: avoid; } }
+    </style>
+</head>
+<body>
+    <a href="../classe-5e.html" class="home-button" style="margin: 20px;">← Retour au choix des chapitres</a>
+
+    <h1>Chapitre 7 : Statistiques</h1>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <h2>Recueillir et organiser des données</h2>
+    <div class="definition">
+        <div><span style="color: red;">Définitions :</span></div>
+        <ul>
+            <li>La <span style="color: red;">population</span> est l'ensemble des personnes ou des objets étudiés ; chacun d'eux est un <span style="color: red;">individu</span>.</li>
+            <li>Le <span style="color: red;">caractère</span> étudié est ce que l'on observe chez chaque individu.</li>
+            <li>L'<span style="color: red;">effectif</span> d'une valeur est le nombre d'individus qui ont cette valeur.</li>
+            <li>L'<span style="color: red;">effectif total</span> est le nombre total d'individus.</li>
+        </ul>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> On a demandé à 20 élèves de 5<sup>e</sup> combien ils ont de frères et sœurs. Voici leurs réponses :</div>
+        <div class="serie">1 ; 2 ; 0 ; 1 ; 2 ; 3 ; 1 ; 2 ; 4 ; 0 ; 2 ; 1 ; 3 ; 2 ; 0 ; 1 ; 2 ; 3 ; 1 ; 2</div>
+        <div>La population est l'ensemble des 20 élèves et le caractère étudié est le nombre de frères et sœurs.</div>
+        <div>On compte les réponses pour organiser les données dans un tableau d'effectifs :</div>
+        <table class="tab-stat"><tr><th>Nombre de frères et sœurs</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Total</th></tr><tr><th>Effectif</th><td>3</td><td>6</td><td>7</td><td>3</td><td>1</td><td class="tot">20</td></tr></table>
+        <div>Par exemple, 7 élèves ont 2 frères et sœurs : l'effectif de la valeur 2 est 7.</div>
+        <div>L'effectif total est 20.</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <h2>Effectifs et fréquences</h2>
+    <h3>Fréquence d'une valeur</h3>
+    <div class="definition">
+        <div><span style="color: red;">Définition :</span> La <span style="color: red;">fréquence</span> d'une valeur est le quotient de son effectif par l'effectif total.</div>
+        <div style="text-align: center; font-size: 1.1em; margin-top: 6px;">fréquence = <span class="frac"><span class="num">effectif de la valeur</span><span class="fracbar">/</span><span class="den">effectif total</span></span></div>
+    </div>
+    <div class="example">
+        <div><strong>Exemples :</strong> On reprend l'enquête sur les frères et sœurs.</div>
+        <div class="deux-colonnes">
+            <div>
+                <div><strong>A.</strong> Fréquence des élèves qui ont 2 frères et sœurs :</div>
+                <div>7 élèves sur 20 ont 2 frères et sœurs.</div>
+                <div>La fréquence est <span class="frac"><span class="num">7</span><span class="fracbar">/</span><span class="den">20</span></span>.</div>
+            </div>
+            <div>
+                <div><strong>B.</strong> Fréquence des élèves qui ont au moins 2 frères et sœurs :</div>
+                <div>7 + 3 + 1 = 11</div>
+                <div>11 élèves sur 20 ont au moins 2 frères et sœurs.</div>
+                <div>La fréquence est <span class="frac"><span class="num">11</span><span class="fracbar">/</span><span class="den">20</span></span>.</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Différentes écritures d'une fréquence</h3>
+    <div class="important">
+        <div><span style="color: red;">Propriété :</span> Une fréquence peut s'écrire sous trois formes :</div>
+        <ul>
+            <li>une <span style="color: red;">écriture fractionnaire</span> : <span class="frac"><span class="num">7</span><span class="fracbar">/</span><span class="den">20</span></span>&nbsp;;</li>
+            <li>une <span style="color: red;">écriture décimale</span> : on divise le numérateur par le dénominateur&nbsp;;</li>
+            <li>un <span style="color: red;">pourcentage</span> : on écrit l'écriture décimale sous la forme d'une fraction de dénominateur 100.</li>
+        </ul>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> Écrire la fréquence <span class="frac"><span class="num">7</span><span class="fracbar">/</span><span class="den">20</span></span> sous forme décimale, puis en pourcentage.</div>
+        <div class="ligne-calc">7 ÷ 20 = 0,35</div>
+        <div class="ligne-calc">0,35 = <span class="frac"><span class="num">35</span><span class="fracbar">/</span><span class="den">100</span></span></div>
+        <div class="ligne-calc"><span class="frac"><span class="num">35</span><span class="fracbar">/</span><span class="den">100</span></span> = 35&nbsp;%</div>
+        <div>35&nbsp;% des élèves interrogés ont 2 frères et sœurs.</div>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> On complète le tableau avec les fréquences de chaque valeur.</div>
+        <table class="tab-stat"><tr><th>Nombre de frères et sœurs</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Total</th></tr><tr><th>Effectif</th><td>3</td><td>6</td><td>7</td><td>3</td><td>1</td><td class="tot">20</td></tr><tr><th>Fréquence (fraction)</th><td><span class="frac"><span class="num">3</span><span class="fracbar">/</span><span class="den">20</span></span></td><td><span class="frac"><span class="num">6</span><span class="fracbar">/</span><span class="den">20</span></span></td><td><span class="frac"><span class="num">7</span><span class="fracbar">/</span><span class="den">20</span></span></td><td><span class="frac"><span class="num">3</span><span class="fracbar">/</span><span class="den">20</span></span></td><td><span class="frac"><span class="num">1</span><span class="fracbar">/</span><span class="den">20</span></span></td><td class="tot"><span class="frac"><span class="num">20</span><span class="fracbar">/</span><span class="den">20</span></span></td></tr><tr><th>Fréquence (décimale)</th><td>0,15</td><td>0,3</td><td>0,35</td><td>0,15</td><td>0,05</td><td class="tot">1</td></tr><tr><th>Fréquence (pourcentage)</th><td>15&nbsp;%</td><td>30&nbsp;%</td><td>35&nbsp;%</td><td>15&nbsp;%</td><td>5&nbsp;%</td><td class="tot">100&nbsp;%</td></tr></table>
+    </div>
+    <div class="remarque">
+        <div><strong>Remarques :</strong></div>
+        <ul>
+            <li>Une fréquence est toujours comprise entre 0 et 1, c'est-à-dire entre 0&nbsp;% et 100&nbsp;%.</li>
+            <li>La somme de toutes les fréquences est égale à 1, c'est-à-dire à 100&nbsp;%.</li>
+        </ul>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <h2>La moyenne</h2>
+    <div class="definition">
+        <div><span style="color: red;">Définition :</span> La <span style="color: red;">moyenne</span> d'une série de valeurs est le quotient de la somme de toutes les valeurs par le nombre de valeurs.</div>
+        <div style="text-align: center; font-size: 1.1em; margin-top: 6px;">moyenne = <span class="frac"><span class="num">somme des valeurs</span><span class="fracbar">/</span><span class="den">nombre de valeurs</span></span></div>
+    </div>
+    <div class="example">
+        <div><strong>Exemple A :</strong> Pendant 14 jours, Léa a envoyé 329 messages à son amie Claire. Combien de messages a-t-elle envoyés en moyenne par jour ?</div>
+        <div class="ligne-calc">moyenne = <span class="frac"><span class="num">329 messages</span><span class="fracbar">/</span><span class="den">14 jours</span></span></div>
+        <div class="ligne-calc">moyenne = 23,5 messages par jour</div>
+        <div>Léa a envoyé en moyenne 23,5 messages par jour.</div>
+    </div>
+    <div class="example">
+        <div><strong>Exemple B :</strong> Voici les longueurs, en mètres, de 8 lancers de javelot :</div>
+        <div class="serie">62 ; 73 ; 58 ; 64 ; 71 ; 62 ; 65 ; 59</div>
+        <div class="ligne-calc">moyenne = <span class="frac"><span class="num">62 + 73 + 58 + 64 + 71 + 62 + 65 + 59</span><span class="fracbar">/</span><span class="den">8</span></span></div>
+        <div class="ligne-calc">moyenne = <span class="frac"><span class="num">514</span><span class="fracbar">/</span><span class="den">8</span></span></div>
+        <div class="ligne-calc">moyenne = 64,25 m</div>
+        <div>La longueur moyenne d'un lancer est 64,25 m : si les 8 lancers avaient tous la même longueur, chacun mesurerait 64,25 m.</div>
+    </div>
+    <div class="remarque">
+        <div><strong>Remarques :</strong></div>
+        <ul>
+            <li>La moyenne est toujours comprise entre la plus petite et la plus grande valeur de la série.</li>
+            <li>La moyenne n'est pas forcément une valeur de la série, et ce n'est pas forcément un nombre entier.</li>
+        </ul>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <h2>Représenter et lire des données</h2>
+    <h3>Diagramme en barres</h3>
+    <div class="definition">
+        <div><span style="color: red;">Définition :</span> Dans un <span style="color: red;">diagramme en barres</span>, les hauteurs des barres sont proportionnelles aux effectifs.</div>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> Diagramme en barres de l'enquête sur les frères et sœurs :</div>
+        <div class="figure"><svg width="520" height="350" viewBox="0 0 520 350" style="max-width:100%;height:auto;">
+<line x1="70" y1="300" x2="500" y2="300" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="305" text-anchor="end" font-size="15">0</text>
+<line x1="70" y1="268" x2="500" y2="268" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="273" text-anchor="end" font-size="15">1</text>
+<line x1="70" y1="236" x2="500" y2="236" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="241" text-anchor="end" font-size="15">2</text>
+<line x1="70" y1="204" x2="500" y2="204" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="209" text-anchor="end" font-size="15">3</text>
+<line x1="70" y1="172" x2="500" y2="172" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="177" text-anchor="end" font-size="15">4</text>
+<line x1="70" y1="140" x2="500" y2="140" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="145" text-anchor="end" font-size="15">5</text>
+<line x1="70" y1="108" x2="500" y2="108" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="113" text-anchor="end" font-size="15">6</text>
+<line x1="70" y1="76" x2="500" y2="76" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="81" text-anchor="end" font-size="15">7</text>
+<line x1="70" y1="44" x2="500" y2="44" stroke="#ddd" stroke-width="1"/>
+<text x="60" y="49" text-anchor="end" font-size="15">8</text>
+<line x1="70" y1="300" x2="510" y2="300" stroke="black" stroke-width="2"/>
+<line x1="70" y1="300" x2="70" y2="22" stroke="black" stroke-width="2"/>
+<rect x="112" y="204" width="36" height="96" fill="#3498db" stroke="#1f618d" stroke-width="1.5"/>
+<text x="130" y="322" text-anchor="middle" font-size="15">0</text>
+<rect x="192" y="108" width="36" height="192" fill="#3498db" stroke="#1f618d" stroke-width="1.5"/>
+<text x="210" y="322" text-anchor="middle" font-size="15">1</text>
+<rect x="272" y="76" width="36" height="224" fill="#3498db" stroke="#1f618d" stroke-width="1.5"/>
+<text x="290" y="322" text-anchor="middle" font-size="15">2</text>
+<rect x="352" y="204" width="36" height="96" fill="#3498db" stroke="#1f618d" stroke-width="1.5"/>
+<text x="370" y="322" text-anchor="middle" font-size="15">3</text>
+<rect x="432" y="268" width="36" height="32" fill="#3498db" stroke="#1f618d" stroke-width="1.5"/>
+<text x="450" y="322" text-anchor="middle" font-size="15">4</text>
+<text x="290" y="345" text-anchor="middle" font-size="15" font-weight="bold">Nombre de frères et sœurs</text>
+<text x="25" y="156.0" text-anchor="middle" font-size="15" font-weight="bold" transform="rotate(-90 25 156.0)">Effectif</text>
+</svg></div>
+    </div>
+
+    <h3>Diagramme circulaire</h3>
+    <div class="definition">
+        <div><span style="color: red;">Définition :</span> Dans un <span style="color: red;">diagramme circulaire</span>, les angles des secteurs sont proportionnels aux effectifs.</div>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> Pour représenter l'enquête sur les frères et sœurs, on calcule l'angle de chaque secteur.</div>
+        <div>Le disque entier représente les 20 élèves et mesure 360°.</div>
+        <div class="ligne-calc">360 ÷ 20 = 18</div>
+        <div>Chaque élève est donc représenté par un angle de 18° : on multiplie chaque effectif par 18.</div>
+        <table class="tab-stat"><tr><th>Nombre de frères et sœurs</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Total</th></tr><tr><th>Effectif</th><td>3</td><td>6</td><td>7</td><td>3</td><td>1</td><td class="tot">20</td></tr><tr><th>Angle (en degrés)</th><td>54</td><td>108</td><td>126</td><td>54</td><td>18</td><td class="tot">360</td></tr></table>
+        <div class="figure"><svg width="560" height="345" viewBox="0 0 560 345" style="max-width:100%;height:auto;">
+<path d="M 170 170 L 170.0 30.0 A 140 140 0 0 1 283.3 87.7 Z" fill="#e74c3c" stroke="white" stroke-width="2"/>
+<text x="213.2" y="90.2" text-anchor="middle" font-size="14" fill="white" font-weight="bold">54°</text>
+<path d="M 170 170 L 283.3 87.7 A 140 140 0 0 1 213.3 303.1 Z" fill="#3498db" stroke="white" stroke-width="2"/>
+<text x="260.5" y="204.4" text-anchor="middle" font-size="14" fill="white" font-weight="bold">108°</text>
+<path d="M 170 170 L 213.3 303.1 A 140 140 0 0 1 36.9 126.7 Z" fill="#2ecc71" stroke="white" stroke-width="2"/>
+<text x="102.7" y="242.3" text-anchor="middle" font-size="14" fill="white" font-weight="bold">126°</text>
+<path d="M 170 170 L 36.9 126.7 A 140 140 0 0 1 126.7 36.9 Z" fill="#f39c12" stroke="white" stroke-width="2"/>
+<text x="102.7" y="107.7" text-anchor="middle" font-size="14" fill="white" font-weight="bold">54°</text>
+<path d="M 170 170 L 126.7 36.9 A 140 140 0 0 1 170.0 30.0 Z" fill="#9b59b6" stroke="white" stroke-width="2"/>
+<text x="155.1" y="81.0" text-anchor="middle" font-size="14" fill="white" font-weight="bold">18°</text>
+<text x="350" y="40" font-size="15" font-weight="bold">Nombre de frères et sœurs</text>
+<rect x="350" y="66" width="22" height="18" fill="#e74c3c"/>
+<text x="382" y="80" font-size="15">0</text>
+<rect x="350" y="104" width="22" height="18" fill="#3498db"/>
+<text x="382" y="118" font-size="15">1</text>
+<rect x="350" y="142" width="22" height="18" fill="#2ecc71"/>
+<text x="382" y="156" font-size="15">2</text>
+<rect x="350" y="180" width="22" height="18" fill="#f39c12"/>
+<text x="382" y="194" font-size="15">3</text>
+<rect x="350" y="218" width="22" height="18" fill="#9b59b6"/>
+<text x="382" y="232" font-size="15">4</text>
+</svg></div>
+    </div>
+
+    <h3>Graphique cartésien</h3>
+    <div class="definition">
+        <div><span style="color: red;">Définition :</span> Un <span style="color: red;">graphique cartésien</span> est formé de points placés dans un repère. On l'utilise pour représenter l'évolution d'une grandeur, par exemple au cours du temps.</div>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> On a relevé la température dans une ville, toutes les deux heures, pendant une journée d'hiver.</div>
+        <table class="tab-stat"><tr><th>Heure</th><th>8 h</th><th>10 h</th><th>12 h</th><th>14 h</th><th>16 h</th><th>18 h</th></tr><tr><th>Température (en °C)</th><td>2</td><td>5</td><td>9</td><td>11</td><td>10</td><td>6</td></tr></table>
+        <div class="figure"><svg width="560" height="350" viewBox="0 0 560 350" style="max-width:100%;height:auto;">
+<line x1="70" y1="300" x2="602" y2="300" stroke="#ddd"/>
+<text x="60" y="305" text-anchor="end" font-size="15">0</text>
+<line x1="70" y1="256" x2="602" y2="256" stroke="#ddd"/>
+<text x="60" y="261" text-anchor="end" font-size="15">2</text>
+<line x1="70" y1="212" x2="602" y2="212" stroke="#ddd"/>
+<text x="60" y="217" text-anchor="end" font-size="15">4</text>
+<line x1="70" y1="168" x2="602" y2="168" stroke="#ddd"/>
+<text x="60" y="173" text-anchor="end" font-size="15">6</text>
+<line x1="70" y1="124" x2="602" y2="124" stroke="#ddd"/>
+<text x="60" y="129" text-anchor="end" font-size="15">8</text>
+<line x1="70" y1="80" x2="602" y2="80" stroke="#ddd"/>
+<text x="60" y="85" text-anchor="end" font-size="15">10</text>
+<line x1="70" y1="36" x2="602" y2="36" stroke="#ddd"/>
+<text x="60" y="41" text-anchor="end" font-size="15">12</text>
+<line x1="70" y1="300" x2="70" y2="36" stroke="#eee"/>
+<text x="70" y="322" text-anchor="middle" font-size="15">6 h</text>
+<line x1="146" y1="300" x2="146" y2="36" stroke="#eee"/>
+<text x="146" y="322" text-anchor="middle" font-size="15">8 h</text>
+<line x1="222" y1="300" x2="222" y2="36" stroke="#eee"/>
+<text x="222" y="322" text-anchor="middle" font-size="15">10 h</text>
+<line x1="298" y1="300" x2="298" y2="36" stroke="#eee"/>
+<text x="298" y="322" text-anchor="middle" font-size="15">12 h</text>
+<line x1="374" y1="300" x2="374" y2="36" stroke="#eee"/>
+<text x="374" y="322" text-anchor="middle" font-size="15">14 h</text>
+<line x1="450" y1="300" x2="450" y2="36" stroke="#eee"/>
+<text x="450" y="322" text-anchor="middle" font-size="15">16 h</text>
+<line x1="526" y1="300" x2="526" y2="36" stroke="#eee"/>
+<text x="526" y="322" text-anchor="middle" font-size="15">18 h</text>
+<line x1="602" y1="300" x2="602" y2="36" stroke="#eee"/>
+<text x="602" y="322" text-anchor="middle" font-size="15">20 h</text>
+<line x1="70" y1="300" x2="612" y2="300" stroke="black" stroke-width="2"/>
+<line x1="70" y1="300" x2="70" y2="26" stroke="black" stroke-width="2"/>
+<polyline points="146,256 222,190 298,102 374,58 450,80 526,168" fill="none" stroke="#e74c3c" stroke-width="2.5"/>
+<line x1="141" y1="251" x2="151" y2="261" stroke="black" stroke-width="2"/><line x1="141" y1="261" x2="151" y2="251" stroke="black" stroke-width="2"/>
+<line x1="217" y1="185" x2="227" y2="195" stroke="black" stroke-width="2"/><line x1="217" y1="195" x2="227" y2="185" stroke="black" stroke-width="2"/>
+<line x1="293" y1="97" x2="303" y2="107" stroke="black" stroke-width="2"/><line x1="293" y1="107" x2="303" y2="97" stroke="black" stroke-width="2"/>
+<line x1="369" y1="53" x2="379" y2="63" stroke="black" stroke-width="2"/><line x1="369" y1="63" x2="379" y2="53" stroke="black" stroke-width="2"/>
+<line x1="445" y1="75" x2="455" y2="85" stroke="black" stroke-width="2"/><line x1="445" y1="85" x2="455" y2="75" stroke="black" stroke-width="2"/>
+<line x1="521" y1="163" x2="531" y2="173" stroke="black" stroke-width="2"/><line x1="521" y1="173" x2="531" y2="163" stroke="black" stroke-width="2"/>
+<text x="336" y="345" text-anchor="middle" font-size="15" font-weight="bold">Heure</text>
+<text x="25" y="168" text-anchor="middle" font-size="15" font-weight="bold" transform="rotate(-90 25 168)">Température (°C)</text>
+</svg></div>
+        <div>On lit sur le graphique que la température la plus élevée est 11 °C, atteinte à 14 h.</div>
+    </div>
+
+    <h3>Attention aux représentations trompeuses</h3>
+    <div class="remarque">
+        <div><strong>Remarque :</strong> Avant d'interpréter un graphique, il faut regarder l'échelle et l'origine de l'axe vertical.</div>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> Lors de l'élection des délégués, Inès a obtenu 13 voix et Hugo 12 voix.</div>
+        <div class="deux-colonnes">
+            <div>
+                <div class="figure"><svg width="300" height="300" viewBox="0 0 300 300" style="max-width:100%;height:auto;">
+<line x1="60" y1="250.0" x2="270" y2="250.0" stroke="#ddd"/>
+<text x="52" y="255.0" text-anchor="end" font-size="14">11</text>
+<line x1="60" y1="176.7" x2="270" y2="176.7" stroke="#ddd"/>
+<text x="52" y="181.7" text-anchor="end" font-size="14">12</text>
+<line x1="60" y1="103.3" x2="270" y2="103.3" stroke="#ddd"/>
+<text x="52" y="108.3" text-anchor="end" font-size="14">13</text>
+<line x1="60" y1="30.0" x2="270" y2="30.0" stroke="#ddd"/>
+<text x="52" y="35.0" text-anchor="end" font-size="14">14</text>
+<line x1="60" y1="250" x2="275" y2="250" stroke="black" stroke-width="2"/>
+<line x1="60" y1="250" x2="60" y2="22" stroke="black" stroke-width="2"/>
+<rect x="95" y="103.3" width="50" height="146.7" fill="#e67e22"/>
+<text x="120" y="272" text-anchor="middle" font-size="15">Inès</text>
+<rect x="195" y="176.7" width="50" height="73.3" fill="#16a085"/>
+<text x="220" y="272" text-anchor="middle" font-size="15">Hugo</text>
+<text x="167" y="294" text-anchor="middle" font-size="14" font-weight="bold">Nombre de voix</text>
+</svg></div>
+                <div>L'axe vertical commence à 11 : la barre d'Inès semble deux fois plus haute que celle de Hugo.</div>
+            </div>
+            <div>
+                <div class="figure"><svg width="300" height="300" viewBox="0 0 300 300" style="max-width:100%;height:auto;">
+<line x1="60" y1="250.0" x2="270" y2="250.0" stroke="#ddd"/>
+<text x="52" y="255.0" text-anchor="end" font-size="14">0</text>
+<line x1="60" y1="218.6" x2="270" y2="218.6" stroke="#ddd"/>
+<text x="52" y="223.6" text-anchor="end" font-size="14">2</text>
+<line x1="60" y1="187.1" x2="270" y2="187.1" stroke="#ddd"/>
+<text x="52" y="192.1" text-anchor="end" font-size="14">4</text>
+<line x1="60" y1="155.7" x2="270" y2="155.7" stroke="#ddd"/>
+<text x="52" y="160.7" text-anchor="end" font-size="14">6</text>
+<line x1="60" y1="124.3" x2="270" y2="124.3" stroke="#ddd"/>
+<text x="52" y="129.3" text-anchor="end" font-size="14">8</text>
+<line x1="60" y1="92.9" x2="270" y2="92.9" stroke="#ddd"/>
+<text x="52" y="97.9" text-anchor="end" font-size="14">10</text>
+<line x1="60" y1="61.4" x2="270" y2="61.4" stroke="#ddd"/>
+<text x="52" y="66.4" text-anchor="end" font-size="14">12</text>
+<line x1="60" y1="30.0" x2="270" y2="30.0" stroke="#ddd"/>
+<text x="52" y="35.0" text-anchor="end" font-size="14">14</text>
+<line x1="60" y1="250" x2="275" y2="250" stroke="black" stroke-width="2"/>
+<line x1="60" y1="250" x2="60" y2="22" stroke="black" stroke-width="2"/>
+<rect x="95" y="45.7" width="50" height="204.3" fill="#e67e22"/>
+<text x="120" y="272" text-anchor="middle" font-size="15">Inès</text>
+<rect x="195" y="61.4" width="50" height="188.6" fill="#16a085"/>
+<text x="220" y="272" text-anchor="middle" font-size="15">Hugo</text>
+<text x="167" y="294" text-anchor="middle" font-size="14" font-weight="bold">Nombre de voix</text>
+</svg></div>
+                <div>L'axe vertical commence à 0 : on voit que les deux candidats ont obtenu presque le même nombre de voix.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <h2>Utiliser un tableur-grapheur</h2>
+    <div class="method">
+        <div>Dans un tableur, une formule commence toujours par le signe <span class="formule">=</span>.</div>
+        <ul>
+            <li>Pour calculer l'effectif total, on écrit en G2 la formule <span class="formule">=SOMME(B2:F2)</span>.</li>
+            <li>Pour calculer la fréquence de la valeur 0, on écrit en B3 la formule <span class="formule">=B2/20</span>, puis on recopie la formule vers la droite.</li>
+            <li>Pour obtenir un diagramme, on sélectionne les cellules A1 à F2, puis on choisit Insertion → Diagramme et le type de diagramme (barres, secteurs…).</li>
+        </ul>
+    </div>
+    <div class="example">
+        <div><strong>Exemple :</strong> L'enquête sur les frères et sœurs dans un tableur :</div>
+        <div class="tableur"><div class="barre-formule"><span class="fx">fx</span> =B2/20</div><table class="grille"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><th>1</th><td>Nombre de frères et sœurs</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>Total</td></tr><tr><th>2</th><td>Effectif</td><td>3</td><td>6</td><td>7</td><td>3</td><td>1</td><td>20</td></tr><tr><th>3</th><td>Fréquence</td><td class="sel">0,15</td><td>0,3</td><td>0,35</td><td>0,15</td><td>0,05</td><td>1</td></tr></table></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <h2>Choisir une représentation adaptée</h2>
+    <div class="important">
+        <div><span style="color: red;">Propriété :</span> On choisit la représentation selon ce que l'on veut mettre en avant :</div>
+        <ul>
+            <li>pour <span style="color: red;">comparer des effectifs</span>, on utilise un diagramme en barres&nbsp;;</li>
+            <li>pour montrer la <span style="color: red;">part de chaque valeur dans le total</span>, on utilise un diagramme circulaire&nbsp;;</li>
+            <li>pour montrer l'<span style="color: red;">évolution d'une grandeur</span> au cours du temps, on utilise un graphique cartésien.</li>
+        </ul>
+    </div>
+    <div class="example">
+        <div><strong>Exemples :</strong> Quelle représentation choisir ?</div>
+        <div><strong>A.</strong> Comparer le nombre d'élèves inscrits dans chaque club du collège : un diagramme en barres.</div>
+        <div><strong>B.</strong> Montrer la part des élèves qui viennent au collège en bus, à pied, en voiture ou à vélo : un diagramme circulaire.</div>
+        <div><strong>C.</strong> Montrer l'évolution de la taille d'un enfant de sa naissance à 10 ans : un graphique cartésien.</div>
+    </div>
+
+    <script src="../../impression.js"></script>
+</body>
+</html>
