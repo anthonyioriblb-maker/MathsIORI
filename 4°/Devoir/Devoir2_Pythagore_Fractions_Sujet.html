@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Devoir n°2 Pythagore et écriture fractionnaire - Sujet</title>
+<style>
+  @font-face{ font-family:'LettresMath'; src:local('Cambria Math'), local('STIX Two Math'), local('Latin Modern Math'), local('LatinModernMath-Regular'); unicode-range:U+1D400-1D7FF, U+210E; }
+  :root{ --bleu:#2980b9; --vert:#1e8449; --encre:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'LettresMath','Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; }
+  .page{ max-width:800px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:32px 44px 40px; }
+  .entete{ border:2px solid #333; border-radius:8px; padding:12px 16px; line-height:2; margin-bottom:14px; font-size:0.95em; }
+  .entete .ligne{ display:inline-block; min-width:60px; border-bottom:1px solid #333; margin-left:4px; }
+  .titre{ text-align:center; font-weight:bold; font-size:1.2em; margin-bottom:6px; }
+  h2.exo{ font-size:1.05em; color:var(--bleu); margin:20px 0 6px; font-weight:normal; }
+  h2.exo span{ text-decoration:underline; font-weight:bold; }
+  h2.exo em{ color:#555; font-size:.9em; }
+  .source{ font-size:.85em; color:#555; font-style:italic; }
+  .txt-fig{ display:grid; grid-template-columns:1fr 280px; gap:20px; align-items:center; }
+  .trou{ line-height:2.4; }
+  .fr2{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 4px; }
+  .fr2 i{ display:block; width:70px; height:26px; }
+  .fr2 i:first-child{ border-bottom:2px solid #000; }
+  ol.q{ padding-left:28px; } ol.q li{ margin:4px 0; }
+  .calc2{ display:grid; grid-template-columns:1fr 1fr; gap:10px 30px; font-size:1.08em; margin:6px 0 0 10px; }
+  .prog{ border:2px solid #333; border-radius:8px; padding:8px 16px; display:inline-block; margin:6px 0 6px 10px; line-height:1.8; }
+  .frac{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 2px; }
+  .frac > span:first-child{ border-bottom:1.5px solid #000; padding:0 3px; }
+  .frac > span{ line-height:1.25; }
+  .angle { position: relative; display: inline-block; line-height: 1; }
+  .angle::before, .angle::after { content: ''; position: absolute; top: -0.16em; width: 52%; height: 0.065em; background: currentColor; border-radius: 0.04em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .angle::before { left: 0; transform-origin: 0 50%; transform: rotate(-11deg); }
+  .angle::after { right: 0; transform-origin: 100% 50%; transform: rotate(11deg); }
+  .rep{ color:var(--vert); font-weight:bold; }
+  .redac{ line-height:1.9; margin-left:10px; }
+  .q2{ font-weight:bold; margin-top:8px; }
+  .cols{ display:grid; grid-template-columns:0.75fr 1.25fr; gap:6px 30px; }
+  .bloc{ break-inside:avoid; }
+  svg text{ font-family:Arial, sans-serif; }
+  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
+  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
+  .toolbar button:hover{ background:#1f6391; }
+  @media print{
+    @page{ margin:10mm; }
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; padding:4mm; }
+    h2.exo{ margin-top:14px; break-after:avoid; }
+    .txt-fig, .calc2, .bloc, .prog{ break-inside:avoid; }
+    .toolbar{ display:none !important; }
+  }
+.sqrt {
+    position: relative;
+    display: inline-block;
+    border-top: 2px solid black;
+    margin-left: .7em;
+    padding-left: .2em;
+    padding-right: .1em;
+}
+
+.sqrt:before {
+    content: " ";
+    position: absolute;
+    display: inline-block;
+    left: -.65em;
+    height: 56%;
+    width: .6em;
+    border-right: 2px solid black;
+    border-bottom: 2.5px solid black;
+    transform-origin: top right;
+    transform: rotate(55deg) skew(50deg);
+}
+
+
+  .frac{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 2px; line-height:1.2; }
+  .frac > span:first-child{ border-bottom:1.5px solid #000; padding:0 3px 1px; }
+  .frac > span:last-child{ padding:1px 3px 0; }
+  .b{ color:#c0392b; font-weight:bold; }
+  .calc{ line-height:2.4; break-inside:avoid; }
+  table.tab{ border-collapse:collapse; margin:6px auto; }
+  table.tab th, table.tab td{ border:1.5px solid #333; text-align:center; vertical-align:middle; width:120px; height:56px; padding:4px; font-size:1.05em; }
+  table.tab th{ background:#eaf2f8; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .calc2 .calcitem{ padding:6px 0; }
+
+  h2.exo{ margin-top:34px !important; }
+  ol.q li{ margin:8px 0; }
+  p{ line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="page">
+  <div class="entete">
+    Nom &ndash; Prénom : <span class="ligne" style="min-width:300px;"></span>
+    &nbsp;&nbsp; Classe : <span class="ligne" style="min-width:70px;"></span>
+  </div>
+  <div class="titre">Devoir n°2 : Pythagore et écriture fractionnaire</div>
+
+  <h2 class="exo"><span>Exercice 1 :</span> <em>(à faire sur ce sujet &ndash; 2 points)</em></h2>
+  <p>Compléter le tableau.</p>
+  <table class="tab">
+    <tr><th>Nombre</th><td>5</td><td>−<span class="frac"><span>2</span><span>7</span></span></td></tr>
+    <tr><th>Opposé</th><td></td><td></td></tr>
+    <tr><th>Inverse</th><td></td><td></td></tr>
+  </table>
+
+  <h2 class="exo"><span>Exercice 2 :</span> <em>(à faire sur la copie &ndash; 2 points)</em></h2>
+  <ol class="q">
+    <li>Décomposer 126 et 180 en produits de facteurs premiers.</li>
+    <li>En déduire la forme irréductible de la fraction <span class="frac"><span>126</span><span>180</span></span>.</li>
+  </ol>
+
+  <h2 class="exo"><span>Exercice 3 :</span> <em>(à faire sur la copie &ndash; 4 points)</em></h2>
+  <p>Calculer et donner le résultat sous forme d'une fraction irréductible.</p>
+  <div class="calc2" style="grid-template-columns:1fr 1fr; margin-top:6px;">
+    <div class="calcitem">A = <span class="frac"><span>5</span><span>6</span></span> − <span class="frac"><span>3</span><span>4</span></span></div>
+    <div class="calcitem">B = −<span class="frac"><span>7</span><span>10</span></span> + <span class="frac"><span>4</span><span>15</span></span></div>
+    <div class="calcitem">C = <span class="frac"><span>9</span><span>14</span></span> × (−<span class="frac"><span>21</span><span>12</span></span>)</div>
+    <div class="calcitem">D = <span class="frac"><span>10</span><span>9</span></span> ÷ (−<span class="frac"><span>25</span><span>12</span></span>)</div>
+  </div>
+
+  <h2 class="exo"><span>Exercice 4 :</span> <em>(à faire sur la copie &ndash; 2 points)</em></h2>
+  <p>Un collège compte 360 élèves. Les <span class="frac"><span>5</span><span>12</span></span> des élèves sont externes.</p>
+  <p>Combien d'élèves sont externes ?</p>
+
+  <h2 class="exo"><span>Exercice 5 :</span> <em>(à faire sur la copie &ndash; 2 points)</em></h2>
+  <p>Dire si les fractions <span class="frac"><span>45</span><span>54</span></span> et <span class="frac"><span>35</span><span>42</span></span> sont égales. Justifier.</p>
+
+  <h2 class="exo"><span>Exercice 6 :</span> <em>(à faire sur la copie &ndash; 2 points)</em></h2>
+  <div class="txt-fig">
+    <div><p>Le triangle KLM est rectangle en L.<br>Calculer la longueur KM.</p>
+    <p style="margin-top:8px;"><em>Données :</em> 2,4² = 5,76 ; 3,2² = 10,24 ; <span class="sqrt">4,48</span> ≈ 2,1</p></div>
+    <svg viewBox="0 0 290 200" width="240">
+      <polygon points="62,40 62,170 250,170" fill="none" stroke="#000" stroke-width="1.6"/>
+      <path d="M 62 156 L 76 156 L 76 170" fill="none" stroke="#000" stroke-width="1.3"/>
+      <text x="44" y="38" font-size="17">K</text><text x="44" y="188" font-size="17">L</text><text x="256" y="188" font-size="17">M</text>
+      <text x="2" y="110" font-size="15">2,4 cm</text><text x="135" y="192" font-size="15">3,2 cm</text>
+    </svg>
+  </div>
+
+  <h2 class="exo"><span>Exercice 7 :</span> <em>(à faire sur la copie &ndash; 2 points)</em></h2>
+  <p>DEF est un triangle tel que DE = 5 cm, DF = 7 cm et EF = 9 cm.</p>
+  <p>Ce triangle est-il rectangle ? Justifier.</p>
+
+  <h2 class="exo"><span>Exercice 8 :</span> <em>(à faire sur la copie &ndash; 4 points)</em></h2>
+  <div class="txt-fig" style="grid-template-columns:1fr 300px;">
+    <div>
+      <p>Léa veut aller du coin A au coin C d'un terrain rectangulaire ABCD.</p>
+      <p style="margin-top:6px;">Au lieu de longer les côtés [AB] et [BC], elle traverse le terrain en suivant la diagonale [AC].</p>
+      <p style="margin-top:6px;">Combien de mètres économise-t-elle ?</p>
+      <p style="margin-top:8px;"><em>Données :</em> 48² = 2 304 ; 20² = 400 ; <span class="sqrt">1 904</span> ≈ 43,6 ; <span class="sqrt">2 704</span> = 52</p>
+    </div>
+    <svg viewBox="0 0 330 185" width="300">
+      <rect x="30" y="40" width="260" height="110" fill="#eafaf1" stroke="#000" stroke-width="1.6" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;"/>
+      <line x1="30" y1="150" x2="290" y2="40" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M 276 150 L 276 136 L 290 136" fill="none" stroke="#000" stroke-width="1.3"/>
+      <text x="12" y="168" font-size="17">A</text><text x="296" y="168" font-size="17">B</text><text x="296" y="38" font-size="17">C</text><text x="12" y="38" font-size="17">D</text>
+      <text x="145" y="172" font-size="15">48 m</text><text x="298" y="100" font-size="15">20 m</text>
+    </svg>
+  </div>
+
+</div>
+</body>
+</html>
