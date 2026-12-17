@@ -14,3 +14,6 @@ mes_eleves_*.json
 
 # Outils vie de classe (futur dépôt séparé, ne pas publier)
 Generateur_Multi_Eleves_A4.html
+
+# Fichiers Python compilés
+__pycache__/
