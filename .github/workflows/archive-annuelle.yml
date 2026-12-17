@@ -71,6 +71,8 @@ jobs:
 
       - name: Fabrication des livres
         if: steps.date.outputs.archiver == 'true' && steps.deja.outputs.fait != 'true'
+        env:
+          CLE_MAITRE: ${{ secrets.CLE_MAITRE }}
         run: |
           ARGS="--pdf"
           if [ -n "${{ inputs.annee }}" ]; then ARGS="$ARGS --annee ${{ inputs.annee }}"; fi

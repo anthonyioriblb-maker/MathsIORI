@@ -37,6 +37,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import http from 'node:http';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const OUT_BASE = path.join(ROOT, 'annees-anterieures');
@@ -61,6 +62,27 @@ const git = (args, enc = 'utf8') => execFileSync('git', ['-c', 'core.quotepath=f
 const TREE = new Set(git(['ls-tree', '-r', '--name-only', REF]).split('\n').filter(Boolean));
 const lire = p => git(['show', `${REF}:${p}`], 'buffer');
 const lireTexte = p => lire(p).toString('utf8');
+
+// Corrections chiffrées (outils/corrections_chiffrees.py) : l'archive les garde en clair
+// si la clé maître est fournie (secret CLE_MAITRE), sinon telles quelles.
+function dechiffrerSiBesoin(buf) {
+    const cle = (process.env.CLE_MAITRE || '').trim();
+    const t = buf.toString('utf8', 0, Math.min(buf.length, 400));
+    if (!cle || !t.includes('data-correction-chiffree')) return buf;
+    try {
+        const s = buf.toString('utf8');
+        const m = s.match(/var D = (\{.*?\}), NOM = ("(?:[^"\\]|\\.)*")/);
+        const D = JSON.parse(m[1]), nom = JSON.parse(m[2]);
+        const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+        const h = crypto.createHmac('sha256', Buffer.from(cle, 'hex')).update(nom, 'utf8').digest();
+        const code = [...h.subarray(0, 8)].map(b => A[b % A.length]).join('');
+        const k = crypto.pbkdf2Sync(code, Buffer.from(D.s, 'base64'), D.n, 32, 'sha256');
+        const c = Buffer.from(D.c, 'base64');
+        const d = crypto.createDecipheriv('aes-256-gcm', k, Buffer.from(D.i, 'base64'));
+        d.setAuthTag(c.subarray(c.length - 16));
+        return Buffer.concat([d.update(c.subarray(0, c.length - 16)), d.final()]);
+    } catch (e) { console.warn('  ⚠ correction chiffrée non déchiffrée :', e.message); return buf; }
+}
 
 function anneeParDefaut() {
     const d = new Date(git(['log', '-1', '--format=%cI', REF]).trim());
@@ -163,7 +185,7 @@ function copier(p) {
     let source = p;
     if (!existe(p)) { source = trouverRemplacant(p); if (!source) return; }
     copies.add(p);
-    const buf = lire(source);
+    const buf = dechiffrerSiBesoin(lire(source));
     const dest = path.join(OUT, p);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, buf);

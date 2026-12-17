@@ -1,168 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>Interrogation - Nombres entiers - Correction</title>
 <style>
-  :root{
-    --rouge:#c0392b;
-    --bleu:#2980b9;
-    --bleu-clair:#d4ebf7;
-    --gris:#7f8c8d;
-    --encre:#222;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background:#eef1f4;
-    color:var(--encre);
-    padding:24px 12px;
-  }
-  .page{
-    max-width:800px;
-    margin:0 auto;
-    background:#fff;
-    border-radius:10px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.12);
-    padding:36px 44px 44px;
-  }
-  h1{
-    font-size:1.5em;
-    color:var(--rouge);
-    text-align:center;
-    border-bottom:3px solid var(--rouge);
-    padding-bottom:10px;
-    margin-bottom:4px;
-  }
-  .souschapitre{
-    text-align:center;
-    color:var(--gris);
-    font-size:0.95em;
-    margin-bottom:6px;
-  }
-  .badge-correction{
-    display:block;
-    text-align:center;
-    margin:0 auto 24px;
-    background:var(--rouge);
-    color:#fff;
-    font-weight:bold;
-    letter-spacing:0.06em;
-    width:fit-content;
-    padding:4px 18px;
-    border-radius:20px;
-    font-size:0.85em;
-  }
-  h2.exo{
-    font-size:1.1em;
-    color:var(--bleu);
-    text-decoration:underline;
-    margin:22px 0 12px;
-  }
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin-bottom:8px;
-    font-size:1.05em;
-  }
-  td{
-    border:1.5px solid #999;
-    padding:10px 14px;
-  }
-  .q{
-    border:1.5px solid #999;
-    padding:10px 14px;
-    font-size:0.92em;
-    vertical-align:top;
-  }
-  .q b{ color:var(--bleu); }
-  .rep{ color:var(--rouge); font-weight:bold; }
-  .sym{
-    background:#f2f2f2;
-    width:60px;
-    text-align:center;
-  }
-  .num{ text-align:center; }
-  th{
-    background:#e8e8e8;
-    padding:8px 10px;
-    font-size:0.85em;
-  }
-  footer{
-    text-align:center;
-    color:#aaa;
-    font-size:0.75em;
-    margin-top:16px;
-  }
-  @media print{
-    @page{ margin:10mm; }
-    body{ background:#fff; padding:0; }
-    .page{ box-shadow:none; border-radius:0; padding:4mm; }
-  }
-  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
-  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
-  .toolbar button:hover{ background:#1f6391; }
-  @media print{ .toolbar{ display:none !important; } }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="page">
-
-  <h1>Chapitre 1 &mdash; Les nombres entiers</h1>
-  <div class="souschapitre">Interrogation &middot; 6<sup>ème</sup></div>
-  <div class="badge-correction">CORRECTION</div>
-
-  <h2 class="exo">Exercice n° 1 : calculer.</h2>
-  <table>
-    <tr><td>6 × 6 = <span class="rep">36</span></td><td>9 × 1 = <span class="rep">9</span></td></tr>
-    <tr><td>8 × 7 = <span class="rep">56</span></td><td>9 × 9 = <span class="rep">81</span></td></tr>
-    <tr><td>7 × 10 = <span class="rep">70</span></td><td>8 × 8 = <span class="rep">64</span></td></tr>
-  </table>
-
-  <h2 class="exo">Exercice n° 2 : répondre aux questions.</h2>
-  <table>
-    <tr>
-      <td class="q">1. Dans 26 294 558 490, quel est le chiffre des <b>dizaines de mille</b> ? <span class="rep">5</span></td>
-      <td class="q">5. Dans 6 436 070 755, quel est le chiffre des <b>unités de milliards</b> ? <span class="rep">6</span></td>
-    </tr>
-    <tr>
-      <td class="q">2. Dans 37 271 584 850, quel est le chiffre des <b>dizaines de millions</b> ? <span class="rep">7</span></td>
-      <td class="q">6. Dans 94 675 382, quel est le chiffre des <b>centaines de mille</b> ? <span class="rep">6</span></td>
-    </tr>
-    <tr>
-      <td class="q">3. Dans 86 742 470 174, quel est le chiffre des <b>dizaines de milliards</b> ? <span class="rep">8</span></td>
-      <td class="q">7. Dans 67 534 128, quel est le nombre des <b>unités de mille</b> ? <span class="rep">67 534</span></td>
-    </tr>
-    <tr>
-      <td class="q">4. Dans 36 444 908 199, quel est le chiffre des <b>centaines de milliards</b> ? <span class="rep">0</span></td>
-      <td class="q">8. Dans 34 260 571, quel est le nombre des <b>dizaines de millions</b> ? <span class="rep">3</span></td>
-    </tr>
-  </table>
-
-  <h2 class="exo">Exercice n° 3 : comparer en utilisant &lt;, &gt; ou =.</h2>
-  <table>
-    <tr>
-      <th>Nombre 1</th><th></th><th>Nombre 2</th>
-      <th>Nombre 1</th><th></th><th>Nombre 2</th>
-    </tr>
-    <tr>
-      <td class="num">51 420</td><td class="sym rep">&lt;</td><td class="num">69 503</td>
-      <td class="num">679 521</td><td class="sym rep">&lt;</td><td class="num">1 679 520</td>
-    </tr>
-    <tr>
-      <td class="num">1 400 589</td><td class="sym rep">&gt;</td><td class="num">140 589</td>
-      <td class="num">5 020 301</td><td class="sym rep">&lt;</td><td class="num">5 020 311</td>
-    </tr>
-    <tr>
-      <td class="num">89 965 145</td><td class="sym rep">=</td><td class="num">89 965 145</td>
-      <td class="num">4 751 856</td><td class="sym rep">&gt;</td><td class="num">636 548</td>
-    </tr>
-  </table>
-
-  <footer>Collège Montmorency &mdash; M. Iori</footer>
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
 </div>
-<script src="../../../impression.js"></script>
+<script>
+(function () {
+  var D = {"s": "aWLY3/g3fuZPI3vuNt8LIw==", "i": "ikvpVu6AJNi3BqmG", "n": 150000, "c": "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"}, NOM = "Interrogation_Nombres_Entiers_Correction.html", CLES = "../../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>

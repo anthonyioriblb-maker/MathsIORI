@@ -1,0 +1,43 @@
+# Mise en ligne automatique des corrections chiffrées (MathsIORI)
+# ------------------------------------------------------------------
+# Toutes les 15 minutes, ajoute dans cles.json le code des corrections
+# dont la date « aPartirDu » est passée (ou dont le devoir a
+# « correction: { actif: true } ») : elles s'ouvrent alors sans code.
+# La clé maître est le secret du dépôt CLE_MAITRE (Settings → Secrets
+# and variables → Actions). Elle n'apparaît jamais dans le dépôt.
+name: Mise en ligne des corrections
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+    paths: ["**/classe-*.html", "outils/corrections_chiffrees.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier-corrections
+  cancel-in-progress: false
+
+jobs:
+  cles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calcul des codes des corrections disponibles
+        env:
+          CLE_MAITRE: ${{ secrets.CLE_MAITRE }}
+        run: python3 outils/corrections_chiffrees.py cles
+      - name: Publication de cles.json
+        run: |
+          if ! git diff --quiet -- cles.json || [ -n "$(git status --porcelain -- cles.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add cles.json
+            git commit -m "Corrections : mise en ligne automatique"
+            git pull --rebase -q origin main && git push
+          fi

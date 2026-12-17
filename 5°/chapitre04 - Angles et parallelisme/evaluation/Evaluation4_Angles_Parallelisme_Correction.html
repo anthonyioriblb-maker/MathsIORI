@@ -1,210 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>Évaluation - Angles et parallélisme - Correction</title>
 <style>
-  :root{
-    --rouge:#c0392b;
-    --bleu:#2980b9;
-    --bleu-clair:#d4ebf7;
-    --gris:#7f8c8d;
-    --encre:#222;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background:#eef1f4;
-    color:var(--encre);
-    padding:24px 12px;
-  }
-  .page{
-    max-width:800px;
-    margin:0 auto;
-    background:#fff;
-    border-radius:10px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.12);
-    padding:36px 44px 44px;
-  }
-  h1{
-    font-size:1.5em;
-    color:var(--rouge);
-    text-align:center;
-    border-bottom:3px solid var(--rouge);
-    padding-bottom:10px;
-    margin-bottom:4px;
-  }
-  .souschapitre{
-    text-align:center;
-    color:var(--gris);
-    font-size:0.95em;
-    margin-bottom:22px;
-  }
-  .entete{
-    border:2px solid #333;
-    border-radius:8px;
-    padding:12px 16px;
-    line-height:2;
-    margin-bottom:22px;
-    font-size:0.95em;
-  }
-  .entete .ligne{
-    display:inline-block;
-    min-width:60px;
-    border-bottom:1px solid #333;
-    margin-left:4px;
-  }
-  .consigne{
-    background:#fff3b8;
-    border-left:6px solid #f39c12;
-    border-radius:6px;
-    padding:12px 16px;
-    font-size:0.95em;
-    margin-bottom:24px;
-  }
-  h2.exo{
-    font-size:1.1em;
-    color:var(--bleu);
-    text-decoration:underline;
-    margin:22px 0 12px;
-  }
-  .bareme{
-    float:right;
-    font-weight:normal;
-    text-decoration:none;
-    color:var(--gris);
-    font-size:0.85em;
-  }
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin-bottom:8px;
-    font-size:1.05em;
-  }
-  td{
-    border:1.5px solid #999;
-    padding:10px 14px;
-  }
-  .calc-cell{
-    height:70px;
-    vertical-align:top;
-    width:50%;
-  }
-  .q{
-    border:1.5px solid #999;
-    padding:10px 14px;
-    font-size:0.92em;
-    vertical-align:top;
-    height:56px;
-  }
-  .q b{ color:var(--bleu); }
-  th{
-    background:#e8e8e8;
-    padding:8px 10px;
-    font-size:0.85em;
-  }
-  footer{
-    text-align:center;
-    color:#aaa;
-    font-size:0.75em;
-    margin-top:16px;
-  }
-
-  /* ── Notation mathématique (identique à MathsIORI/styles.css) ── */
-  .frac, .fraction {
-    display: inline-block;
-    margin-left: .15em;
-    margin-right: .15em;
-    vertical-align: middle;
-    text-align: center;
-  }
-  .frac > .num {
-    display: block;
-    padding: 0 .1em;
-    border-bottom: 1px solid black;
-    padding-bottom: 2px;
-  }
-  .frac > .den {
-    display: block;
-    padding: 0 .1em;
-    padding-top: 2px;
-  }
-  .exposant {
-    vertical-align: super;
-    font-size: 0.8em;
-  }
-  .sqrt {
-    position: relative;
-    display: inline-block;
-    border-top: 2px solid black;
-    margin-left: .7em;
-    padding-left: .2em;
-    padding-right: .1em;
-  }
-  .sqrt:before {
-    content: " ";
-    position: absolute;
-    display: inline-block;
-    left: -.65em;
-    height: 56%;
-    width: .6em;
-    border-right: 2px solid black;
-    border-bottom: 2.5px solid black;
-    transform-origin: top right;
-    transform: rotate(55deg) skew(50deg);
-  }
-
-  @media print{
-    @page{ margin:10mm; }
-    body{ background:#fff; padding:0; }
-    .page{ box-shadow:none; border-radius:0; padding:4mm; }
-  }
-  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
-  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
-  .toolbar button:hover{ background:#1f6391; }
-  @media print{ .toolbar{ display:none !important; } }
-
-  .badge-correction{ display:block; text-align:center; margin:0 auto 24px; background:var(--rouge); color:#fff; font-weight:bold;
-    letter-spacing:0.06em; width:fit-content; padding:4px 18px; border-radius:20px; font-size:0.85em; }
-  .rep{ color:var(--rouge); font-weight:bold; }
-  .note{ float:right; font-weight:bold; }
-  h2.exo{ margin:14px 0 8px !important; }
-  .entete{ margin-bottom:12px !important; }
-  p{ margin:6px 0; line-height:1.6; }
-  .g4{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px 18px; font-size:1.1em; margin:8px 0; }
-  .g2{ display:grid; grid-template-columns:1fr 1fr; gap:14px 30px; font-size:1.1em; margin:8px 0; }
-  .blank{ display:inline-block; min-width:60px; border-bottom:1px dotted #333; }
-  .repr{ display:flex; gap:28px; align-items:center; }
-  .repr svg{ margin:0; }
-  svg{ display:block; margin:6px auto; }
-  @media print{ svg{ break-inside:avoid; } }
-
-  .cadres{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:8px 0 4px; }
-  .cadre{ border:1.5px solid #999; border-radius:6px; padding:6px 8px; height:310px; break-inside:avoid; }
-  .cadre .t{ font-size:0.95em; }
-  .cadre svg{ width:100%; height:auto; margin:4px auto 0; }
-  .lignes div{ height:34px; border-bottom:1px dotted #999; }
-  .remarque{ color:var(--gris); font-size:0.85em; font-style:italic; }
-  .rep ul{ margin:4px 0 4px 22px; } .rep li{ margin:2px 0; }
-  .props{ color:var(--rouge); } .props p{ margin:4px 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="page">
-<div class="badge-correction" style="margin-top:0;">CORRECTION</div>
-<h2 class="exo">Exercice n° 1</h2>
-<p>Dans chaque cadre, faire une figure et y coder les angles demandés.</p>
-<div class="cadres"><div class="cadre"><div class="t"><b>1.</b> deux angles alternes-internes</div><div class="fig"><svg width="357" height="250" viewBox="0 0 357 250"><line x1="80.0" y1="65.0" x2="320.0" y2="65.0" stroke="#222" stroke-width="1.8"/><line x1="5.0" y1="185.0" x2="245.0" y2="185.0" stroke="#222" stroke-width="1.8"/><line x1="239.7" y1="1.4" x2="85.3" y2="248.6" stroke="#222" stroke-width="1.8"/><text x="187.0" y="57.0" font-size="15" font-weight="bold" text-anchor="middle">A</text><text x="138.0" y="204.0" font-size="15" font-weight="bold" text-anchor="middle">B</text><path d="M101.0,61.0 L109.0,69.0 M101.0,69.0 L109.0,61.0" stroke="#222" stroke-width="1.5"/><text x="105.0" y="56.0" font-size="15" font-weight="bold" text-anchor="middle">C</text><path d="M291.0,61.0 L299.0,69.0 M291.0,69.0 L299.0,61.0" stroke="#222" stroke-width="1.5"/><text x="295.0" y="56.0" font-size="15" font-weight="bold" text-anchor="middle">D</text><path d="M26.0,181.0 L34.0,189.0 M26.0,189.0 L34.0,181.0" stroke="#222" stroke-width="1.5"/><text x="30.0" y="176.0" font-size="15" font-weight="bold" text-anchor="middle">G</text><path d="M216.0,181.0 L224.0,189.0 M216.0,189.0 L224.0,181.0" stroke="#222" stroke-width="1.5"/><text x="220.0" y="176.0" font-size="15" font-weight="bold" text-anchor="middle">H</text><path d="M222.5,18.6 L230.5,26.6 M222.5,26.6 L230.5,18.6" stroke="#222" stroke-width="1.5"/><text x="239.5" y="26.6" font-size="15" font-weight="bold" text-anchor="middle">E</text><path d="M94.5,223.4 L102.5,231.4 M94.5,231.4 L102.5,223.4" stroke="#222" stroke-width="1.5"/><text x="85.5" y="233.4" font-size="15" font-weight="bold" text-anchor="middle">F</text><text x="325.0" y="83" font-size="14" font-style="italic">(d)</text><text x="250.0" y="203" font-size="14" font-style="italic">(d')</text><path d="M180.0,65.0 A20,20 0 0,0 189.4,82.0" fill="none" stroke="#e67e22" stroke-width="2"/><text x="168.5" y="87.5" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="middle"></text><path d="M135.6,168.0 A20,20 0 0,1 145.0,185.0" fill="none" stroke="#e67e22" stroke-width="2"/><text x="156.5" y="172.5" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="middle"></text></svg></div></div><div class="cadre"><div class="t"><b>2.</b> deux angles correspondants</div><div class="fig"><svg width="357" height="250" viewBox="0 0 357 250"><line x1="80.0" y1="65.0" x2="320.0" y2="65.0" stroke="#222" stroke-width="1.8"/><line x1="5.0" y1="185.0" x2="245.0" y2="185.0" stroke="#222" stroke-width="1.8"/><line x1="239.7" y1="1.4" x2="85.3" y2="248.6" stroke="#222" stroke-width="1.8"/><text x="187.0" y="57.0" font-size="15" font-weight="bold" text-anchor="middle">A</text><text x="138.0" y="204.0" font-size="15" font-weight="bold" text-anchor="middle">B</text><path d="M101.0,61.0 L109.0,69.0 M101.0,69.0 L109.0,61.0" stroke="#222" stroke-width="1.5"/><text x="105.0" y="56.0" font-size="15" font-weight="bold" text-anchor="middle">C</text><path d="M291.0,61.0 L299.0,69.0 M291.0,69.0 L299.0,61.0" stroke="#222" stroke-width="1.5"/><text x="295.0" y="56.0" font-size="15" font-weight="bold" text-anchor="middle">D</text><path d="M26.0,181.0 L34.0,189.0 M26.0,189.0 L34.0,181.0" stroke="#222" stroke-width="1.5"/><text x="30.0" y="176.0" font-size="15" font-weight="bold" text-anchor="middle">G</text><path d="M216.0,181.0 L224.0,189.0 M216.0,189.0 L224.0,181.0" stroke="#222" stroke-width="1.5"/><text x="220.0" y="176.0" font-size="15" font-weight="bold" text-anchor="middle">H</text><path d="M222.5,18.6 L230.5,26.6 M222.5,26.6 L230.5,18.6" stroke="#222" stroke-width="1.5"/><text x="239.5" y="26.6" font-size="15" font-weight="bold" text-anchor="middle">E</text><path d="M94.5,223.4 L102.5,231.4 M94.5,231.4 L102.5,223.4" stroke="#222" stroke-width="1.5"/><text x="85.5" y="233.4" font-size="15" font-weight="bold" text-anchor="middle">F</text><text x="325.0" y="83" font-size="14" font-style="italic">(d)</text><text x="250.0" y="203" font-size="14" font-style="italic">(d')</text><path d="M210.6,48.0 A20,20 0 0,1 220.0,65.0" fill="none" stroke="#e67e22" stroke-width="2"/><text x="231.5" y="52.5" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="middle"></text><path d="M135.6,168.0 A20,20 0 0,1 145.0,185.0" fill="none" stroke="#e67e22" stroke-width="2"/><text x="156.5" y="172.5" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="middle"></text></svg></div></div><div class="cadre"><div class="t"><b>3.</b> deux angles opposés par le sommet</div><div class="fig"><svg width="300" height="190" viewBox="0 0 300 190"><line x1="243.3" y1="36.7" x2="56.7" y2="153.3" stroke="#222" stroke-width="1.8"/><line x1="203.7" y1="191.0" x2="96.3" y2="-1.0" stroke="#222" stroke-width="1.8"/><path d="M168.7,83.3 A22,22 0 0,1 160.7,114.2" fill="none" stroke="#e67e22" stroke-width="2"/><text x="184.9" y="109.0" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="middle"></text><path d="M131.3,106.7 A22,22 0 0,1 139.3,75.8" fill="none" stroke="#e67e22" stroke-width="2"/><text x="115.1" y="91.0" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="middle"></text><text x="150" y="81" font-size="15" font-weight="bold" text-anchor="middle">O</text></svg></div></div></div>
-<p class="remarque">Toute figure correcte est acceptée : les deux droites n'ont pas besoin d'être parallèles.</p>
-<h2 class="exo">Exercice n° 2</h2>
-<p><b>1.</b> Donner la définition de deux angles alternes-internes.</p>
-<div class="rep"><p>On dit que deux angles sont alternes-internes si :</p><ul><li>ils se trouvent à l'intérieur (interne) de la bande formée par (d) et (d'),</li><li>ils sont de part et d'autre (alternes) de la sécante,</li><li>ils n'ont pas le même sommet.</li></ul></div>
-<p style="margin-top:14px"><b>2.</b> Énoncer une propriété du cours sur les angles.</p>
-<p class="remarque">Une seule propriété attendue, au choix parmi :</p><div class="props"><p>• Deux angles opposés par le sommet sont toujours égaux.</p><p>• Si deux droites sont parallèles alors les angles alternes-internes reposant sur ces droites sont égaux.</p><p>• Si deux angles alternes-internes sont égaux alors les droites sur lesquelles ils reposent sont parallèles.</p><p>• Si deux droites sont parallèles alors les angles correspondants reposant sur ces droites sont égaux.</p><p>• Si deux angles correspondants sont égaux alors les droites sur lesquelles ils reposent sont parallèles.</p></div>
-
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
 </div>
-<script src="../../../impression.js"></script>
+<script>
+(function () {
+  var D = {"s": "++1fIujr9kMgemEkQyjf5A==", "i": "LUEiV3a4Kp5a+EQY", "n": 150000, "c": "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"}, NOM = "Evaluation4_Angles_Parallelisme_Correction.html", CLES = "../../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>

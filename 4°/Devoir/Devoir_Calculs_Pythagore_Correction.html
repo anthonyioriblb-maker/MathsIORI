@@ -1,154 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>Devoir calculs et Pythagore - Correction</title>
 <style>
-  :root{ --bleu:#2980b9; --vert:#1e8449; --encre:#222; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body{ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; }
-  .page{ max-width:800px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:32px 44px 40px; }
-  .titre{ text-align:center; font-weight:bold; font-size:1.2em; margin-bottom:6px; }
-  h2.exo{ font-size:1.05em; color:var(--bleu); margin:20px 0 6px; font-weight:normal; }
-  h2.exo span{ text-decoration:underline; font-weight:bold; }
-  h2.exo em{ color:#555; font-size:.9em; }
-  .rep{ color:var(--vert); font-weight:bold; }
-  .items2{ display:grid; grid-template-columns:1fr 1fr; gap:6px 40px; font-size:1.05em; }
-  .calc2{ display:grid; grid-template-columns:1fr 1.3fr; gap:10px 30px; font-size:1.05em; }
-  .calc .step{ line-height:1.9; }
-  .ul{ text-decoration:underline; text-decoration-color:red; text-decoration-thickness:2px; text-underline-offset:3px; }
-  .q{ font-weight:bold; margin-top:8px; }
-  .redac{ line-height:1.9; margin-left:10px; }
-  .prog{ margin-left:10px; display:grid; grid-template-columns:1fr 1fr; gap:6px 30px; }
-  .prog .titre-prog{ font-style:italic; margin:6px 0 2px; }
-  .prog .concl{ grid-column:1 / -1; }
-  .chaine{ display:flex; flex-direction:column; align-items:flex-start; margin:6px 0 8px; }
-  .bx{ border:2px solid #333; border-radius:6px; padding:3px 10px; min-width:60px; text-align:center; background:#fff; }
-  .rep-bx{ border-color:var(--vert); color:var(--vert); font-weight:bold; }
-  .fl{ -webkit-print-color-adjust:exact; print-color-adjust:exact; position:relative; display:block; width:2px; height:30px; background:#333; margin:0 0 8px 30px; }
-  .fl::after{ content:""; position:absolute; bottom:-8px; left:-5px; border-top:9px solid #333; border-left:6px solid transparent; border-right:6px solid transparent; }
-  .fl .op{ position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:.9em; color:#c0392b; white-space:nowrap; }
-  .bonus-tab{ width:100%; border-collapse:collapse; margin-top:8px; }
-  .bonus-tab td{ border:1px solid #333; vertical-align:top; padding:6px 8px; width:25%; }
-  .sqrt{ position:relative; display:inline-block; border-top:2px solid black; margin-left:.7em; padding-left:.2em; padding-right:.1em; }
-  .sqrt:before{ content:" "; position:absolute; display:inline-block; left:-.65em; height:56%; width:.6em; border-right:2px solid black; border-bottom:2.5px solid black; transform-origin:top right; transform:rotate(55deg) skew(50deg); }
-  @media print{
-    @page{ margin:10mm; }
-    body{ background:#fff; padding:0; }
-    .page{ box-shadow:none; border-radius:0; padding:4mm; }
-    h2.exo{ margin-top:14px; break-after:avoid; }
-    .calc2, .prog, .redac, .bonus-tab{ break-inside:avoid; }
-  }
-  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
-  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
-  .toolbar button:hover{ background:#1f6391; }
-  @media print{ .toolbar{ display:none; } }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="page">
-
-  <div class="titre">Devoir de mathématiques : Calculs et Pythagore &ndash; Correction</div>
-
-  <!-- Exercice 1 -->
-  <h2 class="exo"><span>Exercice 1 :</span> <em>(2 points)</em></h2>
-  <div class="items2">
-    <div>(&minus;7) + (+3) = <span class="rep">&minus;4</span></div>
-    <div>(&minus;8) + (&minus;3) = <span class="rep">&minus;11</span></div>
-    <div>(&minus;12) &minus; (+5) = <span class="rep">&minus;17</span></div>
-    <div>(&minus;8) × 4 = <span class="rep">&minus;32</span></div>
-  </div>
-
-  <!-- Exercice 2 -->
-  <h2 class="exo"><span>Exercice 2 :</span> <em>(4 points)</em></h2>
-  <div class="calc2">
-    <div class="calc">
-      <div class="step"><em>A</em> = 2 + 3 × <span class="ul">(5 &minus; 7)</span> + 4 &minus; 2 × 6</div>
-      <div class="step"><em>A</em> = 2 + <span class="ul">3 × (&minus;2)</span> + 4 &minus; 2 × 6</div>
-      <div class="step"><em>A</em> = 2 + (&minus;6) + 4 &minus; <span class="ul">2 × 6</span></div>
-      <div class="step"><em>A</em> = <span class="ul">2 + (&minus;6)</span> + 4 &minus; 12</div>
-      <div class="step"><em>A</em> = <span class="ul">&minus;4 + 4</span> &minus; 12</div>
-      <div class="step"><em>A</em> = <span class="ul">0 &minus; 12</span></div>
-      <div class="step"><em>A</em> = <span class="rep">&minus;12</span></div>
-    </div>
-    <div class="calc">
-      <div class="step"><em>B</em> = &minus;4 × (&minus;8) + 2 × [<span class="ul">9 &minus; (&minus;8)</span>] + 7</div>
-      <div class="step"><em>B</em> = <span class="ul">&minus;4 × (&minus;8)</span> + 2 × 17 + 7</div>
-      <div class="step"><em>B</em> = 32 + <span class="ul">2 × 17</span> + 7</div>
-      <div class="step"><em>B</em> = <span class="ul">32 + 34</span> + 7</div>
-      <div class="step"><em>B</em> = <span class="ul">66 + 7</span></div>
-      <div class="step"><em>B</em> = <span class="rep">73</span></div>
-    </div>
-  </div>
-
-  <!-- Exercice 3 -->
-  <h2 class="exo"><span>Exercice 3 :</span> <em>(4 points)</em></h2>
-  <div class="q">1) Programme de calcul pour 2 et &minus;7</div>
-  <div class="prog">
-    <div><div class="titre-prog">Avec 2 comme nombre de départ :</div>
-    <div class="chaine"><span class="bx">2</span><span class="fl"><span class="op">&minus; 3</span></span><span class="bx">&minus;1</span><span class="fl"><span class="op">× (&minus;5)</span></span><span class="bx">5</span><span class="fl"><span class="op">÷ 4</span></span><span class="bx">1,25</span><span class="fl"><span class="op">+ 2</span></span><span class="bx rep-bx">3,25</span></div></div>
-    <div><div class="titre-prog">Avec &minus;7 comme nombre de départ :</div>
-    <div class="chaine"><span class="bx">&minus;7</span><span class="fl"><span class="op">&minus; 3</span></span><span class="bx">&minus;10</span><span class="fl"><span class="op">× (&minus;5)</span></span><span class="bx">50</span><span class="fl"><span class="op">÷ 4</span></span><span class="bx">12,5</span><span class="fl"><span class="op">+ (&minus;7)</span></span><span class="bx rep-bx">5,5</span></div></div>
-    <div class="concl">Le programme donne <span class="rep">3,25</span> pour 2 et <span class="rep">5,5</span> pour &minus;7.</div>
-  </div>
-  <div class="q">2) Le nombre obtenu est-il toujours un nombre décimal non entier ?</div>
-  <div class="redac">
-    <div><span class="rep">Non.</span> Il suffit de trouver un contre-exemple. Avec 3 comme nombre de départ :</div>
-    <div class="chaine"><span class="bx">3</span><span class="fl"><span class="op">&minus; 3</span></span><span class="bx">0</span><span class="fl"><span class="op">× (&minus;5)</span></span><span class="bx">0</span><span class="fl"><span class="op">÷ 4</span></span><span class="bx">0</span><span class="fl"><span class="op">+ 3</span></span><span class="bx rep-bx">3</span></div>
-    <div>On obtient 3, qui est un nombre entier : le résultat n'est donc pas toujours un décimal non entier.</div>
-    <div style="color:#555;font-style:italic;">(Autre contre-exemple accepté : 15 donne 0.)</div>
-  </div>
-
-  <!-- Exercice 4 -->
-  <h2 class="exo"><span>Exercice 4 :</span> <em>(2 points)</em></h2>
-  <div class="items2">
-    <div>Triangle ABC rectangle en A : <span class="rep" style="white-space:nowrap">BC² = AB² + AC²</span></div>
-    <div>Triangle SZC rectangle en Z : <span class="rep" style="white-space:nowrap">SC² = SZ² + ZC²</span></div>
-  </div>
-
-  <!-- Exercice 5 -->
-  <h2 class="exo"><span>Exercice 5 :</span> <em>(3 points)</em></h2>
-  <div class="redac">
-    <div>Le triangle TER est rectangle en E, d'après le théorème de Pythagore on a :</div>
-    <div>ER² = TR² &minus; TE²</div>
-    <div>ER² = 15² &minus; 9²</div>
-    <div>ER² = 225 &minus; 81</div>
-    <div>ER² = 144</div>
-    <div>ER = <span class="sqrt">144</span> = 12</div>
-    <div><span class="rep">[ER] mesure 12 cm.</span></div>
-  </div>
-
-  <!-- Exercice 6 -->
-  <h2 class="exo"><span>Exercice 6 :</span> <em>(5 points)</em></h2>
-  <div class="redac">
-    <div><strong>Étape 1 :</strong> Le triangle ABD est rectangle en A, d'après le théorème de Pythagore on a :</div>
-    <div>BD² = AB² + AD²</div>
-    <div>BD² = 1,5² + 6²</div>
-    <div>BD² = 2,25 + 36</div>
-    <div>BD² = 38,25</div>
-    <div style="margin-top:8px;"><strong>Étape 2 :</strong> Le triangle BCD est rectangle en B, d'après le théorème de Pythagore on a :</div>
-    <div>DC² = BD² + BC²</div>
-    <div>DC² = 38,25 + 12²</div>
-    <div>DC² = 38,25 + 144</div>
-    <div>DC² = 182,25</div>
-    <div>DC = <span class="sqrt">182,25</span> = 13,5</div>
-    <div><span class="rep">[DC] mesure 13,5 cm.</span></div>
-    <div style="color:#555;font-style:italic;margin-top:4px;">Remarque : il n'est pas nécessaire de calculer BD, seul BD² sert dans l'étape 2.</div>
-  </div>
-
-  <!-- Bonus -->
-  <h2 class="exo"><span>Bonus :</span></h2>
-  <table class="bonus-tab">
-    <tr>
-      <td>1) A<br><span class="rep">A est négatif</span><br>25 facteurs négatifs : nombre impair.</td>
-      <td>2) B<br><span class="rep">B est positif</span><br>21 &minus; 9 = 12 facteurs négatifs : nombre pair.</td>
-      <td>3) A × B<br><span class="rep">A × B est négatif</span><br>Produit d'un négatif par un positif.</td>
-      <td>4) A + B<br><span class="rep">Impossible</span><br>A et B sont de signes contraires : le signe de la somme dépend de celui qui a la plus grande distance à zéro, qu'on ne connaît pas.</td>
-    </tr>
-  </table>
-
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
 </div>
+<script>
+(function () {
+  var D = {"s": "QBdBCoYoA+5+hhLPfipkEw==", "i": "ffRVxcxmlCMJ0cEd", "n": 150000, "c": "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"}, NOM = "Devoir_Calculs_Pythagore_Correction.html", CLES = "../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>

@@ -1,197 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>Interrogation - Pythagore, réciproque et contraposée - Correction</title>
 <style>
-  :root{
-    --rouge:#c0392b;
-    --bleu:#2980b9;
-    --bleu-clair:#d4ebf7;
-    --gris:#7f8c8d;
-    --encre:#222;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background:#eef1f4;
-    color:var(--encre);
-    padding:24px 12px;
-  }
-  .page{
-    max-width:800px;
-    margin:0 auto;
-    background:#fff;
-    border-radius:10px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.12);
-    padding:36px 44px 44px;
-  }
-  h1{
-    font-size:1.5em;
-    color:var(--rouge);
-    text-align:center;
-    border-bottom:3px solid var(--rouge);
-    padding-bottom:10px;
-    margin-bottom:4px;
-  }
-  .souschapitre{
-    text-align:center;
-    color:var(--gris);
-    font-size:0.95em;
-    margin-bottom:22px;
-  }
-  .entete{
-    border:2px solid #333;
-    border-radius:8px;
-    padding:12px 16px;
-    line-height:2;
-    margin-bottom:22px;
-    font-size:0.95em;
-  }
-  .entete .ligne{
-    display:inline-block;
-    min-width:60px;
-    border-bottom:1px solid #333;
-    margin-left:4px;
-  }
-  .consigne{
-    background:#fff3b8;
-    border-left:6px solid #f39c12;
-    border-radius:6px;
-    padding:12px 16px;
-    font-size:0.95em;
-    margin-bottom:24px;
-  }
-  h2.exo{
-    font-size:1.1em;
-    color:var(--bleu);
-    text-decoration:underline;
-    margin:22px 0 12px;
-  }
-  .bareme{
-    float:right;
-    font-weight:normal;
-    text-decoration:none;
-    color:var(--gris);
-    font-size:0.85em;
-  }
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin-bottom:8px;
-    font-size:1.05em;
-  }
-  td{
-    border:1.5px solid #999;
-    padding:10px 14px;
-  }
-  .calc-cell{
-    height:70px;
-    vertical-align:top;
-    width:50%;
-  }
-  .q{
-    border:1.5px solid #999;
-    padding:10px 14px;
-    font-size:0.92em;
-    vertical-align:top;
-    height:56px;
-  }
-  .q b{ color:var(--bleu); }
-  th{
-    background:#e8e8e8;
-    padding:8px 10px;
-    font-size:0.85em;
-  }
-  footer{
-    text-align:center;
-    color:#aaa;
-    font-size:0.75em;
-    margin-top:16px;
-  }
-
-  /* ── Notation mathématique (identique à MathsIORI/styles.css) ── */
-  .frac, .fraction {
-    display: inline-block;
-    margin-left: .15em;
-    margin-right: .15em;
-    vertical-align: middle;
-    text-align: center;
-  }
-  .frac > .num {
-    display: block;
-    padding: 0 .1em;
-    border-bottom: 1px solid black;
-    padding-bottom: 2px;
-  }
-  .frac > .den {
-    display: block;
-    padding: 0 .1em;
-    padding-top: 2px;
-  }
-  .exposant {
-    vertical-align: super;
-    font-size: 0.8em;
-  }
-  .sqrt {
-    position: relative;
-    display: inline-block;
-    border-top: 2px solid black;
-    margin-left: .7em;
-    padding-left: .2em;
-    padding-right: .1em;
-  }
-  .sqrt:before {
-    content: " ";
-    position: absolute;
-    display: inline-block;
-    left: -.65em;
-    height: 56%;
-    width: .6em;
-    border-right: 2px solid black;
-    border-bottom: 2.5px solid black;
-    transform-origin: top right;
-    transform: rotate(55deg) skew(50deg);
-  }
-
-  @media print{
-    @page{ margin:14mm 10mm; }
-    body{ background:#fff; padding:0; }
-    .page{ box-shadow:none; border-radius:0; padding:4mm; }
-  }
-  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
-  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
-  .toolbar button:hover{ background:#1f6391; }
-  @media print{ .toolbar{ display:none !important; } }
-
-  .badge-correction{ display:block; text-align:center; margin:0 auto 24px; background:var(--rouge); color:#fff; font-weight:bold;
-    letter-spacing:0.06em; width:fit-content; padding:4px 18px; border-radius:20px; font-size:0.85em; }
-  .rep{ color:var(--rouge); font-weight:bold; }
-  .calcs{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px 20px; font-size:1.15em; margin:8px 0 6px; }
-  .blank{ display:inline-block; min-width:70px; border-bottom:1px dotted #333; }
-  table.tri td{ text-align:center; vertical-align:middle; width:33.3%; }
-  table.tri td.eg{ height:56px; font-size:1.1em; }
-  .ex3{ display:flex; gap:24px; align-items:flex-start; }
-  .ex3 .calc div{ line-height:2.1; }
-  svg{ display:block; margin:0 auto; }
-  @media print{ table, .ex3{ break-inside:avoid; } }
-  .lignes div{ border-bottom:1px dotted #777; height:34px; }
-  .sous-exo{ margin:4px 0; }
-  .croquis{ flex-shrink:0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="page">
-<div class="badge-correction" style="margin-top:0;">CORRECTION</div>
-<h2 class="exo">Exercice n° 1</h2><p>RST est un triangle rectangle en S tel que RT = 13 cm et RS = 5 cm. Calculer ST.</p>
-<div class="ex3"><svg viewBox="0 0 240 230" width="230"><polygon points="50,200 50,130 218,200" fill="none" stroke="#111" stroke-width="2.5"/><rect x="50" y="188" width="12" height="12" fill="#4a7fc1" stroke="#111"/><text x="30" y="216" font-size="17" font-family="Arial">S</text><text x="40" y="124" font-size="17" font-family="Arial">R</text><text x="224" y="214" font-size="17" font-family="Arial">T</text><text x="2" y="171" font-size="18" font-family="Arial">5 cm</text><text x="128" y="152" font-size="18" font-family="Arial">13 cm</text></svg><div class="calc"><div>Le triangle RST est rectangle en S, d'après le théorème de Pythagore on a :</div><div>ST² = RT² − RS²</div><div>ST² = 13² − 5²</div><div>ST² = 169 − 25</div><div>ST² = 144</div><div>ST = <span class="sqrt">144</span> = <span class="rep">12</span></div><div>[ST] mesure 12 cm.</div></div></div>
-<h2 class="exo">Exercice n° 2</h2><p>DEF est un triangle tel que DE = 6 cm, DF = 8 cm et EF = 10 cm. Ce triangle est-il rectangle ?</p>
-<div class="ex3"><svg class="croquis" viewBox="0 0 170 125" width="170" height="125"><path d="M66.9,44.2 Q49.3,76.9 26.0,103.7" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"/><path d="M25.3,103.3 Q86.0,101.8 145.2,102.0" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"/><path d="M68.9,46.9 Q106.2,73.6 146.3,103.1" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"/><text x="12.7" y="112.3" font-size="15" text-anchor="middle" font-family="Comic Sans MS, Chalkboard, cursive">E</text><text x="157.5" y="111.7" font-size="15" text-anchor="middle" font-family="Comic Sans MS, Chalkboard, cursive">F</text><text x="64.6" y="37.9" font-size="15" text-anchor="middle" font-family="Comic Sans MS, Chalkboard, cursive">D</text><text x="35.1" y="75.8" font-size="13" text-anchor="middle" fill="#1f4e8c" font-family="Comic Sans MS, Chalkboard, cursive">6</text><text x="88.4" y="119.5" font-size="13" text-anchor="middle" fill="#1f4e8c" font-family="Comic Sans MS, Chalkboard, cursive">10</text><text x="117.9" y="75.2" font-size="13" text-anchor="middle" fill="#1f4e8c" font-family="Comic Sans MS, Chalkboard, cursive">8</text><polyline points="62.2,53.4 70.2,59.4 76.2,51.4" fill="none" stroke="#c0392b" stroke-width="1.5"/></svg><div class="calc"><div>Dans le triangle DEF, le côté le plus long est [EF].</div><div>D'une part, EF² = 10² = 100</div><div>D'autre part, DE² + DF² = 6² + 8² = 36 + 64 = 100</div><div>Ainsi DE² + DF² = EF², d'après la réciproque du théorème de Pythagore, <span class="rep">le triangle DEF est rectangle en D</span>.</div></div></div>
-<h2 class="exo">Exercice n° 3</h2><p>GHI est un triangle tel que GH = 7 cm, GI = 9 cm et HI = 11 cm. Ce triangle est-il rectangle ?</p>
-<div class="ex3"><svg class="croquis" viewBox="0 0 170 125" width="170" height="125"><path d="M68.7,41.0 Q45.5,72.1 25.4,101.7" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"/><path d="M24.3,102.2 Q82.1,105.0 146.5,102.9" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"/><path d="M69.5,39.6 Q109.1,71.7 145.4,104.1" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"/><text x="12.8" y="112.6" font-size="15" text-anchor="middle" font-family="Comic Sans MS, Chalkboard, cursive">H</text><text x="157.4" y="111.9" font-size="15" text-anchor="middle" font-family="Comic Sans MS, Chalkboard, cursive">I</text><text x="65.9" y="33.1" font-size="15" text-anchor="middle" font-family="Comic Sans MS, Chalkboard, cursive">G</text><text x="35.6" y="73.2" font-size="13" text-anchor="middle" fill="#1f4e8c" font-family="Comic Sans MS, Chalkboard, cursive">7</text><text x="88.0" y="119.6" font-size="13" text-anchor="middle" fill="#1f4e8c" font-family="Comic Sans MS, Chalkboard, cursive">11</text><text x="118.3" y="72.6" font-size="13" text-anchor="middle" fill="#1f4e8c" font-family="Comic Sans MS, Chalkboard, cursive">9</text></svg><div class="calc"><div>Dans le triangle GHI, le côté le plus long est [HI].</div><div>D'une part, HI² = 11² = 121</div><div>D'autre part, GH² + GI² = 7² + 9² = 49 + 81 = 130</div><div>Ainsi GH² + GI² ≠ HI², d'après la contraposée du théorème de Pythagore, <span class="rep">le triangle GHI n'est pas rectangle</span>.</div></div></div>
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
 </div>
-<script src="../../../impression.js"></script>
+<script>
+(function () {
+  var D = {"s": "pC0+A0+qIQ1H8lhm6Ov0dg==", "i": "ufJGAEuA85u0b8kR", "n": 150000, "c": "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"}, NOM = "Interrogation_Reciproque_Contraposee_Correction.html", CLES = "../../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>

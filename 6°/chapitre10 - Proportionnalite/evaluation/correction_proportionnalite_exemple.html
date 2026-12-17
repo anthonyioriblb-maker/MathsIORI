@@ -1,389 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Correction - Proportionnalité</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        
-        .container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        
-        .header {
-            background-color: #27ae60;
-            color: white;
-            padding: 15px;
-            border-radius: 5px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        
-        h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-        
-        h2 {
-            color: #27ae60;
-            border-bottom: 2px solid #27ae60;
-            padding-bottom: 5px;
-            margin-top: 25px;
-        }
-        
-        .exercice {
-            background-color: #f8f9fa;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 5px;
-            border-left: 4px solid #27ae60;
-        }
-        
-        .question {
-            margin: 15px 0;
-            padding: 15px;
-            background-color: white;
-            border-radius: 5px;
-        }
-        
-        .reponse {
-            background-color: #d4edda;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border-left: 4px solid #28a745;
-        }
-        
-        .methode {
-            background-color: #fff3cd;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border-left: 4px solid #ffc107;
-        }
-        
-        table {
-            border-collapse: collapse;
-            margin: 15px 0;
-        }
-        
-        td, th {
-            border: 2px solid #2c3e50;
-            padding: 10px;
-            text-align: center;
-            min-width: 60px;
-        }
-        
-        th {
-            background-color: #3498db;
-            color: white;
-            font-weight: bold;
-        }
-        
-        .calcul {
-            font-family: 'Courier New', monospace;
-            background-color: #f0f0f0;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 3px;
-        }
-        
-        .important {
-            color: #e74c3c;
-            font-weight: bold;
-        }
-        
-        .titre-question {
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        
-        ul {
-            line-height: 1.8;
-        }
-        
-        .fraction {
-            display: inline-block;
-            vertical-align: middle;
-            text-align: center;
-        }
-        
-        .fraction .numerateur {
-            display: block;
-            border-bottom: 1px solid #000;
-            padding: 0 5px;
-        }
-        
-        .fraction .denominateur {
-            display: block;
-            padding: 0 5px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Correction - Proportionnalité</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>CORRECTION : PROPORTIONNALITÉ</h1>
-            <p style="margin: 5px 0;">6ème - Évaluation exemple</p>
-        </div>
-        
-        <div class="exercice">
-            <h2>EXERCICE 1 : Reconnaître une situation de proportionnalité</h2>
-            
-            <div class="question">
-                <div class="titre-question">1. Tableau des stylos</div>
-                <table>
-                    <tr>
-                        <th>Nombre de stylos</th>
-                        <td>3</td>
-                        <td>5</td>
-                        <td>8</td>
-                        <td>10</td>
-                    </tr>
-                    <tr>
-                        <th>Prix en €</th>
-                        <td>6</td>
-                        <td>10</td>
-                        <td>16</td>
-                        <td>20</td>
-                    </tr>
-                </table>
-                
-                <div class="reponse">
-                    <p><strong>Justification :</strong></p>
-                    <p>On a :</p>
-                    <div class="calcul">
-                        <span class="fraction"><span class="numerateur">6</span><span class="denominateur">3</span></span> = 2 ; 
-                        <span class="fraction"><span class="numerateur">10</span><span class="denominateur">5</span></span> = 2 ; 
-                        <span class="fraction"><span class="numerateur">16</span><span class="denominateur">8</span></span> = 2 ; 
-                        <span class="fraction"><span class="numerateur">20</span><span class="denominateur">10</span></span> = 2
-                    </div>
-                    
-                    <p>Les quotients sont égaux.</p>
-                    <p><strong>Pour passer de la première ligne à la deuxième ligne</strong>, on multiplie toujours par le même nombre : 2.</p>
-                    <p><span class="important">Réponse :</span> Dans ce cas les deux grandeurs sont <strong>proportionnelles</strong>. Un stylo coûte 2 €.</p>
-                </div>
-            </div>
-            
-            <div class="question">
-                <div class="titre-question">2. Situation des croissants</div>
-                <p><em>« 3 croissants pour 2,70 €, 6 croissants pour 4,80 € »</em></p>
-                
-                <div class="reponse">
-                    <p><strong>Justification :</strong></p>
-                    <p>On a :</p>
-                    <div class="calcul">
-                        <span class="fraction"><span class="numerateur">2,70</span><span class="denominateur">3</span></span> = 0,90<br>
-                        <span class="fraction"><span class="numerateur">4,80</span><span class="denominateur">6</span></span> = 0,80
-                    </div>
-                    
-                    <p>Les quotients ne sont pas égaux (0,90 ≠ 0,80).</p>
-                    <p><span class="important">Réponse :</span> Dans ce cas les deux grandeurs <strong>ne sont pas proportionnelles</strong>.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="exercice">
-            <h2>EXERCICE 2 : Calculs avec la proportionnalité</h2>
-            
-            <p><strong>Données :</strong> Marc a payé 4,20 € pour 3 kg de pommes.</p>
-            
-            <table>
-                <tr>
-                    <th>Masse (kg)</th>
-                    <td>3</td>
-                    <td>2,5</td>
-                    <td>?</td>
-                </tr>
-                <tr>
-                    <th>Prix (€)</th>
-                    <td>4,20</td>
-                    <td>?</td>
-                    <td>5,60</td>
-                </tr>
-            </table>
-            
-            <div class="reponse">
-                <div class="methode">
-                    <strong>Méthode : Trouver le coefficient pour passer de la première ligne à la deuxième ligne</strong>
-                </div>
-                
-                <p><strong>Calcul du coefficient :</strong></p>
-                <div class="calcul">
-                    <span class="fraction"><span class="numerateur">4,20</span><span class="denominateur">3</span></span> = 1,4
-                </div>
-                <p><strong>Pour passer de la première ligne à la deuxième ligne</strong>, on multiplie par 1,4.</p>
-                <p><strong>Pour passer de la deuxième ligne à la première ligne</strong>, on divise par 1,4.</p>
-            </div>
-            
-            <div class="question">
-                <div class="titre-question">a. Combien Sophie va-t-elle payer pour 2,5 kg de pommes ?</div>
-                
-                <div class="reponse">
-                    <p><strong>Calcul :</strong></p>
-                    <p>On passe de la première ligne à la deuxième ligne, donc on multiplie par 1,4.</p>
-                    <div class="calcul">
-                        2,5 × 1,4 = 3,50 €
-                    </div>
-                    
-                    <p><span class="important">Réponse :</span> Sophie va payer <strong>3,50 €</strong> pour 2,5 kg de pommes.</p>
-                </div>
-            </div>
-            
-            <div class="question">
-                <div class="titre-question">b. Avec 5,60 €, quelle masse de pommes Thomas peut-il acheter ?</div>
-                
-                <div class="reponse">
-                    <p><strong>Calcul :</strong></p>
-                    <p>On passe de la deuxième ligne à la première ligne, donc on divise par 1,4.</p>
-                    <div class="calcul">
-                        5,60 ÷ 1,4 = 4 kg
-                    </div>
-                    
-                    <p><span class="important">Réponse :</span> Avec 5,60 €, Thomas peut acheter <strong>4 kg</strong> de pommes.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="exercice">
-            <h2>EXERCICE 3 : Pourcentages</h2>
-            
-            <p><strong>Données :</strong></p>
-            <ul>
-                <li>Boîte de 120 chocolats</li>
-                <li>40 % de chocolats au lait</li>
-                <li>35 % de chocolats noirs</li>
-                <li>Le reste : chocolats blancs</li>
-            </ul>
-            
-            <div class="question">
-                <div class="titre-question">1. Combien de chocolats au lait contient la boîte ?</div>
-                
-                <div class="reponse">
-                    <div class="methode">
-                        <strong>Rappel :</strong> Appliquer 40 % à un nombre, c'est multiplier ce nombre par <span class="fraction"><span class="numerateur">40</span><span class="denominateur">100</span></span>
-                    </div>
-                    
-                    <p><strong>Calcul :</strong></p>
-                    <div class="calcul">
-                        120 × <span class="fraction"><span class="numerateur">40</span><span class="denominateur">100</span></span> = 120 × 0,4 = 48
-                    </div>
-                    
-                    <p><span class="important">Réponse :</span> La boîte contient <strong>48 chocolats au lait</strong>.</p>
-                </div>
-            </div>
-            
-            <div class="question">
-                <div class="titre-question">2. Combien de chocolats blancs contient la boîte ?</div>
-                
-                <div class="reponse">
-                    <div class="methode">
-                        <strong>Méthode 1 : Calculer le pourcentage manquant puis appliquer le pourcentage</strong>
-                    </div>
-                    
-                    <p><strong>Étape 1 :</strong> Calculer le pourcentage de chocolats blancs</p>
-                    <div class="calcul">
-                        100 % - 40 % - 35 % = 25 %
-                    </div>
-                    <p>Les chocolats blancs représentent 25 % de la boîte.</p>
-                    
-                    <p><strong>Étape 2 :</strong> Calculer 25 % de 120</p>
-                    <div class="calcul">
-                        120 × <span class="fraction"><span class="numerateur">25</span><span class="denominateur">100</span></span> = 120 × 0,25 = 30
-                    </div>
-                    
-                    <p><span class="important">Réponse :</span> La boîte contient <strong>30 chocolats blancs</strong>.</p>
-                    
-                    <hr style="margin: 15px 0; border: 1px dashed #ccc;">
-                    
-                    <div class="methode">
-                        <strong>Méthode 2 : Soustraire les quantités dans le tableau</strong>
-                    </div>
-                    
-                    <p>On calcule d'abord 35 % de 120 (chocolats noirs) :</p>
-                    <div class="calcul">
-                        120 × <span class="fraction"><span class="numerateur">35</span><span class="denominateur">100</span></span> = 120 × 0,35 = 42 chocolats noirs
-                    </div>
-                    
-                    <p>Dans un tableau de proportionnalité on peut soustraire deux colonnes :</p>
-                    <div class="calcul">
-                        120 - 48 - 42 = 30 chocolats blancs
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="exercice">
-            <h2>EXERCICE 4 : Échelles</h2>
-            
-            <p><strong>Données :</strong></p>
-            <ul>
-                <li>Statue de la Liberté : 93 m de haut</li>
-                <li>Échelle : <span class="fraction"><span class="numerateur">1</span><span class="denominateur">50</span></span> (1 m sur la maquette = 50 m en réalité)</li>
-                <li>Affirmation de Léa : la maquette ne dépassera pas 2 m</li>
-            </ul>
-            
-            <div class="question">
-                <div class="titre-question">A-t-elle raison ?</div>
-                
-                <div class="reponse">
-                    <div class="methode">
-                        <strong>Méthode : Trouver le coefficient pour passer de la deuxième ligne à la première ligne</strong>
-                    </div>
-                    
-                    <table>
-                        <tr>
-                            <th>Distance sur la maquette en m</th>
-                            <td>1</td>
-                            <td>?</td>
-                        </tr>
-                        <tr>
-                            <th>Distance réelle en m</th>
-                            <td>50</td>
-                            <td>93</td>
-                        </tr>
-                    </table>
-                    
-                    <p><strong>Calcul :</strong></p>
-                    <p>On cherche le nombre pour passer de la deuxième ligne à la première ligne.</p>
-                    <div class="calcul">
-                        <span class="fraction"><span class="numerateur">1</span><span class="denominateur">50</span></span> = 0,02
-                    </div>
-                    <p><strong>Pour passer de la deuxième ligne à la première ligne</strong>, on multiplie par 0,02.</p>
-                    
-                    <div class="calcul">
-                        Hauteur de la maquette = 93 × 0,02 = 1,86 m
-                    </div>
-                    
-                    <p><strong>Comparaison :</strong> 1,86 m < 2 m</p>
-                    
-                    <p><span class="important">Réponse :</span> Oui, Léa a raison. La maquette mesurera <strong>1,86 m</strong>, ce qui ne dépasse effectivement pas 2 m.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div style="margin-top: 30px; padding: 15px; background-color: #d4edda; border-radius: 5px; border-left: 4px solid #28a745;">
-            <p style="margin: 0; font-weight: bold; color: #155724;">
-                📌 Points importants à retenir :
-            </p>
-            <ul style="color: #155724; margin: 10px 0;">
-                <li>Pour vérifier une proportionnalité : calculer les quotients et vérifier qu'ils sont égaux</li>
-                <li>Pour compléter un tableau : trouver le coefficient pour passer d'une ligne à l'autre</li>
-                <li>Pourcentage : multiplier par <span class="fraction"><span class="numerateur">x</span><span class="denominateur">100</span></span></li>
-                <li>Échelle : utiliser le coefficient de proportionnalité</li>
-            </ul>
-        </div>
-    </div>
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
+</div>
+<script>
+(function () {
+  var D = {"s": "afro83IxP5f0/s1+O7uGEg==", "i": "O7NquS3bfZg9Z4z/", "n": 150000, "c": "UcVFLg8CiMb0fSBGs0bqg8Byr4L0l4uBp6kwGu6RJwAIVPebAZNDmDGrowizGZvEm5j/+6s1Gb5d++Hh7EkwwKXKvuS3OvbVi+qFmc6nl4qOPHrYKX5cPTcnuHXsfrwKhyyxN8oKAA8rZbnnvI3ZA9v3HoNJPSB7KjVe2CkAwkuQxT2R3qDMZ8K2F3Hnw+ME7eRZ8wg1jcbhiUnuQ5eRwL1s3xzqawSpfxPSwhiAWN8LRukzqIospcpa1pd8YcwbcEh2oNpFuoXZryIDpXiPZLKTAbDjuzyjzyo+jRKF+ckw1Wdd36G6yMNXF+sKrQfj289u1GfO24Nhrl2ThwEbZQntDHgVbOSWUrJJQmL1kRpuoFSUoy7syKuwjEXr21m0DsiQPWZknx9OFJw4ei5lzaRNsrzYZHSpxPPELCSZl1kj/N65enYX9N8Ak1eEcPQB3bMatIzq8BdV2acwzNvyBXVzuf/c8BuYOEG5rT6EX3/elZlFX/NQg1lsHtbVx1Sp6ISvvigtyonUlBXeAwTiRM5jeV404s/1tVpAZ4fbvseW5/ktppcTzPNsUksepr7kt2iiT943m7VQrlwiKbv8Mb4rJbpiFB+j1Pz53fiijIiZZ/9Zy4oirPTVfTeCf5ZgkyszZWEVZ3emW7yM3ALiqEYCBnfBw8LDPq0fC1D7gaPZ4VD8IaNvPHKavcra3ru6EkPX0g9wxvtgodZyXkPaH0oAQNFCqKVTj6kYkUWwR5SMN05jBYd2p7zwf/kuxZlaBsGlh3XlJ39oaPg6hJ8Ry6Wgbu87gh1hjH/YlYdKD7i+QRVeKxr0anwzp/M4mM5exXPq6NSLcW4VgoNz5bWujiTxxw3H0Sl/UBC2DOrMvmRuxyGCjYpSeBtal5o2hrifqF2F4G6JbM33DdngxFDb4x4qiSMDQJiiOA69cUbUupaO4Yi4x3+SaBROo7ToXqTvyrnDAQs6MtWgLMqXoVQV4r5yqI+K254jkn40hm6pTm3tQy7Khe99gY3HkeCXMcdlsmEnaPufF1lJHm+kqF8A8kdcDHlXYNmSFsBWywUnFMhSTvb5z+rdpYxJAcZV4plY4SlSi2mP+qX9i+UcTEh4gaw5d3py7X3cD5q7lVuS2WlLPnoeuH2umd5RJP9isa5CuwNXAbFxtW8oiZ39AsO9pjED2QwWBJtl3vhfxCOvfE9RY0didYmIDXXN1Ib3IctwHE+iL6g0MAraxbprgj2t34nDzBC+1eqTVScdK4zvpWEQAmRuMYddikF0zol3/nPOfIbEoIJe+OhZ3DhIxW/T521S0HNKgVvUPU9druz921doqREWwvobQ3jzoCKovmZlkGDyyOVVw1oiFu81IqjG/MVGT4TKYuNlrIIesDdaYFbxiCP+9wzAXVhA0E6cxjBIJqU2YSLJZi6fX+oUkkxvyid9RdfNlw5crdtIufv6Qj8g0DYS45jPPbf4NMy2LKZay7EztLPWpg8gHTrk91AwMqd0GlYqhTkrFsg0HlkLyou3uzCvSKpOgkhmsiocza5RI+FsAUb7J11ofNVeXQ6ov7ffB2SYAQoJ13D1jEMU7kUHWKdKxGXI5L2Jts9j/fuw/s6fma8JRJyFDHlRO8JBo6eNeEnTyaUd2OjLGZ106TNg4YnZzT+6bYN2Dhue3QLkh1kG/PZc29pP/hP+xmDgCrkw6q6eiWiAAZQ9iL3uDJrKqNMmdGu+f6uMs/yk51Zt6YHA+0mdIJs8ovz1hnLuJf4dIINOoniDSPXTTgOmNZQPSK2iOz/zdYzw+FviqnjXDna1ShpTK7b1BeMmQkKl5fefrl5mvzflFg/aj0ZPWWXjOP3v+p/TwkDuuIefUfIFxfNMsYFkyIeUSabWNHQ7kU4usxNvAFWsTE0dcbQ/aQxXCtWWmOXpTAkfMhdii7EquynSIKK4hhtpZFwTE9OxQzPT/KcaGXxFD73XUnYA5FeppKzo7vwVBT1hXj218QHto40jKbXZM+kgd7tHH3rfkOd4cd703O3u6MmX1uL0mNSwDho0ymsT+wXvJnEhaI6Vc5gm+iuG52KLZIWo4Sqkoe4kCXFYtd8u/7KiZg+GD3E9qAPfS1C2253jbU+HHUqAx3V+g9dcB2F6urIRUeaL6WNgmXdZOP6JoVVV7CoWT9Z7gdmNpB+I+8B3drgFv1S6ecDCeftqJCSmg8ffXmzsvUik1lx5gyxMNICz+ixl+utoiKMykEZCLLwDFOvlGacnm88XilFHsWYXDjpgWf6NBHqHrPb2/F+oCOTCn0IWqBujEkCO54GR0ta3azfXmYw8x++0ahtQixMeN/8M83FEGI7FrUZ3mIl7aNzQXY0bI5KmL9JbFUtpCEXK5a0HCZk6E0P+f9yYXX4WPlfCwSUc50JhdtC560zZBgkD4CSrm2LPoZKAlx/zNaL+5IwzYfPhozC/Eas60h2iSC/5purDdBIuIz7kynN709q87kvbJ11Vd3GtA3dZK17ywy/d/H6dFbjq9K8md92GhcdBHxwq2XrvA8xsE0zNCIsfk/SH/luJUE2B0qmE7oKH3bdeA5v4rpfN3Uphln9XfkxW9gTkASv8R2l/E+DEHvIddGXfC7rZow1MhgGKXjMh91nVJV1zWm2aixfVgaWFBSEsBQ5CYR9IeSGh0M6Gke1slNd5wpiUmGc8DlR7d2A7T5IOVl+vkCgWBFsJ2vRrEiMj/lAGfqKmqLwsjuW6V6XozGHeWBOLEr+TNWa3cCNmkRhPFePFVjn3bE36JpNFT/TJ1ctA73kWcAJHqMkn8miIDlAH8tPGvlnpJZ8mkHK625h8U53eMLtL+njLib0Ljmy9tsUYpX9mMme51kuEXexsEydKd5UptjM1DLpAN5c3DoL5Kd25gPItUogq/FpwsanmOe1vK1wGLsQ3K55gIzu28a6gGGatf4yX/zsb3mhVsn0S28SLND4cLfaXKg/mrmWgxe8BGew64yQ66i5Dq2rUQo33xYMT5LSMoBMRgv9oIqaYktOUEvFQSvN6358mSNDHUtdGuhM53ZuPrTxmGJCJiyT911ZFrDceZhxY9ea0WpYC2G2HTiHyDf3vSn3vcOyRz+BGvrIo6gJICm6gGGMfrDyigGm9XeTg27fqaITmh29rY8q6QvH0n1I3lHJLOOwqFmTsHFuC4xuotS30h0nOHLtm9tMXfa1slkYPDDmNMsCjmsEk8tYHxPoyrTcuI4M4I+9i9Anh6PuO8vsQUgv4ssYWMTJTcSa5VMXuVbuQyiVn59MCsnf0jyj5bP0a2Cm1VPzB+T9J/bSpXLO2F2STRjNiO7y5GmSe3EeI9YlYe+bKEKFm8chPk4N17iEG/9lR1aKBDN0kzxovZiFuOqfN7AE0jD1Dg1lhzTCmMICPDFmDvgi07EvurTYxw0jQ5A4uIu/NXnI47dUUj72sanwAC9N4Hs4yH1osp14Lgg5VWbxjhVYClL4FG6SGNoOXMPGABf27j8HA4ECAYJ8fswd/JhvzZx5ukaqMPqJCEPQUrZz6xs9c0B32HUfXkLVmoqYEDLE2iBXlcRQ28EqspgffCslKEzMDIN+9KJo61PDvYVI4zq2P9AX9FgIBuY3tEVS+LCIHLH/zWdRHF9hce62XXo2/hoUU5KJK0Mmygk5vCYX1KIdEBptPATACz3JYCmvKuct+3IY2SWwH+WeJfoMjozLIvo/Q5ua+SlPiGxcCsICWDtHrC7CeCQGM6p1I+9oHoTbH0jxZMT2xqjYHCspwbjIpIadLBDIl8D31iiCVLA19MfALkTzlrVgVSPOgZqlikEBkWpCYxl+CtyMe3cyTiH81AD0a/fkwv3L4qwJGlYxUpGcSWnyu4wS2Whl16MQb17+Y/2+C/6jKWXIXapHcnARDeNevOB4sD0uHcBOieyiinu6FbjQWHHFdDzEi2rWpk2mGgJQjQlbeoixLqMzuHSAf7JrFgRwYamY9abRyRhh4zMHQsZCTqpUDX66GO6hwA5yCAerxTqmVI68+RDbnA4U+4O1XofFzq85Ls6/DvaByGYV97E+S2s+DkGUgilvlO83ugZjoj/Jzp/bG/WvSQ3NUu5dPO/2YVYKD4iqjQJ2wtH8dBs85/bqMCwvpLyuWn9r4LyutYyyolLdkYDVhOei7S9rG5c7e/ld3rGKwx4xNToyWkYFtVCf5iyBg9P8MkEGM1DpQB76BXJ5AI4dE3Ps2VE+v9liFh56OlVAJV0ZKbQzh8+WRGA8GiHm+ky/IRzZfwOv92+HcwsnQ0He8waAhgYh5S39LCBV2qj0N40xkOx1o+4EXpTmJRWjkXL9zijVnK64O3SZ/eQmPQdTqWZOY0jsmt2Smx3huGqNkVFBGQ15RMZal/BXe/M/ac+QaZtWgr9IctIVXcZZz8LqgZAEKYBYHeq+VvJb74oxd9Ig8+Jlv7sk7Y5jg7dgv+Ds76UcNNviUVNy8U2m7afxTZr3MMdYAd3UAsL32PjYvfdrAHC1Itl+ulBT9/oa/2RuGyOKEnoc+K440HhwXGoE0P1qj89peyZJeO1o+aopdwaoDMid76Ix/YAirVe+yU2tfwX5lZtWY+6Djhq1iAo9uTwkK/9JiQLaY3zDWHv0MTWP+F0QOBV2p7fuO597n7wyUwG+0ac0hPqSQpJEfhfr/KB7+MDjEOhOipCtMjWfovVRqtEpCdLYbWAaddsm2gsNu0HKQOcoKnrESWqHv6JSYI8I1LNq9qWIIhtXhvDzYG6k+txKt1K477sfYf+3rOMkSF7x6mLgVVTKvez8aDuLt3tZd8Oi3wDqHkA0PXLgKYUWsurE9r9laLv3RM1VkCghTjoz3TB+Zs29UITSYpandhsIRe49eS1MxtxvKpkr66GNV64ZdOAL5OTV7x4G6cNPoZySprDmYPJA/vCM8rdA4ikVDrIwU3fhY6PBfC8LFidAMfNaZZUob8oP5Cbaz76+45Tnq3zt9N+b05NHSrprcVr9DzqFXqWeCNru1IIJgW6KYSrgfD5qz/6FrRg6iTB79rl/baxeyxUSSrxutzTg7X7ExdBV0JDe9Ytb1BzIb9pT+Ne+M5P9C+Ps5uacEtjFODYodLNlEBeEVJyOB9T5qQOW5ED3OD7aAPR4yGWfTl4qNoPQTa5jqlguBcaYrG/IXR6/EDI2qSQusKsXbDDXm5WUAi6Gn7m/PK1OT9t10rE+vvp4nN14plUNr8uchlCvKT6wCNtlQ1bVpAl/dUZDfLtlb0nMIgSw1O9KFTRMcwfpHPgvgaUJ1lfkI7XfQoynqrn8+tveWo+zih451fI7uvXfpDdP7x1yBEUllwA/Eu3IdIGjWfkx0tiafcaogS3RIgSKnyzrunIaoVIMJ7P8m0mjbH3qP2zd0N3sgpdKDVhDum22+0nv/jjWnq098u3xxJ0dkcoPrgbdDMIMMi1ANLG1qIsFT9+b1UBlswbDCupu7V5T+LtA+yumO7HU9Q41aHRlpebaY9eUXxEswNXPjawqKPVyF6RAC7K5VTtujG9PNQZT2SawUuryOWtPn1khjpG4FqRtZ1tKmCQLQ/B5cZjtiRZUn5ls3V4uB+vWm9gCZPaF9wFo8s3pOFLV5v4y6FL/ZYvWaEHQysC7hqtX++sHi5bMooBTnR5kS/A7NLMTx3cGZNbDUMwvb/ZxxgJV67x3FXUtELZMKyh29WxfiUaBICiATasfxmNCUDXdH1sjrfKYBQPcKGdOCOeiW+EoU3+bfoo401o3AC9YSpUjwUQfKMdHYYbIm7fMWNyD4Lq5seoOtFGwxbX1bH5ZjD1wXRLhBhMLbKHKDaROSaTpiTcKhud8WHHR4tIShNhVy7uSPuVBNG7CpmxaooOWIM8FfZ4859+hw11uvxl+MalGp/GYH+d6LIvMQMCtnKpdxEUwv1ldUIzG9CB+/j0Qy5TK8SArCBoZJNMqUxqHYM/dE7gNUzAfSIkXvbOglfG+Kv/qGb+RfYkruqrHFLzaeIo/kn6v3ieicv9pJ5IImdrNj8Y345DVURIqrVpdRbPR8S7VVCGZdtr7POIMIk2kht3Dj9f7NMME9NyHj7kSdRLs5jz4DIAiCAm9/LzbqQkV6YIO4ElJ/qwgq92oxfD9Bb4zmzofbv53a8KFcAiQte24tVkUH15KPB6Gen3JSMkqI9BtgxY081BOZOvx65yQvF8LS6PB8+hCARj6BnpXWcShlMtkDv8Zc8KQtix9AWfskJAKbzt11XQ23j9q4Y9ohif+ycCgE8r7YHEdGs7ne/gX4KEI3nPcFEA5metNMADleS6xTcJhCDvRukKLs1lFDz8CnhA/kUqELklEJPhUHgP2/EU+HsMmSPGXyKTf8oBYANpTZHedffP3ZKWKVFqAnfVtjdO8ngS8RNlM5nIerRqaPZYhIy0EwRnctBmuFuwqMOsIYRTSydaPyzGg5dQsl9cWSoY2vhb/eJ9cIn2iTE0jEsfaHTWspoBe6RCDBBlz3N6t7odVIWgzozD6VCS8sbDQ2Vf1HQNW/ekEC2FunnWbMHyfct2x15jLOFm7NqWpVKwGIuKXjbRT5UuaPir6U1eW5zblMPe9ZOisJm/5n4Y0clHEpl8ZnpchISJyVSFXrx7YW5uJev8BxZYaJAOh7LRPnmXkPgr5FYQRnR4K4bQo+n7bJ/jIfO1VxUAquSMkrYuthCgc+FaO3vP8/c1Ft6Y8DiutpTNdKPmR31rDpxIik78Aytaw/oEErSvBkjnWUAFBtaXbn+CiNia24RdJLdDKGN+p7hhPxao53/od0VxdQsBEbeegfCibyUCvggckKMe+AZ3gVgiLq7ZaC7/h9xHLz7fyi4JdXqZbQfiiq1pZiXIYUbwEug1y/Kr9ztTUH+HUzFfSUex1Bn1KnICJmdwTbbYruZQ6N8oV2t5MvmLQl7wjpYUpM61cJAJba3kN5AKAyCnRCvLpmBOHafty+bzWEDPnE/bhYM8fjzCaCv6g8gJFKXR36W6SzBE0Au3SV1VNAV+OSB6IhDaPTE5CWvdl5dV379E1UCv2VDUWuwd3OhGRcZYpZCTex9EZtTcFTwYsMCqA1eq7VzpGm/9hLA3rXb0YqYwVp8Q6jn+Hr8xfsJ+joPqOWiJADy5RMVeKOhAJBBAw5EmeXB4sJlTvITDnbp9qzkSkk5pALId1NFDFQQImVR4Ah5xEIOG7SOElTuwm79kCA9ORfTzcoa78gE1VJBRL64gCNmJ+xV9Vmn1ciEwJdO0Zte7AP3REAftxxIdhvPeOUyVapW5/Dr4H4P5j8XH4x8RW+jQix2jmz/bzjPVtZW3iJEzjiIEnihq7ISpoTm7poTMI/M42+SYyXBAac93x2+ugRPRcdaEWsV6OfvjNqwgGWm6vsiwlCO23r4shHQlW48vgx2klWNOHzSnpxDC5y9HukhxLOTJ3KI0W5CPKEhH50ji+lJYbG2hJbMvLmO69foT8iLLt+hfpBg0SEGzHNTebzZBdelbZE43LY9CIiKA4GhPwmSDDFa6nb4Pi6PWtLdjzqeMOHd0R3/9ZO0c2lVdHJekqg/7c4juL+KZhrSAJyJADu8tqhH9C346DfZp8+ud1jkYcs86wsbnjpqklGzc3IzglaUAJStfY0QSf5nwaBRUviBdixMc4Jmh6ia0QT+5IC0bbT5TvZhiGeRyik63mTutJSzClSKqROoSj+3lHwIvcJ/BIc0Wk1UxQoYw0wYv8+vpmghFdLBbq3N9v57HjdudSm+dGQAI6C/TQSrrAPPt7Dkuh7+xYmYFS/B5hOmCVoxjzU5ydwkQQJGV5yBcQCMAH3Ibl5U2Ksrb2BFRxv1oOGhqdkKxNupI/90m1BKdDAoRh7JQeNfuwVHTLZkL0E1e4vl+QmoGxxk9qy7GfgHVAHdmNdHYPO0EfqR0OsnXCRiMO4FKi7lUp4OggDkq691vTEKP5GhlnR1oVJfyN3J3+XEIrJd7GBX4EO0+YGNhv7uU8gbAPkkFA1l21hzmUK5diIrdCG/PBUnq1JD9e7qB5wBhrdaheBfyvzUhYnvLFE77XVB+JNhjgvuvoV+OFqOIx5J2Z5uCVEmHXnK1Yt1jhFFut48Y9u0bpVnqjgS5x5bUTf635Pm9mZrwK/c1zDLyXzaoI3xPtqijyhvgzwp5dMKoESjle4CdMvCfoPrCLTjh1V/FKe2sysqee7fHiBJCjv2MwjiwxZ3CgBo5VkgCeeiUtElucxcMkukjHT0jCK7flUVeQd06njPsixDnyM2OjDZA1YrhVi4xWhoZPffJ2MHRH8eT4HTwmWzVN6P2K8p4Rwrq0O5CwBgylzEi/Yls+l0gSreddem3K8Dx8l+O9LkzDKfSWGQbcn3FV4agoVIKeNP14Bj6P6uGbXMbKk++tuS66AFqvFfcqz/XQfXpplFlPQVgC0TdhguJmRXGs86UkY2mJ+kc33W7wiCK8TxRweJlHaT+KyyAv/cgjLZWo6qCBzeQXPE+F1zAhlZOVfMueNN9etUqboAXkXccJdhrqDHyPmBTxOhcKMGWoDuJntSgUbUtNZBzo7Xzlgr5ij92NLg/Pij1GkjqPw2IGLBnlE4rIT9z1kVimebCugVRDLgs3+BCZpk7IMBdQelpWlSsaC3UnABHS6f/9szNOp0IO6rkrlO6QC/KWX6BhRXKE/A5RHEvoJcFpVL49cBF8k44mVY3NaIls3RaobyFPUbS5qXGVU+AOvAtyDUEArIKAg6J2Qrkc5nIhTN0/XAtUEqAU0w3rBeitlTGZAPSVxVqvefcC4Y+TdaZMvzMA0nadWDyyn3vfCxN79OIneVosFYJCCB73PHAnE5cNU1T/iguZxaJKCLHhz7Dcg8N1OBEovSlWrLos1V5npS3FZGFQwnvaMDGQjwx4ZIDp9b8/KzEXhBrbdjoZ8nEF1OXKHtwhcPUTQRKMs6M5csrOqMiF3pODsETNMzy6XtbCi6+WykzIKUctbEotWNJ9IfEXiI3noo3zOuohFZmipvmFOJdWxvcRn9O1LWzanA1tLu0lL6ZvP00h64PjU/gz2oMeUxEUOm+4RWQVro5XaTV9MBEoh2CbJX4VQuig6Rxs8qJzad8V2gBN/3hxbZWcEYOS+8HZql8arRDuFmlKFNeUJ97Kq72ArF4Igpya7IPF40yrWl23GDOVe1k8MnXlrchviFMsL5M3be0pKyuKdt7G2p1AcYwTQUdO55I6rRR2uBWJcOs8xee/Ud2Wn8kRBET+9LGvF7qKKPu95ISsonKEav9PqqBYLrjw238JLulzUYxqgqHXq5fa10vML+Bi3fZ0re+zP9OWxcr+QCTQ5nTcG0lOlQZ9XNldBmwPgV24tvJa0HyPjTl0QVVrLHw0ax4crxQKJMn+wz+DAAXhrm3m+HNx75ux5zWhMrR51mtROZ+ysiLLvjQbEKxam0ikGS+4dEnhRxfIY7qrHJ1cGIR+IvU3o5WcotsNbUzirJ9cQyK4em1ElDIydSV8S8BoCFFxdF7qQtY/AqrxjAhl5lF2HmnJUEWyRI46s+QcKGNwoipMLxVkp6wECcYUsMprZ1tMnyEeKIYTXeusDdSMLuai0GhyRG3yKBlRwUPoCBxWeBGu/+XrvwtOt8AX1BgvJK7SByfY4DK7qj2BW0YKr+/EACp8nik5gOdYVhJsdHh4XTvxlG/f9j5USfFgzrUR1mjBAddCuiTYXFAIfgMbL6QnBm6dLWgxbaN5iEbw5r0j4fUUpLYDyTOFR2i/RLGNuIJ+RQnmI5ziluNFtbVMgJrF6m4pF/E53pwSWNy52riYS3i75QaKuLl1rPRRgZVZxCRuUTBx9WpXb79xrKTG7oOVMeZGpf5tO0rmUqcsR7TDt0s86lKmFoCZ3oEGlmjtLUwk9QAm5EyHSqLdec2T/O1ub4IQ8I+uUUeYecL2rB+PCh1bJkUb7aTkQQeMTjVX83ko/FuOUAs2FVOnc13twgFIx/XFqsaR0ea5bbjtS5aaBKKRNR+BtLIXAWmPDChkIgXcUiV++cXNTeTEFHrU9ixInTJlHLvjhvYSE6Mc7MJC4OFzEgC3uc7Ar7OhSiaGOjPU8Mv3oMJ9Y70q3Ix3CuMv8rGnQ5MPgr4Wv5gILTBhPyGP2osVIhdd+2J6ngK+MqMu5dHKDR7s3XCJX+aP8fxRJGd6Vt3tjevqVKedDAIARUV4Gw39+yz8B0rpcvnXZGiWXK8ZZdNSGcT2nCfWCnjuSDdEgJGgy8rqgUTdQTr2cVqN8UJmVV5IlSpd/FBxTyO6xLggssd4sLecYArE75D5XUPYRsJlSRfA/vvWGIng5i7rXG+C7zLubfOnjywzF/6ZkanpwvvU23JN13U8ohixqDLsruS+5jgbK1wDsbUkH3X9mECeGozY9Cqq3VHRm+bJP4mneEIjnjSG00z9v3UpfrxQgqpRscB4yFk+oyaeJ43HURSXww4aACynaNpcpyph5NU7F2/DtadjOo62itP5mH7Z+wfbOUUhcvkpM1QU/xyxtJshXOGr4Jse1YQD2zh4Vab21jZg8L5BmmATIBW31ccgQSLS+JWXg6ZSYsbqn/CAaP6aFby9E/tNAYTXR1tn1pdJWf3yJnYrj1uWg7I2Rj1VqlmYLZFfFUfQARJjdlI3JklwdDy4Q69VqeyQY5XFO0T5QdpfueVUW+v2uaakpqcKp5DM19zRRYFIWBoimPV5rjupYdAGYqYsCubx6llxeojz+cZSUyu83misRjmGMI4vFRytH/fG3XR3pDxj9aVDpxLWFq1CbKQkmZRFPWnsaipMfKFgvdD0Q214pBDiqx7aj0Qm9kUgal7ZiJnL/hUZbKC4w3tgAT/1GzXsPt16vuu1rnsNl/0v0LJpR9XnE+5o7wbcYjm0/DbAIzxy0+0aO9VwWPXPtGXztp/MvedUyocz1c9gdS0nsW+EXRX2uM8QF2a5xfMY3EEDWAfBaXtdKkz3gfPaSWQ0x7vthHR0cLHIg+2Jva/7QWQm+QI5SkcUS0xrp9RvPDIozBIFDwrcJlyZEUeyhSYIVxG8YEPas9mWqQ5i1EvrNdBHQraS/FvqXB7RDAGKiww4lO6zS9HzsUKVlzD3QW6KuBFhchLSZu6XPhgQezpUWHIDmxySxy5QGSQjOBjATkvCF9zFBFbM5bmm3JCAkK6FB6NVEsejz9le/RAiSNeqQmnhdqI3Gc4t48Y4J1jsKF41DgeoxuG2o7lorFnYdBdkOdNMl9Y9XqofrTYHFJ/1z/yYx1G0bW5+j9AVnSg9HVdeFoY2DZnFEBitIrfEOo7lshW9IcTeenBRO9FmrTasT+zwZA7ldhUqtOP5/hXah7gxutH70xvwO8k3YSgjutjBdGeNukoF/gCRSF6tB5f208VkBTf3mA4FEXpV4NgZwtsWt9AaUJfV6EU9Gjf8TVrD2Ottm7swBuPv1YqwyAS2vIyUEhxfTAe3EBNGmfY8HrrslsOXCVQFuJW2h+u4Rli2LwDmGKiLAFVHtuaKcRsDf+ldkTDXCXfozKQqK47k7dEHtEbNPqT+1B4XYHz6DDh7QHmsipPKQH15Bq1CiSvfYCB+l/ME3mzSEHciExPAq0LT8qcU5qJefSG9JLlxBwY6f6zeMTenjQIwICbyzCnllNmFd4pthySelmVZQb5FIcdemaUGSnAGSqoHGLqz6JLOlulhPvvehcLi+YUDlbe2L2OJFl1sY3O3n68RIPzLkQZ8KKAZU3kL8TMjMgc0HtG1KwGMl46sEp495KPM4Se6i6dI5uC7vpLqtwM36gnBEYsth/vk9uxHvoC0JSxtapegoz40om32iNWvDB1YqEzWa9WXobsEKzelb2/+0d+YcBsBh7dus5OmdQu6ouMHr+ybVKZ10YW0Me1ffljH51gsX95VW9brzkhrHlZxFmL7QdK4h5NOqUXq+/8S2wN5elW3UuoELf8Q38aJZr/0l+RF/5i3zTV90HT/NIXdThJnvAnJ8TyHbCAmzsYnWN9NAXBZi/LYenQU11CeukFpXO1l3bw5rm9G4l9EIQu9I12dsycXIYKmE7qB3wdAWAsZdOQUzi2htCxd7TSMw66b7HV30BBabCeIT4PUjaB526mD6U9AzKnCVeuuVVxCyVLwwd9OAA8NLjnzf+WvDD0wB4D2XhX30CdtDvtKh48vArE6TtUbhKCGqVEsWPTMpPwJf9af344jlmYH2FjKTEEX4uFreEZ3OZ6ckix+edgdTpiZpwVnvmnafFYFwPewmfDdANEUaiTP4u7g+0l8iyZZeZryG8MNytWsioe2IAE7mEUsF/avRHCPdJvvsGqF/3nulsoDdNYcKZgGLaT12+z8jEBznC+MiBS1madpW9l24wkEIGCw9FQrQZdlFSF9v7dmt+IfTBFAnw4tBQlM76KpT3N71QCPU2/b72lRNVfN56cDvjB8SD3X5qFNp6Rb1n38oq7qMwTZBm3+m/WDu63qJs+6wyR25tZJ9/GYZ5QjN17/lv/sVFUY8mv4NB6RyOX+muiRSq68VHn5jQ2yAbYD3UWs5fsRt/n3JZcjj+kcs3XXnP8lDAHmuKSiIVHLvofX/RtM68Ay1qbNEzrml283m5ZIn/OePrMjOYIddvGcfY8nF1mAv6zZv/HsjIGDyt7p6956S9JvGgMls8WOQGYL/Ez+px9Aq9g7bVZRYhvCOh1nHBeKoo1sLvZj2k5FUDhgeAjemQoCQ+fEZpRsaJjntWhu0bHsont9JXGZJDPO8JTWLaQ8xG9hdkrSsA2M7/47g9dqFJE5bqS1A6mDuhUckGmlASaRPckwm3LCSlbQlSKio387k/LFTfv4RxenJfSS6mvCu7kObWOSh3zNwXuqjkHfODZA0s1dwuxzGsJCQwgqnSlrWNbCiku4bJYMU5DoQF/mKybrWWLlNTmbYKb9/uvUZnwXXrNxNfhvmXNb1f/SIImpxI00DHHOLqA6wqSK0j5SeBDhPK3DcABznsyGbsMrk8ozbQVDoOHXoK0HenKN+EG4cmb+9m9F5arlgdAB2CaGHzma7RlaY/nOXVwpSwE9nAQEo/kUcgUQ3HvAxzzlBTPKAwVkfGAFJzFKUS7J7I00TdGfDUlxMH4SkGtaECcQk3sEWcRQ01IuD9tcdZt9xwt61s3W2jInHvOW7wp37vw3OaW19pOQbOoYbMg097brGIqlKNLetTNBtXo/FLGZSR+bgV41RQjULmuLcFGMITeOd+yrYUulBvcaVedF01VaP0ydIt7dNY5KDf1YIDqslS0gdsSO3BUNIsCs3UCNDBjPxcG27a5fm58S0DTHbeJEjswu/oMY9twTcNoYKVIYTCANgoizApZiRTEt0HbGVUE62I/spfwfsWcKZ7T+7XGc+jcCTyP3kW6m1zpU3VhPPtD2NDdao9oa4mD3QmX+64xLnEdyS1Y6ryWQdu6C632ICR878JCMpoieFNMhxGKThTsDP3fHRI2xm8vJYHqyQv1CkjmLG+srZ1WLrc4K1c1n8gcKi3fgE6dTHBFPgmyext99ALT48Y5dp4M3qTWQNM9rbfwVlyUiERbJjtF+mEL6h0/uhsoPEJycfbhko5sZzrHib4bqxXLOvvh565B/ZZ5661XS3XJ7wFAtzu4VZAY9RN+oFBTz1xgiG+H62rXM7oQMI0OESp2EwiRG/XosWnkLPKq3aUK6gVql+aNpFVVVCaj2kRDXNL08ZGPtC/QuCUdaZAuCK6iEfCJfoTUA/TUXcBUnbUFrYmQu7J6EohBHbl0T4YpkcN7zXNeEGEP4BFaF7dsd36qob+Y1+1JeG4ns/CWh1Obg613CczWZzxzgyYK1ZnAsqWGuZ66bCNy7kts+HgmXvxF3BxSrp0mfecRUQHxTrXlZKF2ThjrB1lxKguPtCqA7IarO8ShrkJVxg/CHM1O+byzv1iB3LPLBYlPGsuEO7UcRvM+TwgfwsI9vtQKWc0gTMiWrnd13nPkU7xOsv54V0GDq/ibxnxRsNHBTPPMTfJiyV42R03J6au4/7LDkdhHfilKtaEO5AQehJSgRVHk/JO9NcofL44vy6ovC+u7IcjfC4XVe6Ga2G4xiP7+gYAgYAR4DssvG7M2vOLNpR+72ni5btmn7HzO/6EFo/jUpwqgI/YKrWLsKzhEcC6GmF7ySJm00kZaXcjwor8+I2duDGIrTEVCK1ZJV/IuO9llaYf1KeqcRCjZtVsNFKkkt7FMQ6JA2+NuGqZzxJHRVbPW4H2lQ3DQye86+hOES9rKGkRcyrc/60Z8x6eTPTR2vXt7akyL17lubBSyloSBMKsI0Wc3Ef9IZ8N/2BQ4K6aygJ7rAQbNw5f3cemrWwu+DjcdS4+KUQwk+lbsrH6CTCFKeDN1f5qoEIOUwT+eX9uSN6jwEKmHvUgPjcwpt/jHw1s9wxyRrLLaPUaiAI8KjxUngQHWcn+vsuRGWWAThxfnSiCHBElSEsnAYKEHoExzqD30bBTvuHgOOqIKoORWbOXzQXyrgZU7BuJjWy1rVM7V4hRQC4c7QOSNpSrzQs6VzoiUWusNvTyWfL3qT40SJo2XPvdJxACGwwIlMuAHB5toyY33h3EIdsTvzlZU9QoC/bGpdM6tspSSoOfPsBuOoblt7+Vm17W7IV7FQU4qaF3tKnfGdJa9E0/Xrse7o38hu/6LnWlx5r4hGXv/I7zeQjozBTlZvoHg82EHNuG9TnCSZp+WFUhFHaIBT+XwDtK+vyvkyz48AktkbvA6Y22jRUzWqsMdTXohZXkpbVZT5Xgl2uqW1V613oizB8L5nbYZBNMQi1wxxQHNvIzF7BfDZjBq7w3xqJq+lEkJevc97YX7ThKj6Uso1VOgbwqe+4wIwFwx+kInt7KbEOFODI5pwDqH7BQF0UpOlL/DzFDwAEz4QqhScJPSoLvDo4aT8VmUq55hbbpyGQApI9199kGAu42IcuqrGJhkV7Lt1bR8YgsL7vpHUzLEyR+BCS2HdpTdyREuS91Ju6xvm7a3awVRwz29QJ+fRU2jjwPFF2Ye/HL7I0mRqoHQK21iy8Es/nWgeNGgB+CWfIpZ7RVnqxnCdZ1kro67am5fd30ilm43t4oxaxRDs31yZDwIgtxmqy6XdtX2lQpeN4xrN373kl+jQF8TCjOSaRKN49xoWsa5Z/4runKYClE6t77xyGisQrVadaD53I6ZK3Fl4XYBJc5lD8OYs31EPwpCNtDWq1zrcJO0y22dPdck+Q13mZHwOm+YYa/b5JX0hk6OQYdD3DMTQqDsC/td0/WzpHYszFnHN8GFDmZNqU5hyerVG/NAnLVvY01Tu23FHkYc6LwYJeUwDFkRaApyegg6g8XXJAIB8ImIJZEBui0JNbWRNqPPQtgr3qWOMS+lnZ0JRWw565Ayga47Wqedh4NZJRl3QxoaIieReHVcRj+vMQ2davi8MieoG/MCCyoLnKfrFF+7pPcpCIkONMJ8r988+/IgUUbcsYiat11S2HvlAkdmvztATjuMtvV5hx53QQc9pSFZeuS0QR5Kkhc9h0c2sKEH+bCyWnZKO9impCZF/azRChen4Xi2S9cyn8qT3wYKEWbWn6PER2o43cPkINvhLId2WfYqj5X3fb8YV7m2Ro24wEn8b7HVCwZDu9OVCqEOELfNjDdOr8YDSc3hj72FW//s4+7X/Y2R61nYcrVHafGHy7XaC0D9FI0JDXPIBDBGVXt5GJwHgHKnkOG3cZuk9SwcDmX/fvoqspO+G2zvXo3VfA5Zx2Q1BhuudjU9wfbWwbKDscy4i7nevlBpETftCbiks/ptBPojqwye2DxphfNWr0x36TRpJWIR74HRNzUVsH85/WusnaW7ZWfyvyFsf1Sq3gmTdaP7su190qYJupvyGi2ZkNYHtqRcSe87b/I3i+a5xucQA/rG7THcWqZH7J1BUSMUym204IwgRjAeaz8Iji0wB2MQQLzT+DXgon7yXG8m28PhzRC9058MDdQHJMlAPmgiTn1ur88tVA5itZ+Jyg248eFWmAYQferK2q3+0VQ5oy8l9zAERwHo5bD4WxAq6RSu9yCkB5tqyDXXbDMDBJU0fR/Jn/CmvsPg3SR+wrde4Rb6VoGZrCir7EZgnq2pKthTo7y7ZdY+g/E4X+EClVyLXbBoMvdwSlQpyHU/kBdY5U9HcEVFKmSy1ypp+D7m4NO5j5wo3cB9SizXofktfVoPZ4hctvhBg72jElEmUGLqS4ZN/lf0boL4o6A6qPEvStXg8ULrOOjsuhkLdQRXZIdC11gapN/w88Ek+JVoOnsfjsXKHVgVJTuYWN9pI5Ux+GvihDxFVleZn82kCY/x8Vy1M0S6kjPfNV7XfZr3S42rvfK6Wb+pnoI2nCd7x0IX/WurEqz4ITz6xIJcEeconRCmdTrCCZitsDuxEPGB3bDwYstXj2B7UJTNV0pnJ1atS584qxf7ztWnGG3ouWrTwqc4tqYjCguuHKBKvdY01PSPXeaQ0dCJGoJRwsrZVAGU6QB1mIHM6h13YHKJk788zsSzIPsPX24KF8e1Xz34TSz6U0awbrN5AW0JjMBgyHU2sDrGbqYqOYrg494LhkGd35Zz7l1SRZWYo+NED+BprHZiOlVMVtpNkskVT04eD0g7erKDOMPwtkSNsSRZi69adiKGueDiW0nMiDiaMyaoFjw6VtN+oBwrY3YQeytnGkLLTiCprm+7ImF656zZ9yxdrdNHAxBqa3ccmNfhgMo84uM9bRz57TKjLxuE/gEQuLCSMQ/uqvAGSDFeRpDImu7f2QUgXPuOieVTRW+nrOADNZzj/cVS10qDoGAJ1dWXJvMxqdsaADo2YyQtLw/FrxyNYe6TtFp+VJjFPf+o+sZVI0X7Ua69YKNkv/AYVvCvTNefUCMxwhbQ64ZaRy29KTagTjHclOq1LEhzEbo6tJJYwInjyG+oYxA/SdSwAtPwtrMMTNhMvbAqnrNBKCt6fqmaE26Grq8XEMl9F/v8qykMHr+75Vw7hPduJ1dZtJhXDYPz00N9F7ymmYX68pfGPXSQnhedKjziV36OTPQ/N2xGaQ4tfq/1Lo/Zeu6W8BRZ/79eY/ISXjMWazKVtykoz4TzzxniHCqnGrylNOJp60nXzxWw8ZVKtfD2nw4vaUHXUmaJpNcPIC4b0ElKfJ6DQ3C2tRikR9gSEfa7CXTZiS23zF03tBJNE6cEaUB8buMiBrRhlWAt07CRlVWKaoeKuGlr6E7j3XV19pXglT3fV1YHW90cyUo81arOzfN8CLmgbgjiEZxLptSiGWEX3qoA0FuU/6L+ZmnHPZiT8LyovC/yWMu1KB4MfjuRf+0E9BQtoGGDPIj6qHaSMqj98GbQcsUfm5SNbjrSk53ULTNeWCxJoc630t1kQiM3BHSNCvsuQMDrxO/TmophAgVJGxt6C9VQSIX+K0Az1g4U4EhiqBlS1mXjkheo6QKh3XDRE2tnDpCiPZqpRVZlLVOTnXVEVDxpXcsTYz6tzDPkx9yrE3LGZt9YNfalGK3ATzqJvCLvNd99w/i3Um28NXNNl8fFNiX4Sk9NuArVrI9kSMKc17OAERt8uJVqCghK10rnMD219OnHodbLo669aLTT4Ee3HWxcfgqqstmQLpZO63BmSg5Gf++4oy9WS7BkhK+sSwyhUiepJ2D+76ks1puv0mlYfaEnjqBnHcRR7ZxODThtPgmwKGl8lZ4IqpNi4m0sNijyJXAogdZQJdxr7eC16DvsYnunev32nHIsCb/rDwPAzLozZBRBJYCjBZa2im59JPnNId3vtMkOAtK80kpvbml/CBjNc3UhazjDxATJgbOZo7g3aPWZ967dJNjLphgVFU6v8ACb+JzourzvMpAjGzEx6ysl8nuGSHuVNQcAbtV4ObS8Eggic1OyQSEBpEL4bb25Ws/qyRpIRRfS/0itdf6ytUmir7CFFK8yBSoz/SkkxQucW9O9Wx+SopBr4+Zh71z9Sr3447PVln9kQiAEGU+y3x0gJvoL9UHnKt6as2ShWSJ9iyfjY5njSQF23eJdm/0pBN4hAhuGyyWWTZe5Wq6QN1thbfTA980iSoAvvklEDsl7s94v+094WHQJaZGG7VURxtH9ytK1JV8VLAqS+2X8HXArKiQtBNK1JrQpvQXZ7ugPBL6f4CLWOgXFGp3BiuylQUPOOiMq1wpJT7C6yZtjB0VkWi0pgtlfHQISmHM7XQGqUn/ENM4s+iwDvDcDz1ED/GB5FAsK0YfCkbcyrribYSRw5uerhcqJGSVe8HWXdOHXFTHHvUz70F6xPPr2JxYZ9T8C0yevWyxspWuJcvbyDwOWp5GjEQem2R96Tdgijs584jvntw0w2NRRd3RlVhAZEHcNKDBJdmPuYmhjSeN6ES/oS8KnRylCPw2ZnbxlJVQxL9k5KcjgemOleLKZ0kim44V68XTP6ZuhD3PH06AlRSI2jFBygFKmbDbqAHkKw1GcpbMhhH4qMUAJ16GV3RB0HtCG/KzQaeyVl6Fn301Hzg/Te+MSzYt0veeAuJsEAaPOiXyKjx68kyhyAG28NJnSodYZclvhoCit/Z+5Jg6qumlTlAXuefBTLJ7/RAhyaDYwyqyzxlKa1tzs2vK9lujuv4iTNme0Wq01Mu03E6GKtCgVvqUIxjxvpp5IGzKxljtf/RVZmIgFJexJF/N6+TBJW/cO6MT21kL0ES6On5vPlcy/MpStXU1FW/zO36rmtqM6y/ACyg6WabY3HsaNH8N44IY2Q6/A9HdzjlFhuaTrZ75jC4kb6kOqKh7iYPvAASfLB0Lr/5IQr3YYI+2eHcqycW3ou4sYm036kXo0yOrTt3v23k6jSh8LuZu54FA0rSOZfJCDkDM15KzNEwSIDgY9HptuX7s00/hgA/N1vPg6JMWRCfhlbJvnV3eQ9NJpUuEWsHjh8WPuCRea7yhCxuCeZ9Hibcf7Xku1ZMTNI9FHd8E5WGCumwP5opkelqeCF1w69KJfs5UgfeRteXnzL6CT8LR90b8rS9Nv0Af0I/TP159kWydA7RObqEv0V7fQkYI3eGS4COOcRbDbHYhCT8wqeF1n7uhuT6Ad1vJ9FiBknvrPHcUFJJs2gYq6djUvZxXqJlgz4bKpES3dWQDct7oH4mxjcweLEo74qUvunAgSjLaDqtKKsOWgEOgepxTyGp/uM1pabLDvs7r+GKEKrXDWH8CxtNE4JCvEZuH+6vtlvC1LlNN2VY9KqOYCO6+kiCkZ2f2KSVTlLCFg4Mu4wSL9kBNJgVq0YHCdGBjfLRDD0IDUuFESj89BxXvNriVFuJX7JQFZDReAo4cpfH0FKcnMDXtvgCLSwpcx2DuW19AKyF8NBvVXocinoQoSQzmQxNwn7WkDagf9g+HubxswGiaIt1NaiSQ05R6coeNeYpUkklPApfJ0EcrixQuzY3VGaBFLAfXvz3KsyExRvw8w00H38rmhZjFhnsYVY27oAKXLLFc0Jm14/mpO1+6hMdZ1hT3dLSV7K4NJICQMIMQOFJaB/aFerynkL3Mv6H8mvYNeqt4ncAKWJkqcv3r3PMTL1y9/koyr457odavAWE5uafK1nSamdtHgsRAO9R5ANVPeGbV7bujxoCv2879Tb3Ry+G5lXU0gw8hKq+OTgc3H8U4eYkSo0Eaw8FAY5eqP1ms39PAXLsaZOzdtLPc4j2JC/t4VlZ3UcYXkCSWDYsiFAu9dHDrowu9D0tetj39/guvZ0qU3IVztSJevqChL779eDMic/Gcu9v7pBRhFB/EQUZYLYBltO6Hu3WKc1AzyqfnuQOX1HzCRluEkusHA3HMTP9BrvjuIqR/yo0X7F2xuiBudGNnTVrzE9DKihitQS+3tnj95yTdMWigAlZKz0MCsVvQs7ZjAfDLDhMHOTJEBxh9yCLGZSajwtkV7X70WY/tkTMQnXF7LEBU+lSFjbwPKRhs3kZf5gaYXf9nR5fermyxkbpBuVwJt5AtSwljyzzeoljQZ/66Z5GuBKXLZJhfQNydFBWrMrbZcILBT+dQWC3sAgKvegLJj9lTPXlnCIBViNIlnFbdfAT8LrfK/Sbuc5TA18wRY979105l79K7da/vNj2p9Vrz9MChnmttDCOfu40Amc585XFFa4vAyUxYJvGyfYotnrhSo9jimt2rVcJgozmJeWDq/z2s2uL29/s0pjA/o8W3GU4XkWkKGgXxzIatD1he7qL6XkRnoeCuOkatM5EAyk0YujGbBFOE+/tgHTOt3GMwuXqGOJifTfxaoW/CmvfmohWnjLu04sYAwu+FYT4fbW/eL+rpPUrOyKuegr38uiI41K1CVXhcf10SLBpA/7vuf0RNIP/yye2cEgU1HYXzYIqsef5bJI88tBD2EvCSWbNrpfj6pgdJZksKMoWuYiBwVSe8+HRMaWqm6tu50GHFvJZhNUG5Wi6sC5Oi8XQMgWO+VDhNIPn8iFFdImJs2V+Hof8GUM5xKrdAuVDWPOIrcGuKmB54YppOZ6SM1d2uBwo5T7s3gvzXeuDgMs0fCz/tfgOHKcp+dsgkFQQu1u/tdywv8LAbZvfCzZyMQPPZImVz9O0A0QUmbG94WgI+fMFcHBWRU43hdOnqqG3bSRYca7DFxGypg4erA9iJlZmMetby/Z8ZjDYc89QyxhupSnLPuqGzRkoVsQT203BSfKvEPrebJhKKrRUSNXBnZWurhS0v7szVy2IQBerOktQwrnYu18RVCb3CVBkgCQnA0K8J+p3VWywAGRoIlpoMhEIOR8jogCyn+BZrMm4l3b3i8RQQw+tnkjFXEED03DVkWOD4PB/yoXYfUei05QSfr7IlHamnvknHgYeR7U/SYeDNAhnwBX82fgfInKw7EuGQrP5LmFAYIyBqQQnmHl6OLJz96PFfxaHKw3ar+pqj7WbAqjo5hDzw5fXy62DM/UnZLJI4bxfcnDXqQRK2CsCcjhJEoUjxLWNhjeMcxNCVQ5CmGewwL9kVrLETBt/syvNdi8I5k6w1fdNy4/9flI7BssEq6znZ287rXrVw2wi+gDxrBcymDB12qJIq32gFDlDV+aGS5sE8YGsakhWux8Qys6afQaFqEhRAqTlY0hPXmqJ8AG6EN2NGpYQ7PqNpOGOH5STxEYFJOH2YJSpCM92omEV68DYqwmGcbQ="}, NOM = "correction_proportionnalite_exemple.html", CLES = "../../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>

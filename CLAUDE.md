@@ -302,6 +302,13 @@ Exemple : `Archives/MathsIORI/6°/chapitre10 - Les angles/cours_2026-05-06_14h32
 → **Exercices en ligne = toujours une page HTML** (oct. 2026) : si des exercices mis en ligne n'existent qu'en PDF (ou iframe vers un PDF), les refaire en page HTML dans `exercices/` (`Exercices_<Nom>.html` + `Exercices_<Nom>_Correction.html`, sur le modèle de `6°/chapitre03 - Bases de geometrie/exercices/`, figures en SVG), mettre à jour classe-Xe.html, et ranger le PDF d'origine dans `Cours PDF/Chapitre <N> - <Nom>/Exercices/`.
 → Certains chapitres n'ont aucune image statique à coller (tout est en animations interactives, ex. chapitre07 - Les angles) : dans ce cas, rien à générer.
 
+**🔒 Corrections d'évaluations et de devoirs = TOUJOURS CHIFFRÉES** (déc. 2026, règle absolue)
+→ Pourquoi : le site est public (GitHub Pages) ; des élèves ont trouvé les corrections en remplaçant « Sujet » par « Correction » dans l'adresse. Le cadenas et `aPartirDu` cachent seulement le bouton, pas le fichier.
+→ Concerne toute correction de `chapitreXX/evaluation/` et de `<niveau>°/Devoir/`. **Jamais de correction en clair dans le dépôt** (même un instant : l'historique git est public). Les corrections d'exercices restent en clair.
+→ Version en clair (celle qu'on modifie) : `~/Documents/GitHub/Archives/corrections_en_clair/<même chemin>`. Après création ou modification : `CLE_MAITRE_FICHIER=../Archives/corrections_chiffrees_secret/cle_maitre_NE_PAS_PUBLIER.txt python3 outils/corrections_chiffrees.py chiffrer <clair> <fichier du dépôt>` (dans MathsIORI), puis `… cles` pour mettre à jour `cles.json`, et ajouter son code à `Archives/corrections_chiffrees_secret/codes_corrections.txt`. PDF de la correction : depuis la version en clair, jamais publié dans le dépôt.
+→ Mise en ligne automatique : `.github/workflows/publier-corrections.yml` (toutes les 15 min) ajoute dans `cles.json` le code des corrections dont `aPartirDu` est passé ou dont le devoir a `correction: { actif: true }` ; elles s'ouvrent alors sans code. Clé maître = secret GitHub `CLE_MAITRE` (jamais dans le dépôt). Le code d'une correction (`… code <nom.html>`) permet à Anthony de l'ouvrir plus tôt en le donnant aux élèves.
+→ Le nom du fichier sert à calculer le code : deux corrections ne doivent pas avoir le même nom de fichier (éviter `correction.html`).
+
 **Évaluations (dossier `evaluation/`)** (créé sept. 2026)
 → Structure : `MathsIORI/<niveau>°/chapitre<N> - <Nom>/evaluation/Interrogation_<Nom>_Sujet.html` + `..._Correction.html`, sur le modèle de `6°/chapitre01 - Les nombres entiers/evaluation/`.
 → **Sobriété obligatoire** — ne pas ajouter, même par réflexe :

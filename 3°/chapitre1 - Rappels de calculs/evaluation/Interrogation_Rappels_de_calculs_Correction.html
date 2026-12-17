@@ -1,232 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>Interrogation - Rappels de calculs - Correction</title>
 <style>
-  :root{
-    --rouge:#c0392b;
-    --bleu:#2980b9;
-    --bleu-clair:#d4ebf7;
-    --gris:#7f8c8d;
-    --encre:#222;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background:#eef1f4;
-    color:var(--encre);
-    padding:24px 12px;
-  }
-  .page{
-    max-width:800px;
-    margin:0 auto;
-    background:#fff;
-    border-radius:10px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.12);
-    padding:36px 44px 44px;
-  }
-  h1{
-    font-size:1.5em;
-    color:var(--rouge);
-    text-align:center;
-    border-bottom:3px solid var(--rouge);
-    padding-bottom:10px;
-    margin-bottom:4px;
-  }
-  .souschapitre{
-    text-align:center;
-    color:var(--gris);
-    font-size:0.95em;
-    margin-bottom:6px;
-  }
-  .badge-correction{
-    display:block;
-    text-align:center;
-    margin:0 auto 24px;
-    background:var(--rouge);
-    color:#fff;
-    font-weight:bold;
-    letter-spacing:0.06em;
-    width:fit-content;
-    padding:4px 18px;
-    border-radius:20px;
-    font-size:0.85em;
-  }
-  h2.exo{
-    font-size:1.1em;
-    color:var(--bleu);
-    text-decoration:underline;
-    margin:22px 0 12px;
-  }
-  .bareme{
-    float:right;
-    font-weight:normal;
-    text-decoration:none;
-    color:var(--gris);
-    font-size:0.85em;
-  }
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin-bottom:8px;
-    font-size:1.05em;
-  }
-  td{
-    border:1.5px solid #999;
-    padding:10px 14px;
-  }
-  .calc-cell{
-    vertical-align:top;
-    width:50%;
-  }
-  .q{
-    border:1.5px solid #999;
-    padding:10px 14px;
-    font-size:0.92em;
-    vertical-align:top;
-  }
-  .q b{ color:var(--bleu); }
-  .rep{ color:var(--rouge); font-weight:bold; }
-  footer{
-    text-align:center;
-    color:#aaa;
-    font-size:0.75em;
-    margin-top:16px;
-  }
-
-  /* ── Notation mathématique (identique à MathsIORI/styles.css) ── */
-  .frac, .fraction {
-    display: inline-block;
-    margin-left: .15em;
-    margin-right: .15em;
-    vertical-align: middle;
-    text-align: center;
-  }
-  .frac > .num {
-    display: block;
-    padding: 0 .1em;
-    border-bottom: 1px solid black;
-    padding-bottom: 2px;
-  }
-  .frac > .den {
-    display: block;
-    padding: 0 .1em;
-    padding-top: 2px;
-  }
-  .exposant {
-    vertical-align: super;
-    font-size: 0.8em;
-  }
-  .sqrt {
-    position: relative;
-    display: inline-block;
-    border-top: 2px solid black;
-    margin-left: .7em;
-    padding-left: .2em;
-    padding-right: .1em;
-  }
-  .sqrt:before {
-    content: " ";
-    position: absolute;
-    display: inline-block;
-    left: -.65em;
-    height: 56%;
-    width: .6em;
-    border-right: 2px solid black;
-    border-bottom: 2.5px solid black;
-    transform-origin: top right;
-    transform: rotate(55deg) skew(50deg);
-  }
-
-  @media print{
-    @page{ margin:10mm; }
-    body{ background:#fff; padding:0; }
-    .page{ box-shadow:none; border-radius:0; padding:4mm; }
-  }
-  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
-  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
-  .toolbar button:hover{ background:#1f6391; }
-  @media print{ .toolbar{ display:none !important; } }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="page">
-
-  <div class="badge-correction" style="margin-top:0;">CORRECTION</div>
-
-  <h2 class="exo">Exercice n° 1 : racines carrées de carrés parfaits</h2>
-  <table>
-    <tr>
-      <td class="q">1. Calculer :<br>
-        a) <span class="sqrt">64</span> = <span class="rep">8</span> &nbsp;&nbsp;&nbsp;
-        b) <span class="sqrt">100</span> = <span class="rep">10</span> &nbsp;&nbsp;&nbsp;
-        c) <span class="sqrt">1</span> = <span class="rep">1</span> &nbsp;&nbsp;&nbsp;
-        d) <span class="sqrt">81</span> = <span class="rep">9</span>
-      </td>
-    </tr>
-    <tr>
-      <td class="q">2. Encadrer par deux entiers consécutifs :<br>
-        36 &lt; 40 &lt; 49 donc 6<span class="exposant">2</span> &lt; 40 &lt; 7<span class="exposant">2</span> donc <span class="rep">6 &lt; <span class="sqrt">40</span> &lt; 7</span>
-      </td>
-    </tr>
-  </table>
-
-  <h2 class="exo">Exercice n° 2 : puissances</h2>
-  <table>
-    <tr>
-      <td class="q">1. Écrire à l'aide d'une seule puissance :<br>
-        a) 4<span class="exposant">3</span> &times; 4<span class="exposant">5</span> = <span class="rep">4<span class="exposant">8</span></span> &nbsp;&nbsp;&nbsp;
-        b) <span class="frac"><span class="num">9<span class="exposant">8</span></span><span class="den">9<span class="exposant">3</span></span></span> = <span class="rep">9<span class="exposant">5</span></span> &nbsp;&nbsp;&nbsp;
-        c) (2<span class="exposant">3</span>)<span class="exposant">4</span> = <span class="rep">2<span class="exposant">12</span></span>
-      </td>
-    </tr>
-    <tr>
-      <td class="q">2. Calculer (donner la valeur numérique) :<br>
-        a) 3<span class="exposant">2</span> = <span class="rep">9</span> &nbsp;&nbsp;&nbsp;
-        b) 2<span class="exposant">4</span> = <span class="rep">16</span> &nbsp;&nbsp;&nbsp;
-        c) 5<span class="exposant">0</span> = <span class="rep">1</span>
-      </td>
-    </tr>
-  </table>
-
-  <h2 class="exo">Exercice n° 3 : calculs avec des fractions</h2>
-  <table>
-    <tr>
-      <td class="calc-cell">
-        <i>A</i> = <span class="frac"><span class="num">5</span><span class="den">6</span></span> + <span class="frac"><span class="num">1</span><span class="den">3</span></span>
-        = <span class="frac"><span class="num">5</span><span class="den">6</span></span> + <span class="frac"><span class="num">2</span><span class="den">6</span></span>
-        = <span class="rep"><span class="frac"><span class="num">7</span><span class="den">6</span></span></span>
-      </td>
-      <td class="calc-cell">
-        <i>B</i> = <span class="frac"><span class="num">2</span><span class="den">3</span></span> &times; <span class="frac"><span class="num">9</span><span class="den">8</span></span>
-        = <span class="frac"><span class="num">18</span><span class="den">24</span></span>
-        = <span class="rep"><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>
-      </td>
-    </tr>
-    <tr>
-      <td class="calc-cell" colspan="2">
-        <i>C</i> = <span class="frac"><span class="num">5</span><span class="den">6</span></span> &divide; <span class="frac"><span class="num">10</span><span class="den">3</span></span>
-        = <span class="frac"><span class="num">5</span><span class="den">6</span></span> &times; <span class="frac"><span class="num">3</span><span class="den">10</span></span>
-        = <span class="frac"><span class="num">15</span><span class="den">60</span></span>
-        = <span class="rep"><span class="frac"><span class="num">1</span><span class="den">4</span></span></span>
-      </td>
-    </tr>
-    <tr>
-      <td class="calc-cell" colspan="2">
-        <i>D</i> = (<span class="frac"><span class="num">&minus;2</span><span class="den">7</span></span> &minus; <span class="frac"><span class="num">&minus;4</span><span class="den">21</span></span>) &divide; (<span class="frac"><span class="num">3</span><span class="den">2</span></span> + <span class="frac"><span class="num">1</span><span class="den">2</span></span> &times; <span class="frac"><span class="num">7</span><span class="den">&minus;9</span></span>)<br><br>
-        <i>D</i> = (<span class="frac"><span class="num">&minus;6</span><span class="den">21</span></span> + <span class="frac"><span class="num">4</span><span class="den">21</span></span>) &divide; (<span class="frac"><span class="num">27</span><span class="den">18</span></span> &minus; <span class="frac"><span class="num">7</span><span class="den">18</span></span>)<br><br>
-        <i>D</i> = <span class="frac"><span class="num">&minus;2</span><span class="den">21</span></span> &divide; <span class="frac"><span class="num">20</span><span class="den">18</span></span>
-        = <span class="frac"><span class="num">&minus;2</span><span class="den">21</span></span> &times; <span class="frac"><span class="num">18</span><span class="den">20</span></span>
-        = <span class="frac"><span class="num">&minus;36</span><span class="den">420</span></span>
-        = <span class="rep"><span class="frac"><span class="num">&minus;3</span><span class="den">35</span></span></span>
-      </td>
-    </tr>
-  </table>
-
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
 </div>
-<script src="../../../impression.js"></script>
+<script>
+(function () {
+  var D = {"s": "4UJeTHR7qcDj9Sc9CWO/tg==", "i": "ZmsiKgN7qbtRrrIW", "n": 150000, "c": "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"}, NOM = "Interrogation_Rappels_de_calculs_Correction.html", CLES = "../../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>

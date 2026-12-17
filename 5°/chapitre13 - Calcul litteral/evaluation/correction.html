@@ -1,273 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>Correction – Calcul Littéral – 5ème</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; font-size: 14px; padding: 20px 30px; color: #111; }
-
-  .titre {
-    text-align: center;
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: underline;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    letter-spacing: 1px;
-  }
-
-  .exercice { margin-bottom: 18px; }
-
-  .ex-titre {
-    font-weight: bold;
-    text-decoration: underline;
-    margin-bottom: 8px;
-    font-size: 14px;
-  }
-
-  /* Bloc de correction d'une question */
-  .q { margin-bottom: 10px; }
-  .q-label { font-weight: bold; margin-bottom: 3px; }
-
-  /* Lignes de calcul */
-  .calc {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    margin-left: 20px;
-  }
-  .calc .ligne {
-    line-height: 1.8;
-  }
-  /* Ligne avec commentaire discret */
-  .calc .ligne .com {
-    color: #777;
-    font-size: 12px;
-    margin-left: 12px;
-  }
-  /* Résultat encadré */
-  .calc .res {
-    display: inline-block;
-    border: 1.5px solid #111;
-    padding: 1px 8px;
-    margin-top: 2px;
-    font-weight: bold;
-  }
-
-  /* Vrai / Faux */
-  .vrai  { color: #1a7a1a; font-weight: bold; }
-  .faux  { color: #b00000; font-weight: bold; }
-
-  .sep { border: none; border-top: 1px dashed #ccc; margin: 14px 0; }
-
-  /* Programmes de calcul avec flèches */
-  .programmes-fleches {
-    display: flex;
-    gap: 60px;
-    justify-content: center;
-    margin: 12px 0;
-  }
-  .prog-titre {
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 6px;
-    font-size: 13px;
-  }
-  .programme-calcul {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-  .etape-calcul {
-    border: 1px solid #555;
-    border-radius: 4px;
-    padding: 3px 14px;
-    font-size: 13px;
-    background: #f9f9f9;
-    min-width: 60px;
-    text-align: center;
-  }
-  .fleche-calcul {
-    color: #2ecc71;
-    font-weight: bold;
-    font-size: 0.85em;
-  }
-
-  @media print {
-    body { padding: 10px 15px; }
-  }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
-
-<div class="titre">Correction – Test : Calcul Littéral</div>
-
-<!-- ======= EXERCICE 1 ======= -->
-<div class="exercice">
-  <div class="ex-titre">Exercice 1 – Réduire des expressions</div>
-
-  <div class="q">
-    <div class="q-label">a)</div>
-    <div class="calc">
-      <div class="ligne">A = 3𝑥 + 5 + 2𝑥 − 1</div>
-      <div class="ligne"><span class="res">A = 5𝑥 + 4</span></div>
-    </div>
-  </div>
-
-  <div class="q">
-    <div class="q-label">b)</div>
-    <div class="calc">
-      <div class="ligne">B = 7𝑎 − 3𝑏 + 2𝑎 + 8𝑏 − 5</div>
-      <div class="ligne"><span class="res">B = 9𝑎 + 5𝑏 − 5</span></div>
-    </div>
-  </div>
-
-  <div class="q">
-    <div class="q-label">c)</div>
-    <div class="calc">
-      <div class="ligne">C = 4𝑥² + 3𝑥 − 𝑥² + 2 − 𝑥</div>
-      <div class="ligne"><span class="res">C = 3𝑥² + 2𝑥 + 2</span></div>
-    </div>
-  </div>
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
 </div>
-
-<hr class="sep">
-
-<!-- ======= EXERCICE 2 ======= -->
-<div class="exercice">
-  <div class="ex-titre">Exercice 2</div>
-
-  <div class="q">
-    <div class="q-label">1.</div>
-    <div class="calc">
-      <div class="ligne">P<sub>carré</sub> = 4 × 𝑥</div>
-      <div class="ligne"><span class="res">P<sub>carré</sub> = 4𝑥</span></div>
-    </div>
-  </div>
-
-  <div class="q">
-    <div class="q-label">2.</div>
-    <div class="calc">
-      <div class="ligne">P<sub>rect</sub> = 2 × 𝑦 + 2 × (𝑦 + 4)</div>
-      <div class="ligne">P<sub>rect</sub> = 2𝑦 + 2𝑦 + 2 × 4</div>
-      <div class="ligne">P<sub>rect</sub> = 2𝑦 + 2𝑦 + 8</div>
-      <div class="ligne"><span class="res">P<sub>rect</sub> = 4𝑦 + 8</span></div>
-    </div>
-  </div>
-
-  <div class="q">
-    <div class="q-label">3.</div>
-    <div class="calc">
-      <div class="ligne">P<sub>carré</sub> = 4 × 3 = 12</div>
-      <div class="ligne">P<sub>rect</sub> = 4 × 1 + 8 = 12</div>
-      <div class="ligne"><span class="res">Les deux périmètres sont égaux (12 unités).</span></div>
-    </div>
-  </div>
-</div>
-
-<hr class="sep">
-
-<!-- ======= EXERCICE 3 ======= -->
-<div class="exercice">
-  <div class="ex-titre">Exercice 3</div>
-
-  <div class="q">
-    <div class="q-label">1. pour 𝑡 = 4 :</div>
-    <div class="calc">
-      <div class="ligne">Membre gauche : 3 + 4 = 7</div>
-      <div class="ligne">Membre droit : 2 × 4 + 7 = 15</div>
-      <div class="ligne">7 ≠ 15 → <span class="faux">FAUSSE</span></div>
-    </div>
-  </div>
-
-  <div class="q">
-    <div class="q-label">2. pour 𝑡 = 2 :</div>
-    <div class="calc">
-      <div class="ligne">Membre gauche : 4 × (2 − 1) = 4 × 1 = 4</div>
-      <div class="ligne">Membre droit : 2² = 4</div>
-      <div class="ligne">4 = 4 → <span class="vrai">VRAIE</span></div>
-    </div>
-  </div>
-</div>
-
-<hr class="sep">
-
-<!-- ======= EXERCICE 4 ======= -->
-<div class="exercice">
-  <div class="ex-titre">Exercice 4</div>
-
-  <div class="q">
-    <div class="q-label">A</div>
-    <div class="calc">
-      <div class="ligne">A = 𝑠(s + 2)</div>
-      <div class="ligne">A = 𝑠 × 𝑠 + 𝑠 × 2</div>
-      <div class="ligne"><span class="res">A = 𝑠² + 2s</span></div>
-    </div>
-  </div>
-
-  <div class="q">
-    <div class="q-label">B</div>
-    <div class="calc">
-      <div class="ligne">B = 4 + 3(2𝑦 − 5)</div>
-      <div class="ligne">B = 4 + 3 × 2𝑦 + 3 × (−5)</div>
-      <div class="ligne">B = 4 + 6𝑦 − 15</div>
-      <div class="ligne"><span class="res">B = 6𝑦 − 11</span></div>
-    </div>
-  </div>
-
-  <div class="q">
-    <div class="q-label">C</div>
-    <div class="calc">
-      <div class="ligne">C = 3,5(2 − 𝑏) + 8,2</div>
-      <div class="ligne">C = 3,5 × 2 − 3,5 × 𝑏 + 8,2</div>
-      <div class="ligne">C = 7 − 3,5𝑏 + 8,2</div>
-      <div class="ligne"><span class="res">C = −3,5𝑏 + 15,2</span></div>
-    </div>
-  </div>
-</div>
-
-<hr class="sep">
-
-<!-- ======= EXERCICE 5 ======= -->
-<div class="exercice">
-  <div class="ex-titre">Exercice 5</div>
-
-  <div class="q">
-    <div class="calc">
-      <div class="ligne">Contre-exemple avec 𝑛 = 10 :</div>
-    </div>
-
-    <div class="programmes-fleches">
-      <div>
-        <div class="prog-titre">Programme de Nour</div>
-        <div class="programme-calcul">
-          <div class="etape-calcul">10</div>
-          <div class="fleche-calcul">↓ Multiplier par 5</div>
-          <div class="etape-calcul">50</div>
-          <div class="fleche-calcul">↓ Soustraire 20</div>
-          <div class="etape-calcul"><strong>30</strong></div>
-        </div>
-      </div>
-      <div>
-        <div class="prog-titre">Programme de Flore</div>
-        <div class="programme-calcul">
-          <div class="etape-calcul">10</div>
-          <div class="fleche-calcul">↓ Soustraire 4</div>
-          <div class="etape-calcul">6</div>
-          <div class="fleche-calcul">↓ Multiplier par 10</div>
-          <div class="etape-calcul"><strong>60</strong></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="calc" style="margin-top:8px;">
-      <div class="ligne">30 ≠ 60</div>
-      <div class="ligne"><span class="res"><span class="faux">Non</span>, ce n'est pas toujours vrai. Le contre-exemple 𝑛 = 10 le prouve.</span></div>
-    </div>
-  </div>
-</div>
-
+<script>
+(function () {
+  var D = {"s": "sFZvT6HXcninRWulxVTVkg==", "i": "Z7folt8aCieWexpZ", "n": 150000, "c": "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"}, NOM = "correction.html", CLES = "../../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>

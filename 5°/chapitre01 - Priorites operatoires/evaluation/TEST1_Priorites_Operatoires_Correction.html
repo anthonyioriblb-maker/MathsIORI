@@ -1,149 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-correction-chiffree>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>TEST 1 - Priorités opératoires - Correction</title>
 <style>
-  :root{
-    --rouge:#c0392b;
-    --bleu:#2980b9;
-    --bleu-clair:#d4ebf7;
-    --vert:#27ae60;
-    --vert-clair:#e8f8f0;
-    --gris:#7f8c8d;
-    --encre:#222;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background:#eef1f4;
-    color:var(--encre);
-    padding:24px 12px;
-  }
-  .page{
-    max-width:800px;
-    margin:0 auto;
-    background:#fff;
-    border-radius:10px;
-    box-shadow:0 8px 24px rgba(0,0,0,0.12);
-    padding:36px 44px 44px;
-  }
-  h1{
-    font-size:1.5em;
-    color:var(--rouge);
-    text-align:center;
-    border-bottom:3px solid var(--rouge);
-    padding-bottom:10px;
-    margin-bottom:4px;
-  }
-  .souschapitre{
-    text-align:center;
-    color:var(--gris);
-    font-size:0.95em;
-    margin-bottom:6px;
-  }
-  .badge-correction{
-    display:block;
-    text-align:center;
-    margin:0 auto 26px;
-    background:var(--rouge);
-    color:#fff;
-    font-weight:bold;
-    letter-spacing:0.06em;
-    width:fit-content;
-    padding:4px 18px;
-    border-radius:20px;
-    font-size:0.85em;
-  }
-
-  .expr{
-    background:var(--bleu-clair);
-    border-left:6px solid var(--bleu);
-    border-radius:8px;
-    padding:14px 22px;
-    margin:0 0 12px;
-    font-family:'Cambria Math','Latin Modern Math',serif;
-    font-size:1.2em;
-  }
-
-  .etapes{
-    background:var(--vert-clair);
-    border-left:6px solid var(--vert);
-    border-radius:8px;
-    padding:16px 24px;
-    margin:0 0 28px;
-    font-family:'Cambria Math','Latin Modern Math',serif;
-    font-size:1.15em;
-    line-height:2.1;
-  }
-  .etapes .ligne{ display:block; }
-  .op{ text-decoration:underline; text-decoration-thickness:2px; }
-  .resultat{ font-weight:bold; }
-
-  footer{
-    text-align:center;
-    color:#aaa;
-    font-size:0.75em;
-    margin-top:10px;
-  }
-
-  @media print{
-    @page{ margin:10mm; }
-    body{ background:#fff; padding:0; }
-    .page{ box-shadow:none; border-radius:0; padding:4mm; }
-  }
-  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
-  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:#2980b9; color:#fff; cursor:pointer; }
-  .toolbar button:hover{ background:#1f6391; }
-  @media print{ .toolbar{ display:none !important; } }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; }
+  .boite { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); padding: 30px 34px;
+           max-width: 360px; width: 90%; text-align: center; display: none; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #555; font-size: 14px; margin: 0 0 18px; }
+  input { font-size: 20px; letter-spacing: 3px; text-align: center; text-transform: uppercase; width: 100%;
+          box-sizing: border-box; padding: 10px; border: 2px solid #ccd; border-radius: 8px; }
+  button { margin-top: 12px; width: 100%; padding: 11px; font-size: 16px; border: none; border-radius: 8px;
+           background: #3b5bdb; color: #fff; cursor: pointer; }
+  .erreur { color: #c0392b; font-size: 14px; margin-top: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="page">
-
-  <h1>Chapitre 1 &mdash; Priorités opératoires</h1>
-  <div class="souschapitre">TEST 1 &middot; 5<sup>ème</sup></div>
-  <div class="badge-correction">CORRECTION</div>
-
-  <div class="expr">A&nbsp;=&nbsp;2&nbsp;&minus;&nbsp;6&nbsp;:&nbsp;3&nbsp;+&nbsp;3&nbsp;&times;&nbsp;4&nbsp;+&nbsp;1</div>
-  <div class="etapes">
-    <span class="ligne">A&nbsp;=&nbsp;2&nbsp;&minus;&nbsp;<span class="op">6&nbsp;:&nbsp;3</span>&nbsp;+&nbsp;3&nbsp;&times;&nbsp;4&nbsp;+&nbsp;1</span>
-    <span class="ligne">A&nbsp;=&nbsp;2&nbsp;&minus;&nbsp;2&nbsp;+&nbsp;<span class="op">3&nbsp;&times;&nbsp;4</span>&nbsp;+&nbsp;1</span>
-    <span class="ligne">A&nbsp;=&nbsp;<span class="op">2&nbsp;&minus;&nbsp;2</span>&nbsp;+&nbsp;12&nbsp;+&nbsp;1</span>
-    <span class="ligne">A&nbsp;=&nbsp;<span class="op">0&nbsp;+&nbsp;12</span>&nbsp;+&nbsp;1</span>
-    <span class="ligne">A&nbsp;=&nbsp;<span class="op">12&nbsp;+&nbsp;1</span></span>
-    <span class="ligne resultat">A&nbsp;=&nbsp;13</span>
-  </div>
-
-  <div class="expr">B&nbsp;=&nbsp;30&nbsp;+&nbsp;4&nbsp;&times;&nbsp;(2&nbsp;+&nbsp;6)</div>
-  <div class="etapes">
-    <span class="ligne">B&nbsp;=&nbsp;30&nbsp;+&nbsp;4&nbsp;&times;&nbsp;<span class="op">(2&nbsp;+&nbsp;6)</span></span>
-    <span class="ligne">B&nbsp;=&nbsp;30&nbsp;+&nbsp;<span class="op">4&nbsp;&times;&nbsp;8</span></span>
-    <span class="ligne">B&nbsp;=&nbsp;<span class="op">30&nbsp;+&nbsp;32</span></span>
-    <span class="ligne resultat">B&nbsp;=&nbsp;62</span>
-  </div>
-
-  <div class="expr">C&nbsp;=&nbsp;4&nbsp;&times;&nbsp;[&nbsp;(18&nbsp;+&nbsp;5)&nbsp;&minus;&nbsp;2&nbsp;]</div>
-  <div class="etapes">
-    <span class="ligne">C&nbsp;=&nbsp;4&nbsp;&times;&nbsp;[&nbsp;<span class="op">(18&nbsp;+&nbsp;5)</span>&nbsp;&minus;&nbsp;2&nbsp;]</span>
-    <span class="ligne">C&nbsp;=&nbsp;4&nbsp;&times;&nbsp;<span class="op">[&nbsp;23&nbsp;&minus;&nbsp;2&nbsp;]</span></span>
-    <span class="ligne">C&nbsp;=&nbsp;<span class="op">4&nbsp;&times;&nbsp;21</span></span>
-    <span class="ligne resultat">C&nbsp;=&nbsp;84</span>
-  </div>
-
-  <div class="expr">D&nbsp;=&nbsp;(2,5&nbsp;&times;&nbsp;3)&nbsp;+&nbsp;5&nbsp;&times;&nbsp;(9,7&nbsp;&minus;&nbsp;4,2)</div>
-  <div class="etapes">
-    <span class="ligne">D&nbsp;=&nbsp;<span class="op">(2,5&nbsp;&times;&nbsp;3)</span>&nbsp;+&nbsp;5&nbsp;&times;&nbsp;(9,7&nbsp;&minus;&nbsp;4,2)</span>
-    <span class="ligne">D&nbsp;=&nbsp;7,5&nbsp;+&nbsp;5&nbsp;&times;&nbsp;<span class="op">(9,7&nbsp;&minus;&nbsp;4,2)</span></span>
-    <span class="ligne">D&nbsp;=&nbsp;7,5&nbsp;+&nbsp;<span class="op">5&nbsp;&times;&nbsp;5,5</span></span>
-    <span class="ligne">D&nbsp;=&nbsp;<span class="op">7,5&nbsp;+&nbsp;27,5</span></span>
-    <span class="ligne resultat">D&nbsp;=&nbsp;35</span>
-  </div>
-
-  <footer>Collège Montmorency &mdash; M. Iori</footer>
+<div class="boite" id="boite">
+  <h1>🔒 Correction pas encore disponible</h1>
+  <p>Elle s'ouvrira automatiquement à la date prévue.<br>Si ton professeur t'a donné le code, tape-le ici.</p>
+  <form id="f"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+  <button type="submit">Ouvrir</button></form>
+  <div class="erreur" id="err"></div>
 </div>
-<script src="../../../impression.js"></script>
+<script>
+(function () {
+  var D = {"s": "FnvbmrpEXDDudba0KanslA==", "i": "VlhRlyN6LzIC5bKD", "n": 150000, "c": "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"}, NOM = "TEST1_Priorites_Operatoires_Correction.html", CLES = "../../../cles.json";
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  async function ouvrir(c) {
+    c = String(c).toUpperCase().replace(/\s+/g, '');
+    var k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.s), iterations: D.n, hash: 'SHA-256' },
+                                         k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.i) }, k, b64(D.c));
+    var h = new TextDecoder().decode(t);
+    document.open(); document.write(h); document.close();
+  }
+  function formulaire() {
+    document.getElementById('boite').style.display = 'block';
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('code').value;
+      ouvrir(v).catch(function () { document.getElementById('err').textContent = 'Code incorrect.'; });
+    };
+  }
+  if (!window.crypto || !crypto.subtle) { formulaire(); document.getElementById('err').textContent = 'Navigateur trop ancien pour ouvrir la correction.'; return; }
+  fetch(CLES + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (k) { if (k[NOM]) return ouvrir(k[NOM]); formulaire(); })
+    .catch(formulaire);
+})();
+</script>
 </body>
 </html>
