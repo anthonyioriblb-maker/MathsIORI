@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activité : nos cartables sont-ils trop lourds ? — coup de pouce</title>
+    <link rel="stylesheet" href="../../../styles.css">
+    <style>
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.carte { border: 1.5px dashed #888; padding: 10px 12px; min-height: 150px; break-inside: avoid; page-break-inside: avoid; line-height: 1.6; }
+.num-carte { font-weight: bold; font-size: 1.15em; color: #c0392b; margin-bottom: 4px; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 2px; }
+.frac .num { border-bottom:1.5px solid currentColor; padding:0 3px; } .frac .den { padding:0 3px; }
+@media print { @page { margin: 10mm; } body { background: #fff; padding: 0; font-size: 11.5pt; } .home-button{display:none !important;} }
+</style>
+</head>
+<body>
+    <a href="../cours.html" class="home-button" style="margin: 20px;">← Retour au cours</a>
+    <div class="grille"><div class="carte"><div class="num-carte">Question 2</div><div>10 % d'un nombre, c'est ce nombre divisé par 10.<br>Exemple : 10 % de 50 kg, c'est 50 ÷ 10 = 5 kg.</div></div><div class="carte"><div class="num-carte">Question 3</div><div>Compare la masse du cartable avec le nombre de la 4<sup>e</sup> colonne.<br>Le cartable est trop lourd s'il est <strong>plus grand</strong>.</div></div><div class="carte"><div class="num-carte">Question 5</div><div>Compare 4,5 kg et 10 % de 45 kg. « Dépasser » veut dire « être plus grand que ».</div></div><div class="carte"><div class="num-carte">Question 7</div><div>La fraction s'écrit : <span class="frac"><span class="num">nombre d'élèves concernés</span><span class="den">nombre total d'élèves</span></span></div></div><div class="carte"><div class="num-carte">Question 8</div><div>Pour l'écriture décimale, divise le numérateur par le dénominateur.<br>Pour le pourcentage, écris la fraction avec le dénominateur 100.</div></div><div class="carte"><div class="num-carte">Question 9</div><div>Un cartable de 4,0 kg va dans le groupe « 4 à 5 kg ».<br>Vérifie que le total fait bien 25.</div></div><div class="carte"><div class="num-carte">Question 10</div><div>Chaque barre a pour hauteur l'effectif du groupe. Sur l'axe vertical, un carreau vaut 1 élève.</div></div><div class="carte"><div class="num-carte">Question 12</div><div>Les deux classes n'ont pas le même nombre d'élèves : compare les pourcentages, pas les nombres d'élèves.</div></div><div class="carte"><div class="num-carte">Question 13</div><div>Moyenne = somme de toutes les masses ÷ nombre de cartables.</div></div></div>
+    <script src="../../../impression.js"></script>
+</body>
+</html>
