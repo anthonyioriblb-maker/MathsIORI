@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DM pixel art de Noël - Sujet</title>
+<style>
+  :root{ --bleu:#2980b9; --vert:#1e8449; --encre:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#eef1f4; color:var(--encre); padding:24px 12px; }
+  .page{ max-width:800px; margin:0 auto; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); padding:32px 44px 40px; }
+  .entete{ border:2px solid #333; border-radius:8px; padding:12px 16px; line-height:2; margin-bottom:14px; font-size:0.95em; }
+  .entete .ligne{ display:inline-block; min-width:60px; border-bottom:1px solid #333; margin-left:4px; }
+  .titre{ text-align:center; font-weight:bold; font-size:1.2em; margin-bottom:10px; }
+  .consigne{ margin:6px 0 4px; line-height:1.5; }
+  h2.exo{ font-size:1.05em; color:var(--bleu); margin:18px 0 6px; font-weight:normal; }
+  h2.exo span{ text-decoration:underline; font-weight:bold; }
+  .grille2{ display:grid; grid-template-columns:1fr 1fr; gap:8px 40px; margin:6px 0 6px 22px; font-size:1.08em; }
+  .grille1{ display:grid; grid-template-columns:1fr; gap:8px; margin:6px 0 6px 22px; font-size:1.08em; }
+  table.rep{ border-collapse:collapse; margin:8px auto; font-size:1em; }
+  table.rep th, table.rep td{ border:1px solid #333; padding:4px 6px; text-align:center; min-width:62px; height:34px; }
+  table.rep th{ background:#eef3f8; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  table.rep td.c{ font-size:.85em; }
+  table.code{ border-collapse:collapse; margin:8px auto; }
+  table.code th, table.code td{ border:1px solid #333; padding:4px 5px; text-align:center; font-size:.92em; }
+  table.code th{ background:#eef3f8; font-weight:bold; min-width:38px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .note{ text-align:center; font-size:.95em; margin:4px 0 10px; }
+  table.pix{ border-collapse:collapse; margin:10px auto 0; }
+  table.pix td{ width:8.6mm; height:8.6mm; border:1px solid #555; text-align:center; vertical-align:middle; font-size:13px; color:#333; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .cor-calc{ display:grid; grid-template-columns:1fr 1fr; gap:10px 30px; margin:6px 0 6px 10px; }
+  .cor-calc .bloc{ break-inside:avoid; line-height:1.55; }
+  .cor-calc.un{ grid-template-columns:1fr; }
+  .ul{ text-decoration:underline; text-decoration-color:red; text-decoration-thickness:2px; text-underline-offset:3px; }
+  .resu{ color:var(--vert); font-weight:bold; }
+  .toolbar{ max-width:800px; margin:0 auto 12px; text-align:center; }
+  .toolbar button{ font-size:1em; padding:10px 22px; border:none; border-radius:6px; background:var(--bleu); color:#fff; cursor:pointer; }
+  .toolbar button:hover{ background:#1f6391; }
+  .p2{ margin-top:26px; }
+  @media print{
+    .toolbar{ display:none; }
+    @page{ margin:14mm 10mm; }
+    body{ background:#fff; padding:0; font-size:13.5px; }
+    .page{ box-shadow:none; border-radius:0; padding:4mm; }
+    h2.exo{ margin:10px 0 4px; break-after:avoid; }
+    table, .bloc{ break-inside:avoid; }
+    .p2{ break-before:page; margin-top:0; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="page">
+<div class="entete">
+    Nom &ndash; Prénom : <span class="ligne" style="min-width:300px;"></span>
+    &nbsp;&nbsp; Classe : <span class="ligne" style="min-width:70px;"></span>
+  </div>
+<div class="titre">Devoir maison de mathématiques</div><p class="consigne">Effectuer les calculs suivants sur la copie en détaillant les étapes, puis reporter chaque résultat et sa couleur dans le tableau.</p><h2 class="exo"><span>Partie 1 :</span> Additions et soustractions</h2><div class="grille2"><div>A = (−7) + (+3)</div><div>B = (−2,5) + (−4,5)</div><div>C = (+6) − (+11)</div><div>D = (−8) − (−10)</div><div>E = (+3,5) − (−5,5)</div><div>F = (−1,2) + (+1,2)</div></div><h2 class="exo"><span>Partie 2 :</span> Enchaînements d’opérations</h2><div class="grille1"><div>G = (−5) + (+8) − (−3) + (−9)</div><div>H = (+4) − (+7) + (−4) − (−12)</div><div>I = (−6) − (+2) + (+6) + (−3) − (−4)</div><div>J = 13 − 21 + 5 − 8</div><div>K = −2,5 + 7 − 4,5 + 10 − 3</div></div><h2 class="exo"><span>Partie 3 :</span> Priorités opératoires</h2><div class="grille2"><div>L = 15 − 3 × 7</div><div>M = −9 + 36 ÷ 3</div><div>N = 3 × 2 − (4 − (−4))</div><div>O = −17 + 3 × (8 − 5)</div><div>P = 18 ÷ 3 − 5 × 2 + 8</div></div><h2 class="exo"><span>Résultats :</span></h2><table class="rep"><tr><th>Lettre</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr><tr><th>Résultat</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Couleur</th><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr></table><table class="rep"><tr><th>Lettre</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th><th>N</th><th>O</th><th>P</th></tr><tr><th>Résultat</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Couleur</th><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr></table><div class="p2"><h2 class="exo"><span>Couleurs :</span></h2><table class="code"><tr><th>Résultat</th><th>Couleur</th><th style="width:14px;border:none;background:none"></th><th>Résultat</th><th>Couleur</th></tr><tr><td>−11</td><td>marron</td><td style='border:none'></td><td>−1</td><td>violet</td></tr><tr><td>−8</td><td>violet</td><td style='border:none'></td><td>0</td><td>marron</td></tr><tr><td>−7</td><td>vert</td><td style='border:none'></td><td>2</td><td>rouge</td></tr><tr><td>−6</td><td>rouge</td><td style='border:none'></td><td>3</td><td>blanc (ne pas colorier)</td></tr><tr><td>−5</td><td>jaune</td><td style='border:none'></td><td>4</td><td>vert</td></tr><tr><td>−4</td><td>blanc (ne pas colorier)</td><td style='border:none'></td><td>5</td><td>blanc (ne pas colorier)</td></tr><tr><td>−3</td><td>vert</td><td style='border:none'></td><td>7</td><td>jaune</td></tr><tr><td>−2</td><td>bleu</td><td style='border:none'></td><td>9</td><td>bleu</td></tr></table><p class="note">Un résultat absent de ce tableau signale une erreur de calcul.</p><p class="consigne">Colorier chaque case de la grille avec la couleur obtenue pour sa lettre.</p><table class="pix"><tr><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td>M</td><td>A</td><td>C</td><td>M</td><td>H</td><td>H</td><td>A</td><td>H</td><td>A</td><td>H</td></tr><tr><td>M</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td>C</td><td>K</td><td>C</td><td>A</td><td>A</td><td>H</td><td>H</td><td>H</td><td>A</td></tr><tr><td>A</td><td>H</td><td>M</td><td>M</td><td>H</td><td>M</td><td>K</td><td>H</td><td>C</td><td>H</td><td>A</td><td>A</td><td>A</td><td>H</td><td>M</td></tr><tr><td>M</td><td>A</td><td>H</td><td>M</td><td>M</td><td>M</td><td>H</td><td>P</td><td>H</td><td>M</td><td>M</td><td>A</td><td>A</td><td>A</td><td>A</td></tr><tr><td>H</td><td>M</td><td>M</td><td>M</td><td>M</td><td>M</td><td>B</td><td>P</td><td>B</td><td>A</td><td>M</td><td>M</td><td>H</td><td>A</td><td>M</td></tr><tr><td>A</td><td>M</td><td>M</td><td>M</td><td>A</td><td>G</td><td>D</td><td>G</td><td>B</td><td>B</td><td>H</td><td>A</td><td>M</td><td>H</td><td>M</td></tr><tr><td>H</td><td>M</td><td>A</td><td>H</td><td>G</td><td>P</td><td>G</td><td>P</td><td>B</td><td>E</td><td>B</td><td>A</td><td>M</td><td>A</td><td>A</td></tr><tr><td>A</td><td>H</td><td>A</td><td>A</td><td>H</td><td>B</td><td>P</td><td>P</td><td>P</td><td>P</td><td>A</td><td>H</td><td>M</td><td>H</td><td>A</td></tr><tr><td>M</td><td>M</td><td>H</td><td>A</td><td>B</td><td>G</td><td>P</td><td>L</td><td>P</td><td>P</td><td>B</td><td>M</td><td>H</td><td>A</td><td>M</td></tr><tr><td>A</td><td>A</td><td>A</td><td>G</td><td>N</td><td>B</td><td>P</td><td>G</td><td>B</td><td>G</td><td>D</td><td>B</td><td>H</td><td>A</td><td>A</td></tr><tr><td>A</td><td>A</td><td>B</td><td>G</td><td>P</td><td>G</td><td>G</td><td>P</td><td>N</td><td>B</td><td>G</td><td>G</td><td>P</td><td>H</td><td>A</td></tr><tr><td>M</td><td>A</td><td>H</td><td>M</td><td>P</td><td>P</td><td>L</td><td>G</td><td>G</td><td>G</td><td>B</td><td>M</td><td>A</td><td>M</td><td>M</td></tr><tr><td>M</td><td>A</td><td>A</td><td>B</td><td>G</td><td>P</td><td>P</td><td>B</td><td>B</td><td>N</td><td>G</td><td>P</td><td>H</td><td>H</td><td>H</td></tr><tr><td>H</td><td>H</td><td>P</td><td>P</td><td>D</td><td>G</td><td>G</td><td>N</td><td>B</td><td>B</td><td>B</td><td>G</td><td>P</td><td>M</td><td>M</td></tr><tr><td>M</td><td>G</td><td>G</td><td>N</td><td>B</td><td>G</td><td>B</td><td>P</td><td>B</td><td>B</td><td>G</td><td>L</td><td>B</td><td>P</td><td>A</td></tr><tr><td>H</td><td>I</td><td>K</td><td>I</td><td>A</td><td>M</td><td>J</td><td>J</td><td>F</td><td>H</td><td>M</td><td>A</td><td>M</td><td>M</td><td>A</td></tr><tr><td>M</td><td>C</td><td>C</td><td>K</td><td>H</td><td>H</td><td>F</td><td>J</td><td>F</td><td>H</td><td>A</td><td>E</td><td>K</td><td>E</td><td>A</td></tr><tr><td>M</td><td>O</td><td>C</td><td>O</td><td>A</td><td>M</td><td>F</td><td>F</td><td>J</td><td>A</td><td>M</td><td>E</td><td>K</td><td>E</td><td>H</td></tr></table></div></div>
+</body>
+</html>
