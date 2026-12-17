@@ -37,6 +37,15 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Devoirs : « aPartirDu » sur sujet ou correction → actif automatiquement à partir de cette date / heure
+    if (typeof configDevoirs !== 'undefined' && Array.isArray(configDevoirs)) {
+        configDevoirs.forEach(function (d) {
+            ['sujet', 'correction'].forEach(function (k) {
+                if (d[k] && !d[k].actif && d[k].aPartirDu && itemVisible({ aPartirDu: d[k].aPartirDu })) d[k].actif = true;
+            });
+        });
+    }
+
     // Devoirs multi-chapitres (optionnel) : window.configDevoirs = [{ titre, chapitres:[1,2], sujet:{actif,fichier}, correction:{actif,fichier} }]
     const devoirsVisibles = (typeof configDevoirs !== 'undefined' && Array.isArray(configDevoirs))
         ? configDevoirs.filter(d => (d.sujet && d.sujet.actif) || (d.correction && d.correction.actif))

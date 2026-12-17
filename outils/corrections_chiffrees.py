@@ -152,16 +152,17 @@ def corrections_liberees():
                 if not chemin.exists() or MARQUEUR not in chemin.read_text(encoding="utf-8", errors="ignore")[:400]:
                     continue
                 dev = re.search(r"correction\s*:\s*\{\s*actif\s*:\s*(true|false)", s)
-                if dev:                      # devoir : le cadenas décide
-                    ok = dev.group(1) == "true"
+                d = re.search(r'aPartirDu\s*:\s*"([^"]+)"', s)
+                quand = None
+                if d:
+                    v = d.group(1)
+                    quand = datetime.datetime.fromisoformat(v if "T" in v else v + "T00:00")
+                if dev:                      # devoir : cadenas ouvert, ou date passée
+                    ok = dev.group(1) == "true" or (quand is not None and quand <= now)
+                elif quand is None:          # pas de date : visible si chapitre et bloc actifs
+                    ok = dispo and bloc and not re.search(r"cachee\s*:\s*true", s)
                 else:
-                    d = re.search(r'aPartirDu\s*:\s*"([^"]+)"', s)
-                    if not d:                # pas de date : visible si chapitre et bloc actifs
-                        ok = dispo and bloc
-                    else:
-                        v = d.group(1)
-                        quand = datetime.datetime.fromisoformat(v if "T" in v else v + "T00:00")
-                        ok = dispo and bloc and quand <= now
+                    ok = dispo and bloc and quand <= now
                 if ok:
                     libres.add(chemin.name)
     return libres
