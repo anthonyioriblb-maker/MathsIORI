@@ -8,3 +8,6 @@ pdfs/
 
 # Package lock
 package-lock.json
+
+# Données personnelles d'élèves (ne jamais publier)
+mes_eleves_*.json
